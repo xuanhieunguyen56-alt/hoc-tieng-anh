@@ -602,7 +602,7 @@ body.welc nav{display:none}.welp{position:fixed;inset:0;z-index:20;background:va
 <div id="modal" hidden><div class="sheet" id="sheet"></div></div>
 <div id="toast" hidden></div>
 
-<script>window.HTA_FB = {"apiKey":"AIzaSyCVuHqzYfah9qZ6Qm_ffeWE4ny_J0-Gb5s","authDomain":"hoc-tieng-anh-5a6a3.firebaseapp.com","projectId":"hoc-tieng-anh-5a6a3","storageBucket":"hoc-tieng-anh-5a6a3.firebasestorage.app","messagingSenderId":"754049939166","appId":"1:754049939166:web:b594b0ad468f58f0b0344f","measurementId":"G-KV5518W8ME"};</script>
+<script>window.HTA_FB = {"apiKey":"AIzaSyCVuHqzYfah9qZ6Qm_ffeWE4ny_J0-Gb5s","authDomain":"hoc-tieng-anh-5a6a3.firebaseapp.com","projectId":"hoc-tieng-anh-5a6a3","storageBucket":"hoc-tieng-anh-5a6a3.firebasestorage.app","messagingSenderId":"754049939166","appId":"1:754049939166:web:b594b0ad468f58f0b0344f","measurementId":"G-KV5518W8ME","clientId":"754049939166-54quvsjcg95lamubgs4lj5pfqmudr5dp.apps.googleusercontent.com"};</script>
 <script>
 {
 /* ============ NỘI DUNG BÀI HỌC ============
@@ -2525,6 +2525,16 @@ async function gDel() {
 }
 const gBtn = () => window.HTA_FB && !GU ? `<button class="gbtn" id="gin">${GG}<span>Đăng nhập với Google</span></button>` : "";
 
+/* App cài trên màn hình chính iPhone: cửa sổ đăng nhập mở ra không trả kết quả về app được.
+   Nên chuyển cả trang sang Google, đăng nhập xong Google đưa về app kèm mã trong địa chỉ (#access_token=…). */
+const OSK = "hta-ost", IOSAPP = navigator.standalone === true;
+let gBack = null; { const h = new URLSearchParams(location.hash.slice(1)); if (h.has("state") && (h.has("access_token") || h.has("error"))) { history.replaceState(null, "", location.pathname + location.search);
+  let s = ""; try { s = localStorage.getItem(OSK) || ""; localStorage.removeItem(OSK); } catch (e) {} if (s && s === h.get("state")) gBack = {tok: h.get("access_token"), err: h.get("error")}; } }
+function gGo() { const s = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join(""); try { localStorage.setItem(OSK, s); } catch (e) {}
+  location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({client_id: window.HTA_FB.clientId, redirect_uri: location.origin + location.pathname.replace(/index\.html$/, ""), response_type: "token", scope: "openid email profile", state: s, prompt: "select_account", hl: "vi"}); }
+async function gRet() { const b = gBack; gBack = null; if (!b) return; if (!b.tok) { if (b.err !== "access_denied") toast("Chưa đăng nhập được, thử lại nhé."); return; }
+  try { await FBA.U.signInWithCredential(FBA.auth, FBA.U.GoogleAuthProvider.credential(null, b.tok)); } catch (e) { console.warn(e); toast(/network/.test(String(e && e.code)) ? "Không có mạng, thử lại sau nhé." : "Chưa đăng nhập được, thử lại nhé."); } }
+
 async function gInit() {
   if (!EMB || !window.HTA_FB) return;
   const [A, U, F] = await Promise.all(["app", "auth", "firestore-lite"].map(x => import(FBV + "firebase-" + x + ".js")));
@@ -2532,9 +2542,11 @@ async function gInit() {
   FBA = {U, F, auth, db: F.getFirestore(app)};
   if (window.HTA_FB.measurementId) import(FBV + "firebase-analytics.js").then(async m => { if (await m.isSupported()) m.initializeAnalytics(app, {config: {allow_google_signals: false, allow_ad_personalization_signals: false}}); }).catch(() => {}); // đếm lượt vào, không dùng cho quảng cáo
   U.onAuthStateChanged(auth, u => { gUser(u).catch(e => { console.warn(e); toast("Đã đăng nhập nhưng chưa tải được tiến độ. Kiểm tra mạng rồi mở lại app."); if (!L) render(); }); });
+  gRet();
 }
 function gIn() {
   if (INAPP) { toast("Hãy mở trang này bằng Safari hoặc Chrome rồi đăng nhập."); return; }
+  if (IOSAPP && window.HTA_FB.clientId) { gGo(); return; }
   if (!FBA) { toast("Đang tải phần đăng nhập, thử lại sau vài giây."); return; } if (gBusy) return; gBusy = true;
   const p = new FBA.U.GoogleAuthProvider(); p.setCustomParameters({prompt: "select_account"});
   FBA.U.signInWithPopup(FBA.auth, p).catch(e => { const c = String(e && e.code); if (/popup-closed|cancelled-popup/.test(c)) return; toast(/popup-blocked/.test(c) ? "Trình duyệt chặn cửa sổ đăng nhập. Hãy cho phép cửa sổ bật lên rồi thử lại." : /network/.test(c) ? "Không có mạng, thử lại sau nhé." : "Chưa đăng nhập được, thử lại nhé."); console.warn(e); }).finally(() => { gBusy = false; });
