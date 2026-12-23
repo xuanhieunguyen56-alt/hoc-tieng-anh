@@ -1,0 +1,1429 @@
+#1428
+0 Ối trời!
+1 Đừng nói với tôi là cháu không biết súng có nước nhé.
+2 - Sylvie! - Ồ.
+3 Nó không làm được việc gì có ích hơn à, như gây ra một trận tuyết lở chẳng hạn?
+4 Đi chơi đi, con yêu.
+5 Cứ khi cậu ăn nhiều thế này là có chuyện rồi.
+6 Sylvie, mình sắp ly hôn.
+7 - Hả? Với Charles à? - Mình chỉ có mỗi anh ấy là chồng.
+8 - Mình đã cố gắng rồi, thật đấy, nhưng... - Nhưng sao?
+9 Ôi, mình không giải thích được. Mình khổ quá, không thể tiếp tục thế này nữa.
+10 Thật tức là cậu buồn mà chẳng béo lên.
+11 Nhưng mình không hiểu. Sao cậu lại muốn ly hôn?
+12 Vì mình không yêu anh ấy. Và rõ ràng anh ấy cũng không yêu mình.
+13 Đó đâu phải lý do để ly hôn.
+14 Có chồng giàu và quần áo mốt năm nay,
+15 cậu sẽ dễ dàng có vài người bạn mới thôi.
+16 Mình thừa nhận mình đến Paris để tránh lối sống tỉnh lẻ ở Mỹ,
+17 nhưng không có nghĩa mình sẵn sàng sống theo kiểu Pháp truyền thống.
+18 Mình ghét chuyện ly hôn lắm, Sylvie.
+19 Nhưng giá mà Charles thành thật với mình.
+20 Mình chỉ cần thế ở bất kỳ ai: sự thật đơn giản.
+21 Nhưng với Charles, cái gì cũng là bí mật và dối trá.
+22 Anh ấy đang giấu mình chuyện gì đó, Sylvie...
+23 chuyện gì đó kinh khủng... và mình sợ.
+24 Cậu bé này là con cô à?
+25 Con của cô ấy. Anh tìm thấy nó ở đâu? Đang cướp ngân hàng à?
+26 Nó đang ném tuyết vào Nam tước Rothschild.
+27 - Ồ, cảm ơn anh. - Chúng ta quen nhau à?
+28 - Anh nghĩ là sẽ quen à? - Làm sao tôi biết được?
+29 Vì tôi đã quen quá nhiều người rồi.
+30 Phải có ai đó qua đời thì tôi mới quen thêm người khác được.
+31 Vậy nếu có ai nguy kịch thì báo tôi biết nhé.
+32 - Bỏ cuộc sớm thế. - Xin lỗi, cô nói gì?
+33 Anh dễ bỏ cuộc quá nhỉ?
+34 Jean-Louis, mình đi dạo nào. Cô chưa thấy người nhà Rothschild bao giờ.
+35 Thằng bé giỏi thật. Suýt nữa thì trượt tôi.
+36 Cảm ơn.
+37 - Anh đang che mất cảnh của tôi. - Ồ.
+38 - Cô thích cảnh nào hơn? - Cái mà anh đang che đấy.
+39 Đây là cơ hội cuối của tôi. Chiều nay tôi bay về Paris rồi.
+40 - Anh tên gì? - Peter Joshua.
+41 - Tôi là Regina Lampert. - Có ông Lampert không?
+42 - Có. - Mừng cho cô.
+43 Không đâu. Tôi sắp ly hôn.
+44 - Đừng vì tôi mà làm thế. - Không. Tôi không thật sự yêu anh ấy.
+45 - Ít ra cô cũng thành thật. - Có bà Joshua không?
+46 Có, nhưng chúng tôi ly hôn rồi.
+47 Tôi không cầu hôn đâu. Chỉ tò mò thôi.
+48 Chồng cô có đi cùng cô không?
+49 Ồ không, Charles chẳng bao giờ đi cùng tôi. Mọi người gọi anh là gì? Pete à?
+50 Ông Joshua.
+51 - Rất vui được nói chuyện với cô. - Giờ thì anh giận rồi.
+52 Không, tôi còn nhiều đồ phải xếp. Tôi cũng về Paris.
+53 Chẳng phải Shakespeare đã nói khi người lạ gặp nhau ở nơi xa...
+54 thì chẳng bao lâu họ sẽ gặp lại sao?
+55 - Shakespeare chưa từng nói câu đó. - Sao anh biết?
+56 Câu đó dở tệ. Cô vừa bịa ra.
+57 Nghe cũng đúng mà. Anh sẽ gọi cho tôi chứ?
+58 - Cô có tên trong danh bạ không? - Charles có.
+59 - Chỉ có một Charles Lampert thôi à? - Ừm.
+60 Trời ơi, tôi mong là thế.
+61 Tạm biệt Sylvie, cảm ơn cậu nhé.
+62 Khi ly hôn xong cô có về Mỹ không?
+63 - Cháu không muốn cô ở lại à? - Có chứ, nhưng nếu cô về và viết thư cho cháu...
+64 thì cháu sẽ có tem. Cô sẽ kiếm tem ở đây cho cháu, được không?
+65 - Được ạ. - Tạm biệt.
+66 Cảm ơn.
+67 Honorine?
+68 Honorine!
+69 Á!
+70 - Bà Charles Lampert phải không? - Vâng.
+71 Tôi là thanh tra Edouard Grandpierre, cảnh sát tư pháp.
+72 Xin bà vui lòng đi cùng tôi.
+73 Sao, thưa bà?
+74 Bà chắc chắn chứ?
+75 Bà có yêu ông ấy không?
+76 Tôi lạnh quá.
+77 Chúng tôi tìm thấy thi thể chồng bà...
+78 nằm cạnh đường ray tuyến Paris–Bordeaux.
+79 Ông ấy chỉ mặc bộ đồ ngủ.
+80 Bà có biết lý do nào khiến ông ấy muốn rời nước Pháp không?
+81 Rời đi? Không.
+82 Chồng bà có một vé tàu Maranguape.
+83 Tàu khởi hành đi Venezuela lúc 7 giờ sáng nay.
+84 Tôi rối quá.
+85 - Chồng bà là người Mỹ à? - Người Thụy Sĩ.
+86 À, Thụy Sĩ. Nghề nghiệp của ông ấy?
+87 - Anh ấy không có nghề. - Ông ấy giàu à?
+88 Chắc vậy. Tôi không biết.
+89 - Bà nghĩ là giàu cỡ nào? - Tôi không biết.
+90 Ông ấy để tiền ở đâu?
+91 Tôi không biết.
+92 Ngoài bà ra, ai là người thân gần nhất của ông ấy?
+93 Tôi không biết.
+94 Thật vô lý, thưa bà! Hoàn toàn vô lý.
+95 Tôi biết. Tôi xin lỗi.
+96 - Tôi hút được chứ? - Tôi mong ông đừng hút.
+97 - Đồ của Lampert. - Được rồi.
+98 Thứ Tư tuần trước chồng bà đã bán đấu giá toàn bộ đồ đạc trong căn hộ.
+99 Tất cả.
+100 Phòng tranh trả ông ấy 1.250.000 franc mới...
+101 tính ra đô la là một phần tư triệu.
+102 Nhà chức trách ở Bordeaux đã khám khoang tàu của ông ấy.
+103 Họ khám rất kỹ.
+104 Họ không tìm thấy 250.000 đô la.
+105 Trong khoang tàu chỉ có vài món này thôi.
+106 Không có hành lý nào khác. Chắc chồng bà rất vội.
+107 Một cái ví có 4.000 franc.
+108 Một sổ ghi lịch hẹn. Lần ghi cuối là hôm qua, thứ Năm...
+109 5 giờ chiều, vườn Champs-Élysées.
+110 - Sao lại ở đó? - Tôi không biết.
+111 - Có lẽ ông ấy gặp ai đó. - Rõ ràng rồi.
+112 Một vé tàu đi Nam Mỹ.
+113 Một lá thư đã dán tem nhưng chưa niêm phong, gửi cho bà.
+114 Cho tôi xem được không?
+115 "Regina thân mến, anh mong em đang vui trong kỳ nghỉ.
+116 Megève mùa này đẹp lắm.
+117 Ngày trôi qua thật chậm và anh mong sớm gặp em.
+118 Vẫn như mọi khi, Charles.
+119 Tái bút: Hôm qua nha sĩ của em gọi. Lịch hẹn của em đã đổi."
+120 Chẳng có gì nhiều nhỉ?
+121 Chúng tôi đã mạn phép gọi cho nha sĩ của bà.
+122 Chúng tôi nghĩ có thể sẽ biết được điều gì đó.
+123 - Có không? - Có.
+124 Lịch hẹn của bà đã đổi thật.
+125 Một chìa khóa căn hộ của bà.
+126 Một cái lược.
+127 Một cây bút máy.
+128 Một bàn chải đánh răng.
+129 Một hộp bột đánh răng. Hết rồi.
+130 Bà ký vào danh sách này thì có thể mang đồ về.
+131 Xong rồi chứ? Tôi về được chưa?
+132 Một câu hỏi nữa.
+133 Đây có phải hộ chiếu của chồng bà không?
+134 Phải.
+135 Còn cái này?
+136 Tôi không hiểu.
+137 Cái này nữa?
+138 Và cái này?
+139 À, tôi có gọi điện nhưng không ai nghe.
+140 - Chào anh. - Chào cô.
+141 Tôi muốn nói là tôi rất tiếc, và xem tôi giúp được gì không.
+142 Sao anh biết?
+143 Báo chiều đăng rồi.
+144 - Tôi rất tiếc. - Cảm ơn anh.
+145 Tôi bấm chuông nhưng hình như không kêu.
+146 Tôi biết. Không có điện.
+147 Đồ đạc đi đâu hết rồi?
+148 Charles bán đấu giá rồi. Tôi chỉ còn lại chừng này.
+149 Tôi yêu căn phòng này, nhưng Charles chưa từng nhìn thấy nó... chỉ thấy đồ trong đó.
+150 Tôi nghĩ tôi thích nó như thế này hơn.
+151 Cô định làm gì?
+152 Chắc là cố xin lại việc cũ ở E.U.R.E.S.C.O.
+153 - Làm gì? - Tôi là phiên dịch song song, như Sylvie.
+154 Cô ấy dịch Anh sang Pháp, còn tôi dịch Pháp sang Anh.
+155 Trước khi cưới Charles tôi làm việc đó.
+156 Chắc cảnh sát nghĩ tôi giết anh ấy.
+157 Ý cô là "ly hôn tức thì" à?
+158 Kiểu như vậy.
+159 Kết thúc thế này thật kinh khủng...
+160 bị ném khỏi tàu như một bao thư hạng ba.
+161 - Thôi, đi nào. Cô không ở đây được. - Tôi không biết đi đâu.
+162 Mình sẽ tìm cho cô một khách sạn.
+163 Đừng đắt quá nhé.
+164 Tôi không còn là quý bà nhàn rỗi nữa, anh biết đấy.
+165 Chỗ nào sạch sẽ, vừa phải và gần E.U.R.E.S.C.O...
+166 để trời mưa cô còn đi taxi được.
+167 - Được chứ? - Được.
+168 Không đông người đến lắm nhỉ?
+169 Charles không có bạn bè nào à?
+170 Đừng hỏi mình. Mình chỉ là góa phụ thôi.
+171 Nếu Charles chết trên giường thì ngay cả ông kia cũng chẳng đến.
+172 Ít ra ông ấy biết cư xử ở đám tang.
+173 Bà không biết ai có thể làm việc này sao?
+174 Đến hai ngày trước, điều duy nhất tôi thật sự biết về Charles là tên anh ấy.
+175 Giờ thì hóa ra cả cái đó tôi cũng không biết.
+176 - Chắc ông ta biết Charles khá rõ. - Sao cậu biết?
+177 Ông ta bị dị ứng với anh ấy.
+178 Chúa phù hộ ông.
+179 - Cậu quen ông ta à? - Chưa từng gặp.
+180 Vĩnh biệt nhé, Charlie.
+181 Bà Lampert, thưa bà...
+182 Ờ, bà Lampert, thưa bà,
+183 Charlie đâu cần phải làm như thế.
+184 Không đâu, thưa bà.
+185 Tiếp theo là gì đây?
+186 Xin lỗi, thưa bà.
+187 - Cảm ơn. - Xin lỗi. Xin lỗi.
+188 Xin lỗi. Xin lỗi.
+189 - Của ai gửi thế? - Đại sứ quán Mỹ.
+190 Tôi vừa lừa được ông già ở ván cuối chỉ với một đôi hai.
+191 Chuyện đó có gì mà buồn?
+192 Nếu tôi làm được thì người Nga đang làm gì ông ấy?
+193 A lô?
+194 A lô?
+195 Có chuyện gì không, cô Tompkins?
+196 Ờ, cô Tompkins không có ở đây.
+197 Ồ, tôi xin lỗi. Chắc thư ký của tôi đi ăn trưa rồi.
+198 - Ờ, cô là... - Bà Charles Lampert.
+199 À, vâng. Mời vào, bà Lampert.
+200 Xin lỗi, chờ tôi một chút, bà Lampert.
+201 Vết bẩn này cứng đầu thật.
+202 Chuyện giặt khô thì rối tung cả lên.
+203 Tôi từng có một thợ rất giỏi ở phố Ponthieu,
+204 nhưng cấp trên bảo chúng tôi dùng tiệm trong tòa nhà này...
+205 để giảm lượng vàng chảy ra ngoài.
+206 Ông Bartholomew, ông có chắc là biết tôi là ai không?
+207 Bà là vợ góa của Charles Lampert, phải không?
+208 Tôi rất tiếc.
+209 Lần trước tôi gửi giặt cái cà vạt, chỉ có vết bẩn quay về.
+210 Voila, như người ta vẫn nói.
+211 Mời bà ngồi, bà Lampert.
+212 Tôi có vài thứ ở đây.
+213 Tôi có pa-tê gan, pa-tê gan, gà và pa-tê gan.
+214 Không, cảm ơn ông.
+215 Bà Lampert, bà có biết C.I.A. là gì không?
+216 Chắc không phải hãng hàng không nhỉ?
+217 Cục Tình báo Trung ương. C.I.A.
+218 Ý ông là gián điệp các kiểu à?
+219 - Chúng tôi gọi là đặc vụ. - "Chúng tôi"? Ý ông là ông...
+220 Phải có người làm việc này chứ, bà Lampert.
+221 Tôi tưởng người như ông không được phép thừa nhận...
+222 Ồ, tôi không phải đặc vụ. Tôi làm hành chính, dân bàn giấy...
+223 cố điều hành một văn phòng quá tải với số tiền ít ỏi...
+224 - Kinh phí.
+225 Quốc hội có vẻ nghĩ rằng một gián điệp chỉ cần...
+226 - Đặc vụ. - Vâng.
+227 chỉ cần sổ mật mã, viên thuốc độc là làm việc được.
+228 Chuyện này liên quan gì đến tôi, ông Bartholomew?
+229 Chồng bà bị chính phủ Mỹ truy tìm.
+230 Cho tôi một cái bánh mì được không?
+231 - Gà hay pa-tê gan? - Gà.
+232 Nói cụ thể hơn, chồng bà bị cơ quan này truy tìm.
+233 - Thì ra là vậy. - Vâng.
+234 Chúng tôi biết ông ấy qua tên thật...
+235 Voss. Charles Voss.
+236 Được rồi, bà Voss.
+237 Xin bà nhìn tấm ảnh này một chút.
+238 Cho chúng tôi biết nếu bà nhận ra... Ồ.
+239 Nhân tiện, bà xem tấm này chưa?
+240 Scott, Cathy và Ham con.
+241 - Dễ thương quá. - Phải không?
+242 - Được rồi, bà Voss... - Xin đừng gọi tôi như thế nữa.
+243 - Trên giấy đăng ký kết hôn là Lampert. - Tôi thật xin lỗi.
+244 Bà Lampert, bà xem ảnh này và cho biết có nhận ra ai không?
+245 Chờ chút. Bà nhìn cho kỹ nhé.
+246 - Đó là Charles. - Tốt lắm.
+247 Trông anh ấy trẻ quá. Ảnh chụp khi nào?
+248 Năm 1944. Người tiếp theo.
+249 Người có mặt ở đám tang hôm qua.
+250 Một người cao, mặc bộ đồ nhung kẻ.
+251 Cái tên Tex Penthollow có nghĩa gì với bà không?
+252 Không.
+253 - Bà dùng chút rượu vang nhé? - Không, cảm ơn.
+254 Người tiếp theo.
+255 Ông này cũng đến. Ít tóc hơn một chút, nhưng đúng là ông ấy.
+256 Bà có biết ông ta không, bà Lampert? Leopold W. Gideon?
+257 - Không. - Người cuối cùng.
+258 Khuôn mặt này thì không quên được.
+259 - Ông này cũng ở đó. - Herman Scobie.
+260 - Bà cũng chưa gặp ông ta bao giờ à? - Chưa, ơn trời.
+261 Bà Lampert, tôi e là bà đang gặp nguy hiểm lớn.
+262 Sao tôi lại gặp nguy hiểm được?
+263 Bà là vợ của Charles Voss.
+264 Giờ ông ấy chết rồi, bà là manh mối duy nhất của họ.
+265 Ông Bartholomew, nếu ông định dọa tôi...
+266 thì ông làm rất giỏi đấy.
+267 Xin hãy làm theo lời chúng tôi. Đó là cơ hội duy nhất của bà.
+268 Rất sẵn lòng. Nhưng tôi không biết ông muốn gì. Ông chưa nói.
+269 Ồ? Tôi chưa nói à?
+270 Là tiền, bà Lampert, số tiền ấy.
+271 250.000 đô la Charles Voss nhận được từ buổi đấu giá.
+272 Ba người kia cũng muốn có nó. Họ muốn lắm.
+273 Nhưng đó là tiền của Charles, không phải của họ.
+274 Ôi bà Lampert, tôi rất muốn xem bà thuyết phục họ điều đó.
+275 - Trời ạ. - Nhưng vậy là của ai? Của anh ấy hay của họ?
+276 Của chúng tôi.
+277 Ồ.
+278 Charles Voss đã ăn cắp 250.000 đô la của chính phủ Mỹ.
+279 - Chúng tôi muốn lấy lại. - Nhưng tôi không có nó.
+280 Không thể nào, bà Lampert.
+281 Bà là người duy nhất có thể có nó.
+282 Ông Bartholomew, nếu tôi có một phần tư triệu đô la,
+283 tin tôi đi, tôi phải biết chứ.
+284 Dù vậy, bà Lampert, bà đang có nó.
+285 Ý ông là ngần ấy tiền mặt đang nằm đâu đó à?
+286 Hoặc một tấm séc bảo chi, chìa khóa két, phiếu gửi hành lý.
+287 - Bà tìm đi, bà Lampert. Tôi chắc bà sẽ tìm thấy. - Nhưng...
+288 Hãy tìm đi. Tìm thật kỹ và thật nhanh.
+289 Bà có thể không còn nhiều thời gian.
+290 Ba người đó cũng biết chắc bà có tiền, như chúng tôi vậy.
+291 Bà sẽ không an toàn cho đến khi tiền về tay chúng tôi.
+292 Rõ chưa ạ?
+293 Đây là số để gọi cho tôi, ngày hay đêm đều được.
+294 Đường dây trực tiếp đến văn phòng tôi...
+295 và căn hộ của tôi.
+296 Và xin đừng nói với ai là hôm nay bà đến gặp chúng tôi.
+297 Điều đó có thể gây chết người, cho họ và cho cả bà.
+298 Như tôi đã nói, bà Lampert, tôi e là bà đang rất nguy hiểm.
+299 Tôi rất tiếc phải nói điều này, nhưng...
+300 xin nhớ chuyện đã xảy ra với chồng bà.
+301 - Chào cô. - Chào Peter.
+302 Chẳng phải cô gọi tôi ra gặp ở góc đường kia sao?
+303 Xin lỗi. Tôi nghe tiếng trẻ con cười.
+304 - Anh hiểu tiếng Pháp không? - Không một chữ.
+305 Tiếng Anh tôi còn chưa xong nữa là.
+306 Người đàn ông và người đàn bà đó là vợ chồng.
+307 Ồ, tôi thấy rồi. Họ đang đập vào đầu nhau.
+308 Ái, ái, ái!
+309 - Ôi trời ơi! Chuyện gì thế này?
+310 - Cái người đội mũ là ai? - Đó là cảnh sát.
+311 Ông ấy muốn bắt Judy vì đã giết Punch.
+312 - Giờ cô ta nói gì? - Rằng cô ta vô tội.
+313 Cô ta không làm.
+314 - Ồ, đúng là cô ta làm. - Tôi tin cô ta.
+315 - Thế ai đấy? - Punch chứ ai.
+316 "Punch chứ ai"? Tôi tưởng anh ta chết rồi.
+317 Anh ta chỉ giả vờ, để dạy cô ta một bài học.
+318 Nhưng anh ấy chết thật rồi, Peter. Tôi đã nhìn thấy. Anh ấy không giả vờ.
+319 Có người đã ném anh ấy khỏi tàu.
+320 Charles dính vào chuyện gì đó kinh khủng. Tôi phải làm sao đây?
+321 Tôi mong cô để tôi giúp.
+322 Nghe không giống chuyện một phụ nữ trẻ có thể tự xử lý.
+323 Hay là cho tôi làm phó chủ tịch phụ trách việc làm cô vui lên?
+324 Bắt đầu từ tối nay nhé?
+325 Xin chào quý ông, quý bà!
+326 Tối nay, cũng như mọi tối khác, quý vị biết rồi đấy...
+327 ở câu lạc bộ Black Sheep, tiết mục chính là quý vị!
+328 - Nào, xin mời lại gần, quý ông, quý bà,
+329 mời lại đây, bước lên nào, thưa quý vị,
+330 - Chuyện gì thế? - Trò vui thôi.
+331 - Hình như mình là tiết mục biểu diễn. Đi nào. - Anh và tôi à?
+332 Mọi người luôn.
+333 Tiến lên nào, thưa quý vị.
+334 Xin nghe tôi nói đây.
+335 Nghe này. Có hai đội.
+336 Có hai đội, và mỗi đội có một quả cam.
+337 Mỗi đội có một quả cam.
+338 Quý vị đặt quả cam dưới cằm như thế này...
+339 đặt quả cam vào như thế này.
+340 Quý vị chuyền quả cam cho người đứng sau...
+341 Chuyền quả cam cho người đứng sau,
+342 nhưng không dùng tay.
+343 Không được dùng tay. Sẵn sàng chưa?
+344 Một, hai, ba...
+345 - Bà Lampert. - Ông là ai?
+346 - Charles không nói với bà à, bà Lampert? - Nói gì cơ?
+347 Nó không thuộc về bà. Bà biết điều đó chứ?
+348 - Tôi không biết gì... - Bà Lampert!
+349 Một sáng nào đó bà có thể thức dậy và thấy mình đã chết, bà Lampert.
+350 - Để tôi yên! - Chết, bà Lampert. Như Charles vậy.
+351 Thôi đi!
+352 - Có chuyện gì thế? - Ông ta giẫm lên chân tôi.
+353 - Xin thứ lỗi. - Chờ ở đây. Tôi đi một lát thôi.
+354 Chắc chắn là vô ý thôi.
+355 Ông Bartholomew, tôi là Regina Lampert.
+356 Tôi vừa thấy một trong mấy người... Ông Bartholomew, ông nghe tôi không?
+357 Ông Bartholomew, tôi là Regina Lampert. Tôi vừa...
+358 - Chào bà. - Ông muốn gì?
+359 - Bà đùa chắc. - Không, tôi không đùa.
+360 Thôi nào, bà Lampert.
+361 Bà biết nó là gì, và bà sẽ lấy nó cho tôi.
+362 Vì bà biết tôi không đùa đâu.
+363 Không đùa tí nào.
+364 - Làm ơn thôi đi! - Đừng làm ồn quá, bà Lampert.
+365 Có thể còn tệ hơn nhiều đấy.
+366 - Nó là của tôi, bà Lampert, và bà sẽ lấy nó cho tôi,
+367 không thì mạng bà chẳng đáng một xu.
+368 - Bà hiểu tôi nói gì không? - Thôi! Làm ơn thôi đi!
+369 - Về nhà mà nghĩ cho thật kỹ, nghe chưa? - Ông điên thật rồi!
+370 - Á!
+371 - Có chuyện gì thế?
+372 Cô làm gì trong này?
+373 Tôi đang suy sụp thần kinh.
+374 Khoan đã. Tôi chờ đủ lâu rồi. Trong kia có chuyện gì?
+375 Tôi không chắc là có được phép nói với anh không.
+376 - Nghĩa là sao? - Ông ấy bảo nếu tôi nói với ai...
+377 thì có thể chết người, cả họ lẫn tôi.
+378 - Ai bảo? - Đó chính là điều tôi không được nói.
+379 Ờ...
+380 - Thôi cái trò vớ vẩn đó đi. - Đừng bắt nạt tôi nữa.
+381 - Ai cũng bắt nạt tôi. - Tôi đâu có bắt nạt cô.
+382 Có đấy. Anh bảo đó là vớ vẩn.
+383 Bị giết không thương tiếc đâu phải chuyện vớ vẩn.
+384 Lúc nào anh thử xem?
+385 - Anh đưa tôi đến tận cửa nhé? - Tất nhiên.
+386 Chỗ này dễ kết bạn thật.
+387 Chiều nay cô nói chồng cô dính vào chuyện gì đó.
+388 Anh cạo râu trong cái khe này thế nào?
+389 Chuyện gì vậy?
+390 - Chuyện gì là chuyện gì? - Chuyện mà chồng cô dính vào.
+391 Tôi biết là bắt anh phải tưởng tượng hơi nhiều, nhưng anh không nghĩ...
+392 anh có thể giả vờ một lát rằng tôi là phụ nữ à?
+393 Tôi có thể bị bắt vì đưa trẻ vị thành niên lên quá tầng một rồi đấy.
+394 - Đến nơi rồi. - Đến đâu?
+395 - Phố nhà cô. - Hay mình đi thêm một vòng công viên nữa?
+396 Hay là cô ra khỏi đây đi? Nào, cô bé. Ra.
+397 - Anh không vào một lát à? - Không.
+398 Tôi không cắn đâu, trừ khi cần thiết.
+399 - Cô có muốn bị đét đòn không? - Anh có muốn ăn đấm vào mũi không?
+400 - Đừng coi tôi như trẻ con nữa. - Vậy thì đừng cư xử như trẻ con nữa.
+401 Nếu cô muốn kể điều đang làm cô lo thì tốt.
+402 Nếu không thì tôi mệt, muộn rồi và tôi muốn về ngủ.
+403 Ồ...
+404 Anh biết anh có vấn đề gì không?
+405 Không. Gì?
+406 Chẳng có gì cả.
+407 Á!
+408 Nó đâu rồi, bà kia?
+409 Tôi không biết.
+410 Tôi muốn nó.
+411 Đưa nó cho tôi.
+412 - Nó là của tôi! - Á!
+413 Peter! Peter!
+414 - Có người định giết tôi! - Cái gì?
+415 Peter?
+416 Peter?
+417 Peter, anh có sao không?
+418 - Ôi Peter. Anh có đau không?
+419 Có. Tôi bị bong gân lòng tự trọng.
+420 Cô thế nào?
+421 - Sợ lắm. - Cô sẽ ổn thôi.
+422 - Hắn đi đâu rồi? - Chắc là ra cửa sổ.
+423 Khóa cửa lại, đừng cho ai vào ngoài tôi.
+424 - Tôi ra rồi thì đóng mấy cửa sổ này lại. - Cẩn thận nhé.
+425 Đúng câu tôi định nói.
+426 Alistair!
+427 - Lại gì nữa, Pamela? - Lại xảy ra nữa rồi!
+428 Một người đàn ông lạ khác nhìn vào cửa sổ chỗ em rồi lại bỏ đi.
+429 Xui quá, Pamela.
+430 - Đó là nước đi ngu ngốc, Herman. - Ôi trời. Quá ngu ấy chứ.
+431 Giá mà cậu báo cho bọn tôi là cậu vào phòng bà ta...
+432 thì bọn tôi đã giữ chân anh ta rồi.
+433 Đằng này lại tự lẻn lên đó một mình.
+434 Cậu tưởng anh ta sẽ làm gì?
+435 Bước lại bắt cái tay đó của cậu à?
+436 Ngu lắm, Herman.
+437 Đúng, ngu lắm, Herman. Cậu bị sao thế hả?
+438 - Mày muốn ăn đòn nữa à? - Bỏ qua đi. Anh lấy được tiền chưa?
+439 Lấy thế nào khi ba anh hề các ông cứ kè kè sau gáy?
+440 Tôi tưởng ta đã thỏa thuận rồi.
+441 Cô gái tin tôi rồi.
+442 Nếu cô ấy có tiền tôi sẽ tìm ra. Nhưng các ông để tôi yên.
+443 Bọn tao chịu mọi rủi ro. Tiền là của bọn tao, không phải của hắn.
+444 Đừng tham thế, Herman.
+445 Một phần ba của số không vẫn là số không. Nghĩ đi.
+446 Quyết nhanh lên. Cô ấy đang chờ tôi.
+447 Tôi thấy thêm 24 tiếng nữa cũng chẳng hại gì.
+448 Sau ngần ấy năm rồi mà.
+449 Vậy thì lấy phần của các anh mà chia cho hắn.
+450 Không phải phần của tôi.
+451 Không phải phần của tôi!
+452 - Ai trong hai ông ở phòng cạnh cô ấy?
+453 - Tôi. Sao? - Đổi phòng khác đi. Tôi muốn dùng phòng đó.
+454 Hừm.
+455 Nếu anh tìm được số tiền đó,
+456 thì anh sẽ không quên báo cho bạn bè chứ?
+457 - Đừng lo. - Ồ, tôi không lo đâu.
+458 Thấy anh bạn nhỏ này không?
+459 Nó mới là đứa lo.
+460 Mà nó còn dữ hơn cả tôi.
+461 - Ai đấy? - Tôi đây, Peter.
+462 Không thấy dấu vết gì của hắn.
+463 Sao cô không tin tôi mà kể hết đầu đuôi đi?
+464 Có ba người. Hắn là một trong số đó.
+465 Họ nghĩ tôi đang giữ một phần tư triệu đô la của họ.
+466 - Kể tiếp đi. - Hết rồi.
+467 - Chưa hết. Tiền đâu? - Tôi không biết!
+468 Họ giết Charles để lấy tiền,
+469 nhưng chắc anh ấy không mang theo trên tàu.
+470 - Nên họ nghĩ anh ta để lại cho cô. - Nhưng không có.
+471 Tôi tìm khắp nơi rồi, nếu không tìm ra họ sẽ giết tôi.
+472 Không đâu. Tôi sẽ không để họ làm thế.
+473 Peter, giúp tôi với. Anh là người duy nhất tôi tin được.
+474 Tôi sẽ giúp cô.
+475 Tôi đã nói rồi mà. Nào.
+476 Ôi, tôi đói đến mức sắp ngất.
+477 Và tôi làm ướt hết bộ đồ của anh rồi.
+478 - Không sao. Đồ này giặt xong tự khô mà.
+479 - Lau nước mắt đi.
+480 Hứa với tôi là anh sẽ không bao giờ nói dối tôi như Charles nhé.
+481 Sao người ta cứ phải nói dối?
+482 Thường là vì họ muốn thứ gì đó. Họ sợ nói thật thì không có được.
+483 - Anh có nói dối không?
+484 - A lô? - Bà Lampert, tôi đây,
+485 người vừa ở trong phòng bà mấy phút trước.
+486 - Ông muốn gì? - Ai thế?
+487 Người mà anh vừa đánh nhau.
+488 - Dyle có ở đó với bà không? - Ai?
+489 Cái người tôi vừa đánh nhau, bà kia. Dyle. Tên hắn là thế.
+490 Sao thế? Hắn vẫn ở đó à?
+491 - Vâng, đúng vậy. - Hắn nói gì?
+492 Đừng tin hắn. Đừng nói gì với hắn.
+493 Hắn đang săn số tiền đó.
+494 Chuyện gì vậy?
+495 Ông ta...
+496 - Ông ta nói nếu tôi không đưa tiền thì sẽ giết tôi. - Đừng để tâm quá.
+497 Hắn chỉ định dọa cô thôi.
+498 - Tôi tin lời ông ta. - Không, không. Chỉ là lời nói thôi.
+499 Lời nói cũng làm đau được.
+500 Tôi biết.
+501 Cố ngủ một chút đi. Cô sẽ thấy khá hơn.
+502 Đừng lo. Tôi đã thu xếp ở phòng ngay cạnh cô.
+503 Nên cô sẽ ổn thôi.
+504 Cần gì thì cứ đập vào tường.
+505 Khóa cửa lại sau khi tôi ra nhé.
+506 Ngủ ngon.
+507 Tôi đang bình tĩnh mà, ông Bartholomew.
+508 Ý tôi là còn có một người khác nữa.
+509 - Cái gì? - Một người không có trong tấm ảnh hôm nay.
+510 Anh ta nói tên là Peter Joshua, nhưng không phải. Là Dyle.
+511 - Ông còn đó không, ông Bartholomew? - Còn, còn, bà Lampert.
+512 Tôi không biết ông Dyle này là ai,
+513 nhưng có thể chúng ta đã nhầm về kẻ giết chồng bà.
+514 Ý ông là... có thể là anh ta?
+515 Ông Bartholomew, tôi sẽ bắt chuyến bay sớm nhất rời khỏi đây.
+516 Tôi không ngồi đây chờ ai băm tôi ra đâu.
+517 Bình tĩnh nào, bà Lampert. Bình tĩnh.
+518 Bà đang ở đâu? Bà gặp tôi ở chợ được không?
+519 - Ở Les Halles à? - Vâng. Đối diện nhà thờ St. Eustace.
+520 - 15 phút nữa tôi gặp bà ở đó. - Được, tôi sẽ đến.
+521 Đi nhanh lên, đâu cũng được! Nhanh!
+522 Bám theo chiếc taxi kia.
+523 - Có ai theo bà không? - Có, Dyle. Nhưng tôi cắt đuôi được rồi.
+524 Tôi bắt đầu nghĩ phụ nữ làm gián điệp giỏi nhất.
+525 Đặc vụ.
+526 - Anh ta có súng, ông Bartholomew. - Không.
+527 - Nhưng tôi nhìn thấy mà. - Không, đó không phải Carson Dyle.
+528 - Carson? - Chỉ có một Dyle liên quan đến vụ này, bà Lampert.
+529 Đó là Carson Dyle.
+530 Ý ông là ông biết về anh ta từ đầu?
+531 Nhìn thế này đủ để người ta ăn chay nhỉ?
+532 May mà tôi chưa bị treo cạnh mấy tảng thịt kia.
+533 Sao ông không nói là ông biết Dyle?
+534 Tôi thấy không cần. Dyle chết rồi.
+535 Ông Bartholomew, rốt cuộc chuyện này là sao?
+536 Năm 1944, năm người của O.S.S...
+537 đơn vị tình báo quân đội...
+538 được lệnh vào sau chiến tuyến của Đức...
+539 để chuyển 250.000 đô la bằng vàng...
+540 cho quân kháng chiến Pháp.
+541 Năm người đó là chồng bà, Charles,
+542 ba người ở đám tang hôm qua...
+543 - và Carson Dyle. - Ồ.
+544 Nhưng thay vì giao vàng, họ đã ăn cắp nó.
+545 - Bằng cách nào? - Bằng cách chôn đi,
+546 rồi báo cáo là quân Đức đã cướp mất.
+547 Họ chỉ cần quay lại sau chiến tranh,
+548 đào lên và chia làm năm.
+549 Một phần tư triệu đô la mà không ai hỏi gì.
+550 Cho tôi một điếu thuốc được không?
+551 Tôi không chịu nổi cái đầu lọc này.
+552 Cứ như uống cà phê qua tấm mạng che mặt.
+553 Mọi chuyện khá suôn sẻ cho đến sau khi chôn vàng.
+554 Chưa kịp rút thì họ bị một toán lính Đức phục kích.
+555 Súng máy làm Scobie mất bàn tay phải...
+556 và bắn trúng bụng Carson Dyle.
+557 Điếu đó có gì không ổn à?
+558 Chắc là không. Rồi chuyện gì xảy ra?
+559 Bà có biết ở đây mấy thứ này đắt cỡ nào không?
+560 Ông kể tiếp đi, ông Bartholomew. Rồi sao?
+561 Carson Dyle đã chết, nhưng Scobie còn đi được. Vì thế...
+562 - Súp của ai ạ? - Của tôi.
+563 Tôi nói đến đâu rồi?
+564 - Carson Dyle đã chết. - Phải.
+565 Những người còn lại về được căn cứ và chờ chiến tranh kết thúc,
+566 chỉ có Charles là không chờ được lâu như họ.
+567 Ông ấy quay lại chỗ vàng trước, lấy hết cho mình rồi biến mất.
+568 Gideon, Tex và Scobie mất ngần ấy thời gian mới tìm lại được ông ấy.
+569 Nhưng nếu họ ăn cắp số tiền đó, sao ông không bắt họ?
+570 Suỵt!
+571 Chúng tôi biết chuyện nhờ ghép các mẩu tin lại,
+572 nhưng vẫn chưa có bằng chứng.
+573 Chuyện này liên quan gì đến C.I.O.?
+574 C.I.A., bà Lampert.
+575 Đó là cơ quan nối tiếp O.S.S. thời chiến.
+576 Đó là tiền của chúng tôi và chúng tôi muốn lấy lại.
+577 Tôi xin lỗi, ông Bartholomew, nhưng ông nói gì tôi cũng không đổi ý.
+578 Tối nay tôi rời Paris.
+579 Tôi khuyên bà đừng làm thế, bà Lampert.
+580 Hãy nghĩ đến chuyện xảy ra với chồng bà khi ông ấy định đi.
+581 Bà đi đâu thì bọn họ cũng ở không xa đâu.
+582 Thật ra tôi thấy bà đổi khách sạn cũng chẳng ích gì.
+583 Xin hãy giúp chúng tôi, bà Lampert.
+584 Chính phủ của bà đang trông cậy vào bà.
+585 Nếu phải chết thì thôi tôi chết vì đất nước vậy.
+586 Tinh thần phải thế chứ. Đây là việc tôi muốn bà làm.
+587 Chúng tôi rất muốn biết người tự xưng là Dyle là ai.
+588 Tôi muốn bà tìm ra.
+589 Sao lại là tôi?
+590 Bà ở vị trí lý tưởng. Anh ta tin bà.
+591 Với lại chính bà nói phụ nữ làm gián điệp giỏi nhất mà.
+592 Đặc vụ.
+593 Ồ, xin lỗi.
+594 - Cô ơi! Cô ơi! - Ông theo tôi làm gì thế?
+595 Trông như đoàn diễu hành mất. Thôi đi!
+596 Chào cô. Rất vui được gặp. Cô đến khi nào thế?
+597 Thành phố đẹp nhỉ. Cô đi chơi vui không? Nhiều thứ để xem lắm.
+598 Cô ơi! Cô ơi!
+599 Ông còn theo tôi nữa là tôi gọi cảnh sát!
+600 Taxi!
+601 - Dyle. D-Y-L-E. - Vâng, ông Dyle. Tôi nhớ ạ.
+602 - Rất tiếc, ông Dyle. Hôm nay không có thư. - Cảm ơn.
+603 Mời ông Dyle. Ông có điện thoại.
+604 Ông Dyle. Buồng số bốn.
+605 Ông Dyle. Mời vào buồng số bốn.
+606 - A lô? - Chào buổi sáng, ông Dyle.
+607 - Reggie? - Tôi chỉ có mỗi tên đó. Còn anh?
+608 Thôi trò mèo vờn chuột. Cô bắt được tôi rồi. Cô muốn biết gì?
+609 Vì sao anh nói dối tôi!
+610 Tôi phải thế. Biết đâu cô cũng dính vào vụ này.
+611 - Tôi đang muốn biết anh là ai. - Cô biết tên tôi rồi. Là Dyle.
+612 Carson Dyle chết rồi.
+613 Đúng, chết rồi. Anh ấy là anh trai tôi.
+614 Anh trai anh?
+615 Quân đội nghĩ anh ấy tử trận dưới tay quân Đức,
+616 nhưng tôi nghĩ họ làm... Tex, Gideon, Scobie và chồng cô...
+617 vì anh tôi không chịu theo kế hoạch ăn cắp vàng.
+618 Tôi nghĩ anh ấy dọa tố cáo nên họ giết anh ấy.
+619 Tôi đang tìm bằng chứng. Họ tưởng tôi cùng phe, nhưng không phải, Reggie.
+620 Tôi đứng về phía cô. Hãy tin điều đó.
+621 Làm sao tin được? Anh nói dối tôi y như Charles.
+622 Sau khi đã hứa là không.
+623 Ôi, tôi muốn tin anh lắm, Peter...
+624 Tôi không gọi anh thế được nữa nhỉ?
+625 Phải mất một lúc tôi mới quen tên mới của anh. Tên gì ấy nhỉ?
+626 Hả? A lô? A lô?
+627 Giở trò hay nói với ai là tao giết mày, Dyle.
+628 Anh làm hỏng áo mưa của mình đấy.
+629 Xin quý khách đi thang sau.
+630 Coi chừng. Tao không muốn mày va đầu.
+631 Rồi, vào đi.
+632 Rồi, quay lại.
+633 - Ngồi xuống.
+634 - Giờ sao? - Chờ. Và ngậm miệng lại.
+635 Ồ, xin lỗi nhé.
+636 Được rồi. Lên trên kia.
+637 - Tôi có phải gõ cửa không? - Không, mở ra...
+638 rồi cứ đi tiếp.
+639 Hy vọng cảnh đẹp cho bõ công.
+640 Đẹp lắm. Giờ sao?
+641 Tôi sợ đúng điều đó.
+642 Tao cho mày một cơ hội, Dyle, mày chẳng cho tao đâu.
+643 Tiền đâu?
+644 Ông lôi tôi lên tận đây chỉ vì thế à?
+645 Để hỏi câu đó?
+646 - Cô ấy có tiền. - Tao nói có thể cả hai đứa mày đều có.
+647 Hỏi lần nữa, Dyle. Nó ở đâu?
+648 Giả sử tôi có... mà tôi không có...
+649 ông nghĩ tôi sẽ cứ thế đưa cho ông à?
+650 Lùi lại.
+651 Lùi đi đâu?
+652 Đúng thế đấy.
+653 Kh-khoan đã. Bình tĩnh nào.
+654 - Herman? - Gì?
+655 - Ông thế nào? - Mày nghĩ sao?
+656 Nếu ông thấy chán,
+657 thử viết "Hãy yêu người bên cạnh" 100 lần lên tường tòa nhà đi.
+658 Ông ơi, lần sau xin dùng lỗ khóa nhé?
+659 - Anh đấy à? - Ừ.
+660 - Mở cửa chứ? - Có. Chờ chút.
+661 Cô không biết để người ta cầm... điện thoại chờ là bất lịch sự à?
+662 Chuyện gì thế?
+663 Ồ, tôi gặp một người có móng tay sắc.
+664 - Scobie à? - Ừ.
+665 Tôi để hắn treo lơ lửng quanh tòa American Express.
+666 Vào đi. Tôi có thứ này xót kinh khủng.
+667 Cô đúng là kiểu người có thứ như thế.
+668 Ngồi xuống.
+669 Ờ, kh-khoan đã.
+670 - C-c-cái gì thế? - Thứ tuyệt vời.
+671 - Anh sẽ đau hơn tôi nhiều. - Chắc rồi...
+672 Ối! Cô có nghe tiếng gì rách không?
+673 - Không. - Lạ nhỉ.
+674 Này, tôi chỉ vào hỏi giá thôi mà.
+675 Ngồi yên. Không nặng lắm đâu.
+676 Vài ngày tới anh không nằm ngửa được đâu.
+677 - Nhưng tư thế nào anh chẳng nói dối được nhỉ? - Ô hô hô...
+678 - Ối! - Có đau không?
+679 - Hả? - Có đau không?
+680 - Ối! Cô đùa à?
+681 Cô có viên đạn nào cho tôi cắn không, như trong phim ấy?
+682 Anh thật sự là em trai Carson Dyle à?
+683 Cô muốn xem hộ chiếu của tôi không?
+684 Hộ chiếu? Thế thì chứng minh được gì?
+685 - Vậy cô muốn xem chỗ tôi xăm mình không? - Có.
+686 Được, lát mình sẽ lái xe qua chỗ đó.
+687 Ít ra anh cũng nói cho tôi biết dạo này tên anh là gì chứ.
+688 Alexander.
+689 Được rồi, Alexander.
+690 - Xong rồi. - Tốt.
+691 Anh như người mới rồi.
+692 Tôi xin lỗi vì con người cũ không nói thật với cô,
+693 nhưng tôi phải biết cô có vai trò gì trong chuyện này.
+694 Có bà Dyle không?
+695 Có, nhưng chúng tôi ly hôn rồi.
+696 Tôi tưởng đó là Peter Joshua.
+697 Tôi cũng khó sống chung như anh ta vậy.
+698 Alex, làm sao biết ai nói dối hay không?
+699 - Không biết được. - Phải có cách chứ.
+700 Có câu đố cũ về hai bộ lạc da đỏ.
+701 Người Chân Trắng luôn nói thật, người Chân Đen luôn nói dối.
+702 Một hôm cô gặp một người da đỏ, cô hỏi:
+703 "Này, anh là Chân Trắng thật thà hay Chân Đen dối trá?"
+704 Anh ta nói "Tôi là Chân Trắng thật thà". Vậy anh ta là ai?
+705 Sao không nhìn chân anh ta là xong?
+706 Vì anh ta đi giày da.
+707 Vậy thì anh ta là Chân Trắng thật thà rồi.
+708 Sao không phải Chân Đen dối trá?
+709 - Anh là loại nào? - Chân Trắng thật thà.
+710 Vào đi.
+711 - Ngồi xuống. - Sao? Cô muốn nhìn chân tôi à?
+712 Vâng.
+713 - Ờ... - Ôi.
+714 Này, thôi đi. Reggie, nghe anh nói này.
+715 Đấy, bắt đầu bài giảng của ông bố.
+716 - Anh quên em là góa phụ rồi à. - Juliet cũng thế, lúc 15 tuổi.
+717 - Nhưng em không phải 15. - Đó là vấn đề đấy... em già quá so với anh.
+718 - Anh không nghiêm túc được à? - Ồ! Em vừa nói một từ kinh khủng.
+719 - Em nói gì? - Nghiêm túc.
+720 Đàn ông đến tuổi anh thì đó là từ cuối cùng muốn nghe.
+721 Anh không muốn nghiêm túc, và càng không muốn em nghiêm túc.
+722 Được, vậy mình cứ ngồi cả ngày mà đùa giỡn. Thế được chưa?
+723 - Reggie, thôi đi.
+724 Được.
+725 - Giờ em làm gì đấy? - Em đang thôi đây.
+726 - Ai bảo em làm thế? - Anh bảo.
+727 Anh còn chưa phàn nàn xong mà.
+728 Ồ.
+729 - Thôi nào. - Alex, em nghĩ em yêu anh rồi.
+730 - Này, điện thoại reo kìa.
+731 - Kệ nó.
+732 Ai gọi thì cũng không bỏ cuộc đâu, và em cũng thế.
+733 Chờ chút. Nghe đi em.
+734 A lô.
+735 Xin lỗi, ờ... tôi đang...
+736 nhấm nháp món gì đó.
+737 Này, tôi sẽ rất biết ơn...
+738 nếu bà ghé sang phòng 46 nói chuyện một lát.
+739 Cho tôi một lý do xem nào.
+740 Có. Một lý do nhỏ, chừng sáu, bảy tuổi.
+741 Cứ gọi dì Reggie mãi.
+742 Dễ thương nhỉ?
+743 Họ bắt Jean-Louis rồi.
+744 Tôi sang ngay.
+745 Này Tex, làm gì với thằng bé này đi. Chân tôi tê rồi.
+746 Lên nào.
+747 Chú là cao bồi thật à?
+748 Ừ, thật chứ, nhóc.
+749 Thế súng của chú đâu?
+750 Cất ngay cái đó đi!
+751 Jean-Louis.
+752 Chào bà Lampert.
+753 Ai mời hắn thế?
+754 Chà Herman, tôi thấy ông hạ cánh an toàn rồi.
+755 Tôi phải gọi Sylvie ngay.
+756 - Tôi e là phải để sau, bà Lampert. - Đó là mẹ nó.
+757 Cô ta sẽ chẳng làm mẹ ai nữa nếu bà không trả lời vài câu.
+758 - Đây không phải trò chơi, bà Lampert. - Bọn tao muốn số tiền ngay.
+759 Sao các ông không im đi và thôi dọa thằng bé.
+760 Nó không có tiền, và bà Lampert cũng không.
+761 Vậy ai có?
+762 Tôi không biết, Herman. Có khi là ông.
+763 Tao?
+764 - Hoặc ông. - Ối!
+765 - Hoặc ông ta. - Đó là điều vô lý nhất tôi từng...
+766 - Nghe hắn nói kìa. - Hắn điên rồi.
+767 Khoan đã. Giả sử một trong các ông tìm thấy Charles ở Paris này.
+768 Hoặc tình cờ gặp anh ta,
+769 bám theo khi anh ta định trốn lần nữa, dồn anh ta vào góc trên tàu,
+770 ném anh ta ra cửa sổ rồi không thèm báo cho hai người kia,
+771 lấy hết tiền cho mình.
+772 Nếu một trong bọn tôi làm thế, hắn sẽ chẳng ở lại chờ hai người kia đoán ra.
+773 Nhưng hắn phải ở lại. Không thấy sao? Nếu bỏ đi thì hắn tự nhận tội.
+774 Kẻ đó phải ở đây giả vờ tìm tiền,
+775 chờ những người khác bỏ cuộc về nhà.
+776 Hắn định đánh lạc hướng thôi. Họ có tiền, tôi nói rồi mà.
+777 Sao ta không khám phòng họ?
+778 Chúng tôi đồng ý.
+779 Vậy còn phí thời gian làm gì? Đi thôi.
+780 - Trong lúc chờ, chúng tôi khám phòng các ông. - Không được vào phòng tao!
+781 Sao thế Herman. Ông có gì phải giấu à?
+782 Vậy là không ai phản đối.
+783 Được, chìa khóa của tôi đây.
+784 - Để tôi cầm. - Phòng tôi mở sẵn.
+785 Mọi người. Nào. Đi thôi.
+786 Hai người cứ tự nhiên như ở nhà nhé.
+787 Nào, bắt tay vào việc.
+788 Nào, Jean-Louis. Đi nào. Tốt lắm.
+789 - Em nghi ai? - Scobie. Ông ta là người phản đối.
+790 Được, anh tìm phòng Tex ở đây và phòng Gideon.
+791 Em đưa Jean-Louis đi cùng và chốt cửa từ bên trong.
+792 Nào Jean-Louis. Mình đi săn kho báu.
+793 Tex?
+794 Trời, đồ của Charlie đây mà.
+795 Có vẻ thế.
+796 - Có nên gọi Herman không? - Để làm gì?
+797 Nếu nó không ở đây thì phiền hắn làm gì?
+798 Còn nếu có?
+799 Thì phiền hắn làm gì?
+800 Ồ.
+801 - Sao? - Chắc là không thiếu gì chứ?
+802 Không, đủ cả. Cảnh sát đã tử tế cho ta một danh sách.
+803 Ở đây chẳng có gì đáng một phần tư triệu đô la.
+804 Trừ khi ta mù.
+805 Tôi cứ tự nhủ ta đã ăn cắp được rất nhiều tiền,
+806 mà đến giờ tôi chưa thấy một xu nào.
+807 Hay ta đang câu nhầm suối?
+808 Ý cậu là sao?
+809 Giả sử một trong bọn mình có tiền. Như gã kia nói ấy.
+810 Thế thì khó coi lắm,
+811 vì bọn mình là cựu binh cùng một cuộc chiến.
+812 Cậu biết là tôi có thì tôi sẽ nói mà.
+813 Tất nhiên. Cũng như tôi có thì tôi sẽ nói với cậu.
+814 Tất nhiên.
+815 Và Herman cũng vậy.
+816 Tất nhiên.
+817 Nó không sao, Sylvie. Thật đấy.
+818 Cậu đến nhanh nhất có thể nhé. Được. Tạm biệt.
+819 Nào, nếu cháu có kho báu, cháu sẽ giấu ở đâu?
+820 Cháu sẽ chôn trong vườn.
+821 Hay đấy, nhưng ông này không có vườn.
+822 - Ồ, cháu cũng không có. - Không có à?
+823 Thế nếu phải giấu trong phòng này, cháu để đâu?
+824 - Trên kia. - Trên nóc tủ à?
+825 Cháu biết không? Có khi cháu đúng đấy.
+826 Ôi, mong là không có con gì bé xíu lông lá trên này.
+827 Này, có gì đó thật. Mà nặng nữa.
+828 Cháu tìm thấy rồi! Tìm thấy rồi! Tìm thấy rồi!
+829 Đừng tưởng cháu được nhận hết công nhé.
+830 Mình thắng rồi! Thắng rồi! Thắng rồi!
+831 Thắng rồi! Thắng rồi! Thắng rồi!
+832 Tìm thấy rồi! Tìm thấy rồi!
+833 - Tìm thấy chưa? - Chưa.
+834 - Chưa là sao? - Thằng bé hét mà.
+835 Trên kia. Nó ở trên kia.
+836 Tin tôi đi, trên đó chẳng có gì.
+837 Thế à?
+838 Ôi!
+839 Ôi! Trời đất ơi.
+840 Là bàn tay dự phòng của Herman.
+841 - Hắn đâu? - Hắn ở bên phòng tôi.
+842 Em đưa thằng bé ra hành lang đi.
+843 Ôi, ai lại làm chuyện ác thế này?
+844 Tôi không chắc lắm.
+845 Đây không phải phòng tôi.
+846 Cũng không phải phòng tôi.
+847 Cảnh sát sẽ chẳng vui chút nào đâu.
+848 Ta có thể lau khô rồi đưa hắn về phòng hắn.
+849 Trông hắn cũng không đến nỗi nào.
+850 Ôi, tội nghiệp Herman.
+851 Hình như hắn với vận may lúc nào cũng là người lạ.
+852 Biết đâu giờ hắn gặp lại bàn tay kia ở đâu đó.
+853 Một người chết đuối trên giường à?
+854 Không thể nào.
+855 Lại mặc đồ ngủ... người thứ hai mặc đồ ngủ. Thật ngớ ngẩn.
+856 Đừng nói dối tôi nữa.
+857 Cái mũi này cho tôi biết khi nào các người nói dối.
+858 Nó chưa bao giờ nhầm, suốt 23 năm nay.
+859 Cái mũi này sẽ đưa tôi lên chức cảnh sát trưởng.
+860 Ông Dyle, hay ông Joshua... Là ai?
+861 Dyle.
+862 Vậy mà ở Megève ông đăng ký là ông Joshua.
+863 Ông không biết đăng ký tên giả là phạm luật à?
+864 - Không, tôi không biết. - Ở Mỹ người ta làm thế suốt.
+865 Không ai được rời Paris...
+866 cho đến khi vụ này rõ ràng.
+867 Tôi cảnh báo, tôi sẽ theo dõi.
+868 Ở nước này chúng tôi dùng máy chém.
+869 Tôi vẫn luôn nghĩ lưỡi dao rơi xuống...
+870 chỉ gây cảm giác hơi nhồn nhột...
+871 ở sau gáy thôi.
+872 Tất nhiên đó chỉ là đoán.
+873 Tôi mong không ai trong các vị phải biết chắc điều đó.
+874 Anh nghĩ ai làm?
+875 - Gideon à? - Có thể.
+876 - Hay Tex? - Có thể.
+877 - Anh giúp ích quá cơ. - Đúng thế.
+878 - Cho em một cái như thế được không? - Gì cơ?
+879 - Em nghĩ Tex làm. - Ồ.
+880 - Cho một kem vani sô-cô-la. - Sao em nghĩ là Tex?
+881 Vì em thật ra nghi Gideon,
+882 mà thủ phạm luôn là người ta không nghi.
+883 Phụ nữ nghĩ vô lý thế là nữ tính, hay họ không kiềm được?
+884 Có gì vô lý đâu?
+885 Em vừa nói luôn là người em không nghi.
+886 Nếu em nghi Gideon thì phải là Tex.
+887 Còn nếu em nghi Tex thì phải là người kia, Gideon.
+888 - Chắc là họ không kiềm được. - Hả?
+889 - Ai? - Phụ nữ.
+890 Ồ.
+891 Anh biết không, em thấy khá thương Scobie.
+892 Nếu mình được như thế thì hay nhỉ?
+893 - Như Scobie à? - Không. Như Gene Kelly.
+894 Anh nhớ lúc anh ấy nhảy bên sông này trong phim Người Mỹ ở Paris không...
+895 chẳng lo nghĩ gì trên đời?
+896 - Ừm. - Món này ngon đấy. Anh ăn không?
+897 - Ờ... - Ối!
+898 Không, cảm ơn.
+899 - Chắc em cũng không ăn nữa. Đưa anh.
+900 Em xin lỗi.
+901 Alex, em sợ.
+902 Ừ, anh biết.
+903 Em không nghĩ ra lý do nào khiến ông ấy bị giết.
+904 Có lẽ ai đó nghĩ chia bốn là quá nhiều.
+905 Sao anh nghĩ người đó sẽ hài lòng khi chia ba?
+906 Hắn muốn tất cả. Nghĩa là mình cũng cản đường hắn.
+907 Đúng vậy.
+908 Mình phải làm gì đó. Lúc nào mình cũng có thể bị ám sát.
+909 Anh có làm chuyện như thế không?
+910 Gì, ám sát ai đó à?
+911 Không. Đu dây từ trên kia xuống để cứu người phụ nữ mình yêu.
+912 Như thằng gù nhà thờ Đức Bà ấy.
+913 Ờ... Hả?
+914 - Ai đặt cái đó ở đây thế?
+915 Anh thay đồ nhanh lên. Em đói lắm rồi.
+916 Em muốn ăn gì thì bảo để anh chọn bộ đồ hợp với món đó.
+917 Ha ha ha ha.
+918 A a a! Em muốn gì?
+919 Thám tử khách sạn đây. Sao anh không có cô nào trong đó?
+920 Trời, em phiền thật.
+921 - Em vào được không? - Không. Anh sắp tắm.
+922 Anh tắm ở phòng em có phải hơn không?
+923 - Để làm gì? - Thì em không muốn dùng cái bồn đó.
+924 Với lại em không muốn ở một mình. Em sợ.
+925 Em ở ngay phòng bên. Có gì thì hét lên.
+926 Á!
+927 Reggie?
+928 Lừa được anh rồi. Ha ha.
+929 Em nghe chuyện cậu bé chăn cừu kêu sói đến chưa?
+930 Vòi sen ở trong kia.
+931 - Ôi thôi nào, mở cửa ra. - Tình huống này lố bịch thật.
+932 Em nghĩ ra cả chục người đàn ông đang ao ước được dùng vòi sen của em.
+933 - Sao em không gọi một người? - Em thách anh đấy.
+934 Ôi, em khùng thật.
+935 - Anh làm gì đấy? - Cởi giày.
+936 Em có nghe ai đi giày khi tắm bao giờ chưa?
+937 Khi tắm anh thường hát một loạt bài cũ yêu thích.
+938 - Có yêu cầu bài nào không? - Đóng cửa lại.
+939 Anh e là không biết bài đó, thưa cô. Vậy...
+940 - Đóng cửa lại! - Sao thế?
+941 Vào mà xem.
+942 Giặt xong tự khô.
+943 Anh hay làm cái nghi lễ này lắm à?
+944 Ồ, ngày nào cũng làm. Nhà sản xuất khuyên thế.
+945 Em không tin.
+946 Ồ thật mà, nó... Chờ chút.
+947 - Đọc nhãn đi.
+948 Xem dòng chữ nhỏ ấy.
+949 "Mặc bộ đồ này khi giặt...
+950 giúp giữ dáng áo."
+951 Hú! Ha ha!
+952 Chống nước.
+953 A ha ha ha ha.
+954 Khoan.
+955 Acro-nylon. Chống xơ.
+956 - Nhựa. Chống gỉ. Chống cháy. Chống tất.
+957 - Anh mới khùng. - Chống khùng luôn!
+958 - Vâng? - Bà Lampert? Bartholomew đây.
+959 Tôi đã nói chuyện với Washington, bà Lampert.
+960 Ông nói đi, ông Bartholomew. Tôi đang nghe.
+961 Tôi kể với họ lời bà nói rằng người này là em trai Carson Dyle.
+962 Tôi hỏi họ biết gì, và họ đã cho tôi biết.
+963 Bà sẽ không thích điều này đâu, bà Lampert.
+964 Carson Dyle không có anh em trai.
+965 - Bà Lampert? - Ông chắc là không nhầm chứ?
+966 Hoàn toàn không. Xin hãy cẩn thận, bà Lampert.
+967 Chào ông.
+968 Anh để đồ nhỏ giọt cho khô trong kia. Được chứ?
+969 Sao thế? Có chuyện gì à?
+970 Chắc em lả đi vì đói.
+971 Hôm nay em mới ăn có năm bữa.
+972 Anh sửa soạn bộ đồ rồi đưa em đi ăn tối.
+973 Mình đến chỗ nào đông đi. Em muốn có nhiều người.
+974 Này, bộ đồ này vẫn còn ẩm.
+975 20 phút rồi em chưa nói một lời.
+976 Em đang nghĩ về Charles, Scobie và ai sẽ là người tiếp theo.
+977 Anh à?
+978 Chắc anh không biết kẻ giết người là ai đâu nhỉ?
+979 Không. Chưa biết.
+980 Ai còn sống đến cuối cùng thì coi như chính là kẻ đó.
+981 Ý em là gì, rằng anh có thể đã giết Charles và Scobie?
+982 Anh phải làm gì em mới hài lòng? Làm nạn nhân tiếp theo à?
+983 - Ít ra cũng là bước đầu. - Ồ.
+984 Anh chẳng hiểu nổi em.
+985 Phút trước em đuổi anh quanh phòng tắm.
+986 Phút sau em buộc tội anh giết người.
+987 Carson Dyle không có anh em trai.
+988 Ồ, anh giải thích được, nếu em chịu nghe.
+989 Em đâu thể bỏ đi khi không có phao bơi, phải không?
+990 - Được, chuẩn bị nghe chuyện đời anh. - Hư cấu hay có thật?
+991 - Ờ... Sao em không im đi? - Này!
+992 - Em có nghe không? - Kể đi.
+993 Được rồi.
+994 Hồi anh còn trẻ, bố anh muốn anh theo nghề của ông.
+995 Khung ô. Ông làm thứ đó.
+996 Chắc là nghề hợp lý, nhưng hồi đó anh chưa đủ khôn để sống hợp lý.
+997 Chắc chuyện này sẽ dẫn đến đâu đó.
+998 Trước hết nó dẫn anh rời xa khung ô.
+999 Nhưng thế là anh không có cách kiếm sống lương thiện nào.
+1000 Ý anh là sao?
+1001 Trong thế giới cạnh tranh gay gắt này,
+1002 đàn ông không có nghề thì không có nhiều lựa chọn,
+1003 nên anh bắt đầu tìm những người có nhiều tiền hơn mức họ cần,
+1004 kể cả vài người mất cũng chẳng nhận ra.
+1005 Ý anh anh là kẻ trộm?
+1006 Đó không hẳn là từ anh sẽ chọn,
+1007 nhưng nó cũng nói đúng tinh thần.
+1008 Em không tin.
+1009 Anh không trách em được.
+1010 Nhưng em lại tin. Đó mới là điều em không tin nổi.
+1011 Vậy là tạm biệt Alexander Dyle, chào mừng Peter Joshua trở về.
+1012 Xin lỗi. Tên anh là Adam Canfield.
+1013 - Adam Canfield? - Ừm.
+1014 Tuyệt. Hai ngày mà anh có ba cái tên.
+1015 Em còn chẳng biết mình đang nói chuyện với ai nữa.
+1016 - Người vẫn là một, dù tên thì không. - Không phải.
+1017 - Adam Canfield là kẻ gian, và em muốn biết vì sao. - Đơn giản thôi.
+1018 Anh thích việc mình làm. Anh yêu công việc.
+1019 Không nhiều người yêu công việc như anh đâu.
+1020 Em cứ thử nhìn quanh xem.
+1021 Có bà Canfield không?
+1022 - Có, nhưng bọn anh ly hôn rồi. - "Nhưng bọn anh ly hôn rồi."
+1023 - Đúng. Giờ ăn tối đi. - Ôi, em ăn được cả con ngựa.
+1024 Hình như em gọi đúng món đó.
+1025 Đừng có lịch sự với em sau khi dụ dỗ em như thế.
+1026 - Anh dụ dỗ em thế nào? - Ôi, bao nhiêu lần từ chối tuyệt vời đó.
+1027 Anh biết em không cưỡng lại được.
+1028 - Giờ hóa ra anh chỉ quan tâm đến tiền. - Đúng thế.
+1029 - Ôi! - Vậy em muốn anh nói gì?
+1030 Rằng một cô gái đẹp với cách cư xử quá quắt có ý nghĩa với tay lão làng như anh...
+1031 hơn một phần tư triệu đô la à?
+1032 - Chắc là không. - Ngang ngửa đấy, anh nói thật.
+1033 Ừm... Gì cơ?
+1034 Em không nhận ra là anh đang rất khó giữ tay mình khỏi em à?
+1035 - Ôi, em nên nhìn mặt mình lúc này. - Mặt em sao?
+1036 Nó rất đẹp.
+1037 Ôi.
+1038 Giờ lại sao nữa?
+1039 Em hết đói rồi. Tuyệt vời quá phải không?
+1040 - Adam! - Không sao. Lại đây xem.
+1041 Vì chàng Romeo của nàng đã đến
+1042 Và
+1043 Đó là đêm diễn cuối
+1044 Hồi kết của
+1045 - Dưới ánh sáng này trông anh cũng không tệ.
+1046 Em nghĩ sao anh đưa em đến đây?
+1047 Có lẽ anh muốn em xem...
+1048 các đối thủ của anh làm ăn thế nào.
+1049 Khá đấy chứ?
+1050 Anh dạy họ hết đấy.
+1051 Ồ, thời xa xưa của anh người ta cũng làm thế à?
+1052 Có chứ. Em nghĩ sao có anh trên đời?
+1053 Em vẫn nghe thấy
+1054 Em sẽ luôn nghe
+1055 - Không được hôn lại à? - Ồ không.
+1056 Bác sĩ bảo không tốt cho bộ điều nhiệt của anh. Ừm.
+1057 Trò đố chữ
+1058 Khi em tấn công là tấn công thật nhỉ?
+1059 Vậy thì nào.
+1060 Ừ. Hả?
+1061 Ở sảnh à?
+1062 Mày điên à?
+1063 3 rưỡi sáng rồi đấy.
+1064 Thật à?
+1065 Hắt xì!
+1066 Được, được, tôi xuống ngay. Chờ chút.
+1067 N-này, bật đèn lên!
+1068 Này, dừng cái này thế nào?
+1069 Hắt xì!
+1070 Hắt xì! Hắt xì!
+1071 Á á á!
+1072 Ba người, đều mặc đồ ngủ? Thật nực cười.
+1073 Gì đây, mốt mới của người Mỹ à?
+1074 Và giờ bạn các vị sống ở đây, cái ông người Texas,
+1075 ông ta biến mất vào không khí rồi.
+1076 - Ông ta đâu? - Tôi cũng muốn biết.
+1077 Còn bà?
+1078 Nói tôi nghe, ông Dyle. 3 rưỡi sáng ông ở đâu?
+1079 Trong phòng tôi, đang ngủ.
+1080 - Còn bà, bà Lampert? - Tôi cũng thế.
+1081 Trong phòng ông Dyle à?
+1082 Không, trong phòng tôi.
+1083 Rõ ràng các vị nói thật,
+1084 vì ai lại bịa ra câu chuyện lố bịch như thế?
+1085 Và nếu là các vị, tôi sẽ không mặc đồ ngủ nữa.
+1086 Chúc ngủ ngon.
+1087 Vậy là rõ. Tex có tiền.
+1088 - Tìm được hắn anh sẽ báo em. - Anh định đi tìm hắn bây giờ à?
+1089 Nếu cảnh sát tìm thấy trước, họ sẽ không đưa số tiền đó cho mình đâu.
+1090 - Ôi, Adam... - Đi ngủ và chốt cửa lại.
+1091 - A lô? - Nghe tao nói này, Dyle.
+1092 Tao biết ai giữ tiền rồi, và tao muốn phần của tao.
+1093 Mà phần đó có vẻ lớn dần mỗi ngày.
+1094 Tao sẽ không biến mất cho đến khi có nó.
+1095 - Anh ở đâu, Tex? - Thôi nào.
+1096 Mẹ tao không đẻ đứa con nào ngu cả.
+1097 Để tao nói cho mà nghe.
+1098 Muốn tìm tao,
+1099 thì cứ ngoái lại phía sau,
+1100 vì từ giờ tao sẽ ở ngay sau lưng mày.
+1101 Mở cửa đi.
+1102 - Anh nghĩ anh nhầm về chuyện Tex có tiền. - Sao thế?
+1103 Hắn vừa gọi cho anh. Hắn vẫn còn đói.
+1104 Nghĩa là giết Gideon cũng không giúp hắn có tiền.
+1105 Nên hắn nghĩ chỉ còn mình. Em đang giữ nó.
+1106 Nhưng em tìm khắp nơi rồi. Anh biết mà.
+1107 Cái túi hàng không đâu?
+1108 - Trong tủ quần áo. - Lấy ra đi.
+1109 Trời, anh cứng đầu thật.
+1110 Charles chắc chắn mang theo nó trên tàu khi Tex giết anh ta.
+1111 Cảm ơn.
+1112 Cả làng cả tổng đã lục cái túi đó rồi,
+1113 kể cả em.
+1114 - Được, mình lục lại lần nữa. - Ngày nào em cũng lục ít nhất một lần.
+1115 Có thì phải có người thấy chứ.
+1116 Nó ở đó, Reggie. Mình đang nhìn thấy nó đây.
+1117 Có thứ gì đó trên giường này đáng một phần tư triệu đô la.
+1118 - Nhưng là gì? - Anh không biết. Không biết.
+1119 Bốn hộ chiếu. Không phải.
+1120 Vé tàu thủy.
+1121 - Có gì trong đó không? - Không.
+1122 Ví.
+1123 Lược? Không.
+1124 Một cây bút máy.
+1125 Còn chìa khóa kia?
+1126 Của căn hộ. Giống hệt chìa của em.
+1127 Hừm...
+1128 Em cá là anh không thật sự cần kính.
+1129 Anh cần thật.
+1130 Lá thư này vẫn không hợp lý,
+1131 nhưng nó cũng không đáng một phần tư triệu đô la.
+1132 - Khoan đã. - Gì?
+1133 - Bột đánh răng. - Nó làm sao?
+1134 Anh có nhận ra heroin chỉ bằng cách nếm không?
+1135 Heroin.
+1136 - Heroin vị bạc hà. - Ừm.
+1137 Chắc là hết rồi.
+1138 Ngõ cụt.
+1139 Đi ngủ đi. Sáng mai em phải đi làm.
+1140 Tối nay mình không làm được gì hơn.
+1141 Em yêu anh, Adam.
+1142 Ừ, em nói rồi.
+1143 Không. Lần trước em nói "Em yêu anh, Alex."
+1144 Ồ.
+1145 Ồ.
+1146 - Khoan. Đến lượt Anh quốc phát biểu. - Ôi trời.
+1147 Thưa ngài chủ tịch, thưa các đại biểu...
+1148 và người đồng nghiệp đáng kính từ nước Ý.
+1149 Phái đoàn của Nữ hoàng đã rất kiên nhẫn lắng nghe các nước Nam Âu...
+1150 - Ồ, em đang dịch à? - Không, không sao. Có chuyện gì, Adam?
+1151 Không có gì. Anh nghĩ anh tìm ra gì đó.
+1152 Anh lục phòng Tex và thấy cái này trong sọt rác.
+1153 Anh dán nó lại rồi.
+1154 Đó là biên nhận đồ của Charles mà Grandpierre đưa em.
+1155 - Em không thấy nó giúp được... - Không, em không chịu nhìn.
+1156 Khi mình lục túi, có thứ bị thiếu... một cuốn sổ hẹn.
+1157 Là sổ ghi lịch hẹn, đúng không? Nó không có ở đó.
+1158 Đúng rồi.
+1159 Em nhớ Grandpierre có lật xem,
+1160 nhưng không có gì trong đó mà cảnh sát thấy quan trọng.
+1161 Em có nhớ gì trong đó không?
+1162 Có ghi gì đó về cuộc hẹn cuối của Charles.
+1163 Với ai? Ở đâu?
+1164 - Hình như chỉ ghi ở đâu. - Nào Reggie, nghĩ đi.
+1165 Có thể đó chính là thứ mình đang tìm.
+1166 Adam, số tiền đó không phải của mình.
+1167 - Nếu giữ là mình phạm luật. - Vớ vẩn. Mình có ăn cắp đâu.
+1168 - Không có luật cấm ăn cắp tiền đã bị ăn cắp. - Tất nhiên là có!
+1169 Có à? Họ ra cái luật ngớ ngẩn đó khi nào? Nghĩ đi, Reggie.
+1170 Trong cuốn sổ hẹn có gì?
+1171 Một nơi, hay góc phố, đại loại thế.
+1172 Coi chừng. Đến lượt em.
+1173 ...của, của hội nghị Tây bán cầu...
+1174 ...của hội nghị Tây bán cầu...
+1175 tổ chức ngày 22 tháng 3...
+1176 Không, khoan! Là thứ Năm tuần trước, 5 giờ.
+1177 Vườn Champs-Élysées.
+1178 Đúng rồi Adam! Khu vườn!
+1179 Hôm nay là thứ Năm, và gần 5 giờ rồi, đi thôi.
+1180 Không sao, thưa quý vị. Cứ tiếp tục.
+1181 Giờ sao?
+1182 5 giờ, thứ Năm, khu vườn.
+1183 Chắc là thứ gì đó quanh đây.
+1184 Cuộc hẹn của Charles là tuần trước.
+1185 - Anh biết, nhưng mình chỉ còn mỗi manh mối này. - Đúng thật.
+1186 Mười phút trước em còn có việc làm.
+1187 Giờ em có việc khác rồi, đừng càu nhàu nữa mà tìm đi.
+1188 Anh tìm bên kia. Em tìm quanh đây.
+1189 Vô vọng. Em còn chẳng biết mình tìm gì.
+1190 Anh nghĩ Tex cũng thế.
+1191 - Tex? Hắn ở đây à? - Nhìn kìa.
+1192 Anh đi xem hắn định làm gì. Em ở đây.
+1193 Cẩn thận, Adam. Hắn giết ba người rồi.
+1194 Chờ đã! Chờ đã!
+1195 Taxi!
+1196 Lùi lại.
+1197 Được rồi, lá thư đâu?
+1198 Lá thư hả? Nó chẳng đáng gì.
+1199 Ông biết tôi nói gì mà. Cái phong bì có dán tem.
+1200 Tôi muốn nó.
+1201 Đồ gà mờ.
+1202 Đồ đầu đất, đần độn, ngớ ngẩn, gà mờ.
+1203 Hai đứa nó khôn hơn cả bọn mình.
+1204 - Ông nói gì thế? - Trước là thằng chồng, giờ đến con vợ?
+1205 Nó chớp đôi mắt to đó với mày...
+1206 và mày đổ như quả trứng rơi từ con gà cao.
+1207 Muốn phong bì không?
+1208 Đấy. Cầm lấy. Của mày hết.
+1209 Mày giết cả ba đứa mà chẳng được gì!
+1210 Đồ gà mờ!
+1211 Đồ con lừa đầu gỗ!
+1212 Mày là thằng ngốc!
+1213 Sylvie! Cậu làm gì ở đây?
+1214 Mình chờ Jean-Louis.
+1215 Ồ. Nó đang làm gì?
+1216 Sáng nay nó vui lắm khi nhận mấy con tem cậu cho.
+1217 - Nó bảo chưa từng thấy con tem nào như thế. - Mình mừng quá.
+1218 - Ở đây là gì thế? - Chợ tem.
+1219 Chiều thứ Năm nào cũng có.
+1220 Jean-Louis đổi tem ở đó.
+1221 - Trời ơi, nó đâu rồi? - Sao thế cậu?
+1222 Mấy con tem! Chúng đáng giá cả gia tài!
+1223 - Hả? - Cả gia tài! Nhanh lên!
+1224 - Ôi, mình không thấy nó đâu. - Mình chia nhau tìm.
+1225 - Cậu tìm bên kia. - Được.
+1226 Jean-Louis!
+1227 Jean-Louis!
+1228 - Jean-Louis!
+1229 Jean-Louis!
+1230 Jean-Louis.
+1231 Cô Reggie! Cô Reggie!
+1232 Jean-Louis, ơn trời. Cháu có giữ...
+1233 - Cái gì đây? - Một ông đổi cho cháu chừng này lấy có ba con.
+1234 Một ông? Ôi không, Jean-Louis. Ai? Ở đâu?
+1235 Nhanh lên cháu. Nhanh.
+1236 - Đằng kia. - Đi thôi!
+1237 - Ôi, ông ấy đi mất rồi. - Cô không trách ông ấy được.
+1238 - Mời vào.
+1239 - Ông Felix? - Vâng.
+1240 Tôi đang chờ cô. Tôi biết cô sẽ đến.
+1241 Nhìn chúng đi, thưa cô.
+1242 Cả đời cô đã bao giờ thấy thứ gì đẹp thế chưa?
+1243 Tôi xin lỗi. Tôi không biết gì về tem.
+1244 Tôi biết chúng như biết khuôn mặt mình, dù chưa từng thấy tận mắt.
+1245 Con này, bốn shilling Thụy Điển...
+1246 gọi là De Gula Fyraskillingen,
+1247 in năm 1854.
+1248 - Nó đáng giá bao nhiêu? - Ồ, tiền không quan trọng.
+1249 Tôi e là rất quan trọng.
+1250 Tính theo tiền của cô, chừng 85.000 đô la.
+1251 - Tôi ngồi được chứ? - Vâng.
+1252 - Còn con màu xanh? - Đó là con Hawaii Xanh.
+1253 Năm 1894 người chủ bị một nhà sưu tầm đối thủ giết...
+1254 vì quá ám ảnh muốn có nó.
+1255 Giờ nó đáng giá bao nhiêu?
+1256 Sáu mươi lăm nghìn.
+1257 - Còn con cuối cùng. - À, thứ hay nhất để cuối.
+1258 Kiệt tác của bộ sưu tập.
+1259 Con tem giá trị nhất thế giới.
+1260 Nó tên là Gazette Maldave.
+1261 Nó được in tay trên giấy màu...
+1262 và có chữ ký tắt của người in.
+1263 Ngày nay nó trị giá 100.000 đô la.
+1264 Tôi không phải kẻ trộm, thưa cô.
+1265 Tôi biết có sự nhầm lẫn.
+1266 Ông đã đổi cho thằng bé rất nhiều tem.
+1267 - Giờ ông có bán chúng không? - Để tôi xem.
+1268 Ba trăm năm mươi con châu Âu; hai trăm châu Á;
+1269 một trăm bảy mươi lăm châu Mỹ; một trăm châu Phi;
+1270 và 12 con kỷ niệm Công nương Grace.
+1271 Tổng cộng mười franc.
+1272 Và đừng quên mấy con này.
+1273 Cảm ơn cô.
+1274 - Tôi rất tiếc. - Ồ không.
+1275 Chúng đã là của tôi trong vài phút. Thế là đủ rồi.
+1276 Adam? Adam?
+1277 - A lô? - Ông Bartholomew?
+1278 Vâng.
+1279 Tex chết rồi. Bị làm ngạt thở.
+1280 Và Adam làm. Anh ta giết hết bọn họ.
+1281 - Bà chắc không? - Có, tôi chắc.
+1282 Tex viết chữ "Dyle" trước khi chết.
+1283 Anh ta là kẻ giết người, tôi nói ông nghe.
+1284 Khoan đã, bà Lampert. Bà nói lại cho tôi nghe.
+1285 Đó là mấy con tem trên lá thư Charles mang theo trên tàu.
+1286 Chúng nằm ngay trước mắt suốt, nhưng không ai để ý phong bì.
+1287 Bà Lampert, nghe tôi này. Còn giữ mấy con tem đó thì bà chưa an toàn.
+1288 Để xem. Bà có biết khu vườn giữa Palais Royal không?
+1289 - Chỗ dãy cột à? - Vâng, cạnh dãy cột.
+1290 - Đến nhanh nhất có thể. Nhanh lên, bà Lampert. - Tôi đi ngay.
+1291 Reggie! Tem đâu? Chúng đâu rồi? Reggie! Chờ đã!
+1292 Để anh giết cả tôi à? Tex chết rồi. Ông ta viết "Dyle" trên thảm.
+1293 - Anh không phải Dyle. Em biết mà. - Nhưng Tex không biết. Anh là kẻ giết người.
+1294 Reggie, anh muốn mấy con tem đó!
+1295 - Palais Royal, nhanh lên. - Nhưng tôi có khách rồi.
+1296 - Nhưng gấp lắm. - Có khách rồi.
+1297 Này! Vé đâu!
+1298 Ôi!
+1299 Đại sứ quán Mỹ xin nghe.
+1300 Đại sứ quán Mỹ phải không?
+1301 Cho tôi gặp văn phòng ông Bartholomew.
+1302 - Xin bà nói to hơn một chút. - Tôi không nói to hơn được.
+1303 Ông Hamilton Bartholomew.
+1304 Rất tiếc. Hôm nay ông Bartholomew về rồi ạ.
+1305 Nhưng có người đang định giết tôi.
+1306 - Gì ạ? - Giết tôi!
+1307 Cô phải báo cho ông ấy ngay.
+1308 Ông ấy ở vườn giữa Palais Royal, gần dãy cột.
+1309 Bảo ông ấy tôi bị kẹt trong buồng điện thoại ngay bên dưới, ở ga tàu điện ngầm.
+1310 Tên tôi là Lampert.
+1311 - A lô? - A lô. Ông Bartholomew ạ?
+1312 - Vâng. - Vừa có người gọi cho ông, ông Bartholomew.
+1313 Nghe rất gấp. Một bà tên Lampert.
+1314 Lampert? Tôi không biết bà Lampert nào.
+1315 Bà ấy nói bị kẹt ở ga tàu điện ngầm và có người định giết bà ấy.
+1316 Định giết bà ấy? Bà ấy nghĩ tôi là ai, C.I.A. chắc?
+1317 Thôi được, chắc cô nên gọi cảnh sát Pháp.
+1318 Ông Bartholomew! Ông Bartholomew! Cứu tôi!
+1319 Reggie! Dừng lại!
+1320 Người đó là Carson Dyle.
+1321 Ai cũng biết Carson Dyle chết rồi, bà Lampert.
+1322 - Anh nói thật, hắn là Carson Dyle. - Bà không định tin hắn chứ.
+1323 Mang mấy con tem lại đây. Hắn lại định lừa bà đấy.
+1324 Tex nhận ra hắn. Vì thế ông ta mới viết Dyle.
+1325 - Em đưa tem cho hắn là hắn giết cả em. - Bà Lampert!
+1326 Nếu tôi là người hắn nói thì có gì ngăn tôi giết bà ngay bây giờ?
+1327 Vì hắn phải bước ra lấy tem, và hắn biết là không thoát được.
+1328 Bà Lampert, hắn muốn tiền cho riêng hắn.
+1329 Hắn chỉ muốn có thế.
+1330 - Ông ấy ở C.I.A. Em gặp ông ấy ở đại sứ quán. - Anh nói rồi, hắn là Carson Dyle.
+1331 Đúng thế, bà Lampert. Đúng thế.
+1332 Tôi là người chết đây. Nhìn tôi đi.
+1333 Ôi, tôi chẳng biết ai là ai nữa.
+1334 Reggie, anh xin em.
+1335 Tin anh thêm một lần nữa thôi.
+1336 Sao em phải tin?
+1337 Anh không nghĩ ra lý do nào trên đời để em tin cả.
+1338 Dừng lại, bà Lampert, không tôi giết bà!
+1339 Giết cũng không lấy được tem đâu, Dyle.
+1340 Mày vẫn phải bước ra, và ở khoảng cách này tao khó mà bắn trượt.
+1341 Có thể, nhưng phải nhiều đạn mới giết được tao.
+1342 Bọn nó bỏ tao lại với năm viên ở chân và bụng.
+1343 Bọn nó biết tao còn sống mà vẫn bỏ tao lại.
+1344 Tao ở mười tháng trong trại tù Đức, không có gì để giảm đau.
+1345 Bọn nó bỏ tao lại. Bọn nó đáng chết.
+1346 - Nhưng tôi không liên quan gì. - Giờ bà giữ tiền. Nó là của tôi.
+1347 Bà Lampert, họ biết tôi còn sống mà vẫn bỏ tôi lại.
+1348 Vì thế tôi phải giết họ, cả bốn người.
+1349 Hãy tin tôi. Tôi sẽ giết cả bà. Có thêm cũng chẳng khác gì.
+1350 Vô ích thôi. Mày sắp hết thời gian rồi.
+1351 Tôi đi quá xa rồi, không quay lại được. Tôi thề, tôi sẽ giết bà!
+1352 Quyết định đi, bà Lampert. Ngay bây giờ.
+1353 - Adam!
+1354 - Được thôi.
+1355 Tôi biết bà ở trong đó, bà Lampert. Ra đi.
+1356 Bà nghe tôi không? Ra đi!
+1357 Tôi không muốn giết bà, nhưng tôi sẽ làm.
+1358 Ra đi.
+1359 Trò chơi kết thúc rồi, bà Lampert.
+1360 Á á á!
+1361 Anh đâu cần đuổi em dữ thế.
+1362 - Bên đó xong rồi. Làm bên này đi. - Ồ.
+1363 Em xin lỗi vì tưởng anh là kẻ giết người,
+1364 nhưng sao em biết được ông ta cũng nói dối giỏi như anh?
+1365 Anh cứu mạng em mà chỉ được cảm ơn thế thôi à?
+1366 Tự xoa chân em đi.
+1367 Nói thật đi: vì mạng em hay vì mấy con tem?
+1368 Nói gì kinh khủng thế. Sao em nghĩ thế được?
+1369 Vậy chứng minh đi.
+1370 Bảo em sáng mai ra đại sứ quán ngay và nộp lại tem đi.
+1371 - Em nói, bảo em ra đại sứ quán ngay... - Anh nghe rồi, nghe rồi.
+1372 Vậy nói đi.
+1373 Reggie, nghe anh này. Có điều anh muốn giải thích.
+1374 Khỏi. Em sẽ đi một mình.
+1375 Sao em nghĩ họ quan tâm đến nó?
+1376 Có một phần tư triệu thôi. Sửa sổ sách còn tốn hơn thế.
+1377 Với tư cách người đóng thuế...
+1378 Ai đóng thuế? Kẻ gian đâu có đóng thuế.
+1379 - Xin lỗi, anh lính... - Thủy quân lục chiến, thưa cô.
+1380 Xin lỗi anh. Tôi gặp ai để trả lại tiền chính phủ bị mất cắp?
+1381 Cô thử Bộ Tài chính xem.
+1382 Phòng 217, tầng hai, ông Cruikshank.
+1383 217. Cảm ơn anh.
+1384 Ờ, anh không vào cùng em được không?
+1385 Nhìn ngần ấy tiền bị đem cho chắc anh nổi mẩn mất.
+1386 Cho tôi gặp ông Cruikshank. Tôi là Lampert.
+1387 Vâng.
+1388 - Ông Cruikshank? Có cô Lamp... - Bà.
+1389 Bà Lampert muốn gặp ông.
+1390 - Vâng, thưa ông. Mời bà vào. - Cảm ơn cô.
+1391 Đúng là đồ xấu tính,
+1392 tồi tệ,
+1393 đáng khinh, gian dối...
+1394 Gian dối? Anh tưởng em phải mừng khi biết anh không phải kẻ gian chứ.
+1395 Anh còn không thành thật được cả chuyện mình không thành thật.
+1396 Sao anh không nói?
+1397 - Bọn anh không được phép. Nào, đưa tem cho anh. - Không.
+1398 Khoan. Làm sao Dyle có văn phòng trong tòa nhà này?
+1399 - Em gặp hắn khi nào? Lúc mấy giờ ấy. - Khoảng 1 giờ.
+1400 Giờ ăn trưa. Chắc hắn tính trước rồi.
+1401 Tìm một văn phòng hay để ngỏ rồi vào ngồi lúc em đến.
+1402 Vậy sao em biết đây là văn phòng của anh?
+1403 Bà Foster, ghi một thông báo gửi Bartholomew bên An ninh, đề nghị...
+1404 Bartholomew!
+1405 đề nghị khóa các văn phòng đại sứ quán trong giờ ăn trưa.
+1406 Ừm. Bắt đầu từ phòng của ông ấy.
+1407 - Đưa tem cho anh. Nào. - Hôm nay tên anh là gì?
+1408 - Brian. - Brian Cruikshank.
+1409 Em mà phải mang cái họ đó thì cũng đáng đời.
+1410 - Ai bảo em phải mang họ nào đâu? - Có bà Cruikshank không?
+1411 - Có. - Nhưng bọn anh ly hôn rồi.
+1412 Không.
+1413 Ồ.
+1414 Mẹ anh. Bà sống ở Detroit.
+1415 Em sẽ thích bà. Bà cũng sẽ thích em. Nào, đưa tem đây.
+1416 Không, đến khi anh chứng minh anh thật là Brian Cruikshank.
+1417 Tuần sau anh ghi nó lên giấy đăng ký kết hôn. Được chưa?
+1418 Đừng câu giờ. Em muốn xem giấy tờ ngay.
+1419 - Anh không nói dối trên giấy tờ. - Anh không chứng minh được. Anh vẫn đang...
+1420 "Giấy đăng ký kết hôn"?
+1421 Anh vừa nói "giấy đăng ký kết hôn" à?
+1422 Đừng đổi chủ đề. Đưa tem cho anh đi.
+1423 Ôi, em yêu anh, Adam, Alex, Peter, Brian, tên gì cũng được.
+1424 Ôi, em yêu anh.
+1425 Em mong mình có thật nhiều con trai.
+1426 Mình sẽ đặt cho chúng tất cả tên của anh.
+1427 Trước khi bắt đầu chuyện đó, đưa tem cho anh được chưa?

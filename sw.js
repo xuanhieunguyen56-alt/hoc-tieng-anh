@@ -1,7 +1,7 @@
 // Có mạng: lấy bản mới nhất. Mất mạng: mở bản đã lưu.
-const C = "hta-7";
+const C = "hta-8";
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(["./", "icon-192.png", "manifest.webmanifest"]))); self.skipWaiting(); });
-self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => clients.claim())));
+self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C && x !== "hta-sub").map(x => caches.delete(x)))).then(() => clients.claim())));
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || (u.origin !== location.origin && !/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))) return;
