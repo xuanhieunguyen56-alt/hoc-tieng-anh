@@ -123,6 +123,7 @@ nav .badge{position:absolute;top:4px;left:calc(50% + 8px);background:var(--brand
 .lhead .x svg{width:26px;height:26px}
 .ltime{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--mute);min-width:48px;text-align:right}.ltime.late{color:light-dark(#b3261e,#ff9a92)}.ltime[hidden]{display:none}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px;max-width:380px}.cal span{font-size:12px;color:var(--mute);text-align:center}.cal i{font-style:normal;aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:13px;background:light-dark(#eef0ee,#262b28);color:var(--mute)}.cal .a{background:light-dark(#cfe9d9,#1f4a35);color:var(--ink)}.cal .b{background:light-dark(#0f6b47,#5fd39f);color:light-dark(#fff,#08251a);font-weight:700}.cal .n{outline:2px solid var(--sund);outline-offset:1px}.cal .f{opacity:.35}
+.aist{padding-left:22px;margin:8px 0}.aist li{margin:4px 0}.aist .lnk{min-height:32px}
 .lnk{display:inline-flex;align-items:center;min-height:44px;color:var(--brand);font-weight:600;text-decoration:underline;font-size:15px}
 .prog{flex:1;height:16px;background:light-dark(#ece3df,#2e2423);border-radius:8px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--brand);border-radius:8px;transition:width .3s}
@@ -934,8 +935,172 @@ const TESTS = [
   {k:"vocab", n:"Đề từ vựng", d:"20 câu chọn nghĩa và chọn từ"},
   {k:"listen", n:"Đề nghe", d:"15 câu: nghe từ và nghe câu"},
   {k:"gram", n:"Đề ngữ pháp", d:"15 câu điền vào chỗ trống"},
-  {k:"toeic", n:"Mini TOEIC", d:"Nghe + Đọc đủ 7 Part, 28 câu, ước tính điểm trên thang 990"}
+  {k:"toeic", n:"Mini TOEIC", d:"Nghe + Đọc đủ 7 Part, 28 câu, ước tính điểm trên thang 990"},
+  {k:"full", n:"Đề TOEIC đầy đủ", d:"200 câu như thi thật: 100 nghe, 100 đọc, 120 phút"},
+  {k:"fl", n:"Chỉ phần Nghe", d:"100 câu, Part 1 đến 4, 45 phút"},
+  {k:"fr", n:"Chỉ phần Đọc", d:"100 câu, Part 5 đến 7, 75 phút"}
 ];
+/* ĐỀ TOEIC ĐẦY ĐỦ (tự soạn). Đáp án đúng luôn viết đầu tiên, app tự xáo khi hiện. */
+const FT1 = [
+["Một người đàn ông đội mũ bảo hộ đang leo lên chiếc thang dựng cạnh tòa nhà.", ["He's climbing a ladder.","He's painting a fence.","He's carrying some bricks.","He's taking off his helmet."], "climb a ladder = leo thang. Anh ấy đang đội mũ, không phải đang cởi mũ (take off)."],
+["Hai người phụ nữ đứng ở quầy, một người đang đưa thẻ cho nhân viên thu ngân.", ["A customer is handing a card to a cashier.","A cashier is counting some coins.","The women are sitting at a table.","Some shelves are being cleaned."], "hand something to someone = đưa cái gì cho ai."],
+["Nhiều ô tô đậu thành hàng dọc theo một con phố. Không có người.", ["Some cars are parked along the street.","A driver is getting out of a car.","Some cars are being washed.","The street is being repaired."], "Không có người nên loại các câu có hành động đang diễn ra."],
+["Một nhóm người ngồi quanh bàn họp, nhìn vào màn hình có biểu đồ.", ["They're looking at a screen.","They're leaving the room.","They're moving a table.","They're shaking hands."], "look at a screen = nhìn vào màn hình."],
+["Một người phụ nữ đứng trong bếp, đang thái rau trên thớt.", ["She's cutting some vegetables.","She's washing the dishes.","She's setting the table.","She's opening a refrigerator."], "cut vegetables = thái rau. set the table = dọn bàn ăn."],
+["Những chiếc ghế trống được xếp chồng lên nhau ở góc phòng.", ["Some chairs have been stacked in a corner.","People are sitting on the chairs.","Some chairs are being delivered.","A table has been placed outside."], "have been stacked = đã được xếp chồng lên nhau (nói về kết quả)."]
+];
+const FT2 = [
+"Where can I find the printer paper?|In the cabinet by the door.|About ten pages.|Yes, it's a new printer.|Where hỏi nơi chốn → in the cabinet.",
+"When is the report due?|By Friday afternoon.|To the finance team.|It's quite long.|When hỏi thời gian → by Friday.",
+"Who's going to lead the training session?|Mr. Tanaka from human resources.|In the main hall.|It starts at nine.|Who hỏi người.",
+"Why was the flight delayed?|Because of heavy fog.|At gate fifteen.|For about two weeks.|Why hỏi lý do → because of.",
+"How often do you visit the Tokyo office?|Twice a year.|By train.|It's on the fifth floor.|How often hỏi tần suất.",
+"Would you like tea or coffee?|Coffee would be great.|Yes, I would.|At the café downstairs.|Câu hỏi chọn một trong hai không trả lời Yes/No.",
+"Didn't you order the new chairs?|Yes, they'll arrive tomorrow.|He's sitting over there.|In alphabetical order.|order = đặt hàng. “alphabetical order” là bẫy lặp từ.",
+"Could you help me move this desk?|Sure, just give me a minute.|It's a nice desk.|He moved last year.|Lời nhờ giúp → Sure.",
+"The meeting has been moved to room 204, hasn't it?|That's what I heard.|It's a moving story.|For two hours.|Câu hỏi đuôi hỏi xác nhận → tôi cũng nghe vậy.",
+"How was the conference in Seoul?|It was very informative.|By plane, I think.|Next March.|How was hỏi nhận xét.",
+"I can't open this file.|Let me take a look.|It opens at eight.|On the top shelf.|Người nói gặp khó khăn → đề nghị xem giúp.",
+"Which bus goes to the airport?|Number 38.|About forty minutes.|I bought a ticket.|Which bus → số xe.",
+"What time does the pharmacy close?|I'm not sure. Let's check online.|Close to the bank.|Some medicine.|“Không chắc, để xem trên mạng” là câu đáp hợp lý hay gặp. close to = gần, là bẫy.",
+"Have you finished the budget proposal?|Almost. I just need the sales figures.|It was expensive.|Yes, I've met him.|Almost = gần xong.",
+"Why don't we take a short break?|Good idea. I need some fresh air.|Because it's broken.|It took three days.|Why don't we… là lời rủ, không hỏi lý do.",
+"Who should I talk to about my vacation request?|Ms. Lopez handles that.|I went to Spain.|For two weeks.|Who → tên người phụ trách.",
+"Is the elevator still out of order?|No, it was fixed this morning.|I ordered it online.|On the third floor.|out of order = hỏng.",
+"How much does it cost to ship this package?|That depends on the weight.|It's a large ship.|By next Monday.|cost → tùy cân nặng. ship ở đây là động từ gửi hàng.",
+"Should I call the client now or wait until tomorrow?|I'd do it right away.|He's a good client.|I waited for an hour.|Chọn giữa hai việc → làm ngay.",
+"Where did you park your car?|Across from the hotel.|At seven thirty.|It's a beautiful park.|park = đỗ xe; “beautiful park” (công viên) là bẫy.",
+"Do you know who left this umbrella here?|I think it's Daniel's.|Turn left at the corner.|It might rain.|left (bỏ quên) khác left (bên trái).",
+"The new receptionist is very friendly.|Yes, everyone likes her.|At the reception desk.|I received it yesterday.|Lời nhận xét → đồng ý.",
+"When will the renovation be completed?|Not until the end of the month.|Yes, completely.|A new kitchen.|When → not until = phải đến.",
+"Aren't you coming to the company picnic?|I have to work that day.|It was a nice picture.|No, she's from Canada.|Trả lời gián tiếp: bận làm nên không đi.",
+"What did the manager say about our idea?|She wants to hear more details.|Yes, he's the manager.|In the meeting room.|What did … say → nội dung phản hồi."
+];
+const FT3 = [
+{au:["M|Hi, I'd like to return this jacket. I bought it last week, but the zipper doesn't work.","W|I'm sorry to hear that. Do you have your receipt?","M|Yes, here it is. I'd actually prefer to exchange it for the same jacket.","W|Let me see if we have another one in your size. Please wait here for a moment."],
+ qs:["What is the problem with the jacket?|The zipper is broken|It is the wrong color|It is too small|The price was wrong|“the zipper doesn't work”.","What does the man want to do?|Exchange the item|Get a refund|Buy a second jacket|Speak to a manager|“I'd prefer to exchange it”.","What will the woman probably do next?|Check the stock|Print a receipt|Call another store|Repair the jacket|“Let me see if we have another one”."]},
+{au:["W|Kevin, are you ready for the presentation on Thursday?","M|Almost. The slides are finished, but I'm still waiting for the latest sales numbers from the marketing team.","W|I can ask Julia to send them today. She's in a meeting until eleven.","M|That would be a big help. I'd like to practice tomorrow morning."],
+ qs:["What are the speakers discussing?|A presentation|A job interview|A business trip|A new product|“ready for the presentation”.","What does the man still need?|Sales numbers|A projector|A meeting room|Some slides|“still waiting for the latest sales numbers”.","What does the woman offer to do?|Contact a colleague|Change the date|Review the slides|Attend a meeting|“I can ask Julia to send them”."]},
+{au:["M|Good evening. I have a reservation for two nights under the name Carter.","W|Welcome, Mr. Carter. I see that you booked a single room, but we can offer you a room with a sea view for only twenty dollars more.","M|That sounds lovely. Is breakfast included?","W|Yes, it's served from six thirty to ten on the second floor."],
+ qs:["Where does the woman most likely work?|At a hotel|At a travel agency|At a restaurant|At an airport|“reservation for two nights”.","What does the woman offer the man?|A better room|A free dinner|A city map|A later checkout|“a room with a sea view for twenty dollars more”.","What does the man ask about?|Breakfast|Parking|Internet access|A swimming pool|“Is breakfast included?”"]},
+{au:["W|Hello, this is Grace Miller. I have an appointment with Dr. Patel tomorrow at two, but something has come up at work.","M|I see. Would you like to reschedule? Dr. Patel is free on Wednesday at ten or on Friday at four.","W|Friday at four would be perfect. Should I bring anything?","M|Just your insurance card, please. And arrive ten minutes early to fill out a form."],
+ qs:["Why is the woman calling?|To change an appointment|To ask for test results|To pay a bill|To find an address|Cô ấy bận việc nên muốn dời lịch.","When will the woman visit Dr. Patel?|On Friday|On Wednesday|Tomorrow|On Monday|“Friday at four would be perfect”.","What is the woman asked to do?|Come a little early|Send an e-mail|Bring a doctor's letter|Pay in cash|“arrive ten minutes early”."]},
+{au:["M|The copy machine on this floor has stopped again. That's the third time this month.","W|I know. I called the repair company, but they can't send anyone until Monday.","M|But I have to make fifty copies of the contract by this afternoon.","W|Why don't you use the one on the sixth floor? The design team said we could use it anytime."],
+ qs:["What is the problem?|A machine is not working|A contract is missing|An employee is late|A delivery was canceled|“The copy machine has stopped again”.","What does the man need to do today?|Copy some documents|Repair a machine|Meet a designer|Sign a contract|“make fifty copies of the contract”.","What does the woman suggest?|Going to another floor|Waiting until Monday|Buying a new machine|Calling a printing shop|“use the one on the sixth floor”."]},
+{au:["W|I'm thinking about joining the gym near our office. Do you still go there?","M|Yes, three times a week. The equipment is new, and it's never crowded in the morning.","W|How much is the membership?","M|It's forty dollars a month, but if you sign up before the end of June, the first month is free."],
+ qs:["What are the speakers mainly talking about?|A gym|A restaurant|An office move|A sports event|“joining the gym”.","What does the man say about the mornings?|It is not busy|Classes are free|The gym is closed|Parking is difficult|“never crowded in the morning”.","What can people get if they join before the end of June?|A free month|A sports bag|A personal trainer|A lower monthly price|“the first month is free”."]},
+{au:["M|Excuse me, does this train stop at Central Station?","W|No, this is an express train. You need the local train from platform three.","M|Oh, thank you. Do you know when the next one leaves?","W|In about five minutes, so you should hurry. You can take the stairs over there."],
+ qs:["Where are the speakers?|At a train station|On a bus|At an airport|In a taxi|“train”, “platform three”.","What does the woman tell the man to do?|Take a different train|Buy another ticket|Wait in the lobby|Call the station|“You need the local train”.","Why should the man hurry?|A train is leaving soon|A shop is closing|A meeting has started|The stairs are crowded|“In about five minutes”."]},
+{au:["W|Mr. Dawson, I've looked at your application. You have a lot of experience in customer service.","M|Thank you. I worked at a call center for six years, and I led a team of twelve people for the last two.","W|That's impressive. This job sometimes requires working on weekends. Would that be a problem?","M|Not at all. I did that in my last job too."],
+ qs:["What is taking place?|A job interview|A sales meeting|A training class|A product test|“your application”, “This job…”.","What does the man say about his last two years at the call center?|He managed a team|He worked abroad|He sold equipment|He studied business|“I led a team of twelve people”.","What does the woman ask about?|Weekend work|Computer skills|A start date|Salary|“requires working on weekends”."]},
+{au:["M|Hi, I'm calling about the apartment on Hill Street. Is it still available?","W|Yes, it is. It has two bedrooms, and it's a five-minute walk from the subway.","M|Great. Could I see it this weekend?","W|I'll be showing it on Saturday between one and three. Please bring some identification with you."],
+ qs:["Why is the man calling?|To ask about an apartment|To report a problem|To order furniture|To sell a house|“calling about the apartment”.","What does the woman say about the apartment?|It is near the subway|It has a garden|It was recently painted|It has three bedrooms|“a five-minute walk from the subway”.","What should the man bring on Saturday?|Identification|A deposit|A rental contract|A photograph|“bring some identification”."]},
+{au:["W|We've received more than two hundred orders since the advertisement came out.","M|That's fantastic, but I'm worried about the warehouse. We only have three people packing boxes.","W|You're right. Let's hire some temporary workers for this month.","M|I'll contact the agency we used last year. They were quick and reliable."],
+ qs:["What has caused the increase in orders?|An advertisement|A price cut|A new website|A holiday|“since the advertisement came out”.","What is the man concerned about?|The number of workers|The quality of a product|The cost of shipping|The size of the boxes|Kho chỉ có 3 người đóng gói.","What will the man do?|Contact an agency|Place an advertisement|Visit the warehouse|Talk to customers|“I'll contact the agency”."]},
+{g:"BẢNG GIÁ VÉ BẢO TÀNG\nAdults: $12\nStudents: $8\nChildren under 6: Free\nGroups (10 or more): $6 each", au:["M|Hello. I'd like tickets for my family, please. That's my wife and me, and our son.","W|How old is your son?","M|He just turned five. And could you tell me when the next tour begins?","W|At eleven o'clock, right here in the lobby. You have about fifteen minutes, so you can visit the gift shop first."],
+ qs:["Look at the graphic. How much will the man pay in total?|$24|$12|$36|$32|Hai người lớn 12 × 2 = 24; con 5 tuổi (dưới 6) miễn phí.","What does the man ask about?|A tour time|A parking area|A special exhibit|A guidebook|“when the next tour begins”.","What does the woman suggest?|Going to the gift shop|Coming back tomorrow|Buying tickets online|Having lunch|“you can visit the gift shop first”."]},
+{g:"LỊCH PHÒNG HỌP, THỨ BA\n9:00  Sales team\n10:00  (free)\n11:00  Design team\n1:00  Interview", au:["W|David, I need a room for a video call with our clients in Berlin tomorrow. Is the conference room free?","M|Tomorrow is Tuesday, right? Let me check the schedule. There's one open hour in the morning.","W|That works. The call should take less than an hour.","M|I'll put your name on it. And remember, the camera in that room is new, so you should test it before the call."],
+ qs:["Look at the graphic. What time will the woman use the room?|At 10:00|At 9:00|At 11:00|At 1:00|Buổi sáng chỉ còn 10:00 là trống.","What will the woman do in the room?|Speak with clients|Interview a candidate|Train new staff|Meet the design team|“a video call with our clients”.","What does the man remind the woman to do?|Test a camera|Lock the door|Invite David|Print a schedule|“you should test it before the call”."]},
+{g:"THỰC ĐƠN TRƯA\nSet A: Chicken and rice, $9\nSet B: Fish and salad, $11\nSet C: Vegetable pasta, $8\nSet D: Beef sandwich, $10", au:["M|What are you going to have for lunch? I'm getting the beef sandwich.","W|I don't eat meat or fish, so there's only one choice for me.","M|The pasta here is excellent. I had it last week.","W|Good to know. By the way, shall we sit outside? It's such a nice day."],
+ qs:["Look at the graphic. How much will the woman's lunch cost?|$8|$9|$10|$11|Không ăn thịt cá → Set C, $8.","What does the man say about the pasta?|He has tried it before|It is too expensive|It is sold out|He cannot eat it|“I had it last week”.","What does the woman suggest?|Sitting outside|Sharing a dish|Paying by card|Going to another restaurant|“shall we sit outside?”"]}
+];
+const FT4 = [
+{au:["W|Good morning, shoppers. Welcome to Fresh Valley Market. Today only, all fruit juice is half price. You can find it in aisle six, next to the bakery. Also, our parking area will be closed for cleaning at eight tonight, so please move your cars before then. Thank you for shopping with us."],
+ qs:["Where is the announcement being made?|At a supermarket|At a car wash|At a restaurant|At a fruit farm|“shoppers”, “Market”.","What is on sale today?|Fruit juice|Bread|Vegetables|Coffee|“all fruit juice is half price”.","What will happen at eight o'clock?|A parking area will close|The bakery will open|A sale will begin|Music will be played|“our parking area will be closed at eight”."]},
+{au:["M|Hi, Ms. Reed. This is Paul from City Auto Repair. Your car is ready. We changed the oil and replaced one of the tires. The total comes to one hundred and eighty dollars. We're open until six today, but we'll be closed tomorrow because of the holiday. If you can't come today, please call me back."],
+ qs:["Who is the speaker?|A repair shop worker|A taxi driver|A car salesperson|A bank employee|“City Auto Repair”.","What was replaced?|A tire|A window|A battery|A door|“replaced one of the tires”.","Why will the business be closed tomorrow?|It is a holiday|It is being painted|Staff are in training|A machine is broken|“because of the holiday”."]},
+{au:["W|Attention, all staff. The fire alarm system will be tested this afternoon at three o'clock. You will hear a loud bell for about two minutes. There is no need to leave the building. If you are expecting visitors at that time, please let them know in advance. Thank you for your cooperation."],
+ qs:["What will happen at three o'clock?|An alarm will be tested|A visitor will arrive|A building will close|A class will begin|“The fire alarm system will be tested”.","How long will the noise last?|About two minutes|About ten minutes|About half an hour|About an hour|“for about two minutes”.","What are listeners asked to do?|Inform their visitors|Leave the building|Turn off computers|Close the windows|“let them know in advance”."]},
+{au:["M|Welcome to the Harbor City walking tour. My name is Leo, and I'll be your guide for the next two hours. We'll begin at the old lighthouse, which was built in 1890, and finish at the fish market, where you can try some local food. It's quite sunny today, so please drink plenty of water. Now, let's get started."],
+ qs:["Who is the speaker?|A tour guide|A fisherman|A chef|A history teacher|“I'll be your guide”.","Where will the tour end?|At a fish market|At a lighthouse|At a museum|At a hotel|“finish at the fish market”.","What does the speaker advise listeners to do?|Drink water|Wear a jacket|Stay together|Take photographs|“drink plenty of water”."]},
+{au:["W|In local news, the Green Street Bridge will reopen to traffic this Saturday, two weeks earlier than planned. The bridge has been closed since March for repairs. City officials say that the new bridge has a wider path for bicycles. To celebrate, there will be a small concert near the bridge on Saturday at noon."],
+ qs:["What is the news report mainly about?|The reopening of a bridge|A bicycle race|A traffic accident|A new concert hall|“the bridge will reopen”.","What is mentioned about the project?|It finished early|It cost too much|It was canceled|It will continue until March|“two weeks earlier than planned”.","What will take place on Saturday?|A concert|An election|A road test|A press meeting|“there will be a small concert”."]},
+{au:["M|Thank you for calling Bright Bank. Our offices are now closed. Our business hours are Monday to Friday, from nine to five. If you have lost your card, please press one to speak to an agent right away. For information about our new savings account, please visit our website. Thank you, and have a good day."],
+ qs:["What kind of business is this?|A bank|A post office|A phone company|A travel agency|“Bright Bank”.","Why should a caller press one?|To report a lost card|To open an account|To hear the business hours|To make an appointment|“If you have lost your card, press one”.","What can be found on the website?|Details about a savings account|A map of the offices|Job openings|Opening hours on holidays|“For information about our new savings account”."]},
+{au:["W|Before we finish today's meeting, I have some good news. Our Hanoi branch had its best year ever, with sales up by thirty percent. I want to thank Mr. Long and his team for their hard work. Next month, Mr. Long will visit our office and share his ideas with us. Please prepare some questions for him."],
+ qs:["What good news does the speaker share?|Sales increased|A new branch opened|A prize was given|Salaries will go up|“sales up by thirty percent”.","Who is Mr. Long?|The leader of a team in Hanoi|A new customer|A bank manager|A newspaper reporter|“Mr. Long and his team”, chi nhánh Hà Nội.","What are listeners asked to do?|Prepare questions|Visit Hanoi|Write a report|Book a hotel|“Please prepare some questions”."]},
+{au:["M|Are you tired of carrying a heavy laptop? Meet the new Feather Ten. It weighs less than one kilogram, and the battery lasts for eighteen hours. Order online before December thirty-first and you will receive a free carrying case. The Feather Ten: light on your shoulder, strong at work."],
+ qs:["What is being advertised?|A laptop|A suitcase|A mobile phone|A backpack|“heavy laptop… Meet the new Feather Ten”.","What is special about the product?|It is very light|It is waterproof|It has a large screen|It comes in many colors|“weighs less than one kilogram”.","How can customers get a free case?|By ordering online|By visiting a store|By writing a review|By buying two items|“Order online before December 31”."]},
+{g:"LỊCH HỘI THẢO\n9:30  Opening talk\n10:30  Online Marketing\n1:00  Customer Service\n2:30  Team Building", au:["W|Good morning, everyone, and welcome to the Small Business Workshop. I have one change to announce. Mr. Allen's train is late, so his talk on customer service will be given in the last time slot of the day. The team building session will move to one o'clock. Lunch will be served in the garden at noon. Enjoy the workshop."],
+ qs:["Why has the schedule been changed?|A speaker will arrive late|A room is too small|Lunch is not ready|Few people signed up|“Mr. Allen's train is late”.","Look at the graphic. When will Mr. Allen give his talk?|At 2:30|At 9:30|At 10:30|At 1:00|Khung cuối trong ngày là 2:30.","Where will lunch be served?|In the garden|In the lobby|In a restaurant|In the main hall|“in the garden at noon”."]},
+{g:"SƠ ĐỒ TẦNG\nRoom 1: Paintings\nRoom 2: Photographs\nRoom 3: Sculptures\nRoom 4: Children's art", au:["M|Welcome to the Lakeside Gallery. Before you begin, here is some useful information. The room with the photographs is closed today because we are putting in new lights. All other rooms are open. You may take pictures, but please do not use a flash. At four o'clock, the artist Emma Lee will sign copies of her book at the entrance."],
+ qs:["Look at the graphic. Which room is closed today?|Room 2|Room 1|Room 3|Room 4|Phòng ảnh chụp (Photographs) là Room 2.","What are visitors asked not to do?|Use a flash|Take pictures|Bring children|Touch the lights|“please do not use a flash”.","What will happen at four o'clock?|An artist will sign books|The gallery will close|A tour will start|A film will be shown|“will sign copies of her book”."]}
+];
+const FT5 = [
+"All employees must ___ their time sheets by Friday.|submit|submits|submitting|submission|Sau must là động từ nguyên mẫu.",
+"The new restaurant is ___ located near the train station.|conveniently|convenient|convenience|conveniences|Bổ nghĩa cho located → trạng từ.",
+"Ms. Ortega will be on vacation ___ July 3 to July 10.|from|since|at|during|from … to … = từ … đến ….",
+"The store offers free ___ on orders over $50.|delivery|deliver|delivered|delivers|Sau tính từ free cần danh từ.",
+"Mr. Kim asked the assistant to send ___ the updated file.|him|he|his|himself|Sau động từ send cần tân ngữ. himself sai vì người gửi là trợ lý.",
+"The meeting was postponed ___ several managers were sick.|because|despite|due to|unless|Sau chỗ trống là một mệnh đề → because. due to và despite đi với danh từ.",
+"Our prices are ___ than those of our competitors.|lower|low|lowest|lowly|Có than → so sánh hơn.",
+"The package ___ yesterday, but it was damaged.|arrived|arrives|will arrive|has arrived|yesterday → quá khứ đơn.",
+"Please keep your receipt ___ you want to return the item.|in case|so|although|instead of|in case = phòng khi.",
+"The company has ___ more than fifty new workers this year.|hired|hire|hiring|hires|has + V3.",
+"Visitors must wear a badge at all ___ inside the factory.|times|time|timing|timer|at all times = mọi lúc.",
+"Ms. Chen is responsible ___ training new staff.|for|to|with|of|be responsible for.",
+"The hotel ___ was built in 1920 is now a museum.|that|who|where|what|Thay cho vật, làm chủ ngữ → that.",
+"The software is easy to use, ___ it is quite expensive.|but|or|because|so|Hai ý trái ngược → but.",
+"Tickets can be ___ online or at the box office.|purchased|purchase|purchasing|purchases|can be + V3 (bị động).",
+"The marketing team worked ___ to finish the campaign on time.|hard|hardly|harder than|hardness|hard = chăm chỉ (trạng từ). hardly = hầu như không.",
+"Mr. Silva has worked here ___ 2015.|since|for|in|until|Hiện tại hoàn thành + mốc thời gian → since.",
+"If it rains tomorrow, the event ___ indoors.|will be held|is holding|was held|held|Câu điều kiện loại 1, bị động ở tương lai.",
+"We are looking forward to ___ with you.|working|work|worked|works|look forward to + V-ing.",
+"The report contains ___ information about our customers.|useful|usefully|use|user|Trước danh từ information cần tính từ.",
+"Please turn off the lights ___ leaving the office.|before|by|while|until|before + V-ing = trước khi.",
+"The manager was ___ with the results of the survey.|satisfied|satisfying|satisfy|satisfaction|Người cảm thấy hài lòng → satisfied with.",
+"Neither the director ___ the assistant was able to attend.|nor|or|and|but|neither … nor ….",
+"The number of customers has increased ___ over the past year.|significantly|significant|significance|signify|Bổ nghĩa cho động từ increased → trạng từ.",
+"Applicants should have ___ least two years of experience.|at|in|on|by|at least = ít nhất.",
+"Ms. Park ___ the contract when the phone rang.|was signing|signs|has signed|will sign|Việc đang xảy ra thì việc khác xen vào → quá khứ tiếp diễn.",
+"This is the ___ building in the city.|tallest|taller|tall|more tall|the + so sánh nhất.",
+"Employees are ___ to use their phones during meetings.|not allowed|not allow|allowing not|no allowance|be (not) allowed to = (không) được phép.",
+"The factory will close for a week so that new machines can be ___.|installed|invited|informed|improvised|install = lắp đặt máy móc.",
+"___ the bad weather, many people came to the opening.|Despite|Although|Because|However|Sau chỗ trống là danh từ → Despite. Although đi với mệnh đề."
+];
+const FT6 = [
+{tx:"To: All staff\nFrom: Building Management\nSubject: Elevator repairs\n\nPlease note that the main elevator will be out of __(1)__ on Wednesday, October 8, from 9 a.m. to 3 p.m. During this time, workers will __(2)__ several old parts. __(3)__ If you need to move heavy items, please do so before Wednesday. We are sorry for __(4)__ problems this may cause.",
+ qs:["(1)|service|serve|server|serving|out of service = ngừng hoạt động.","(2)|replace|replaced|replacing|replacement|Sau will là động từ nguyên mẫu.","(3)|You may use the stairs or the elevator near the back door.|The elevator was very popular last year.|We are now hiring new building managers.|Lunch will be served at noon.|Câu hợp ý: chỉ cách đi khác khi thang hỏng.","(4)|any|every|much|none|any problems = bất kỳ vấn đề nào."]},
+{tx:"Dear Ms. Foster,\n\nThank you for __(1)__ for the position of assistant editor at Maple Books. We were impressed by your experience and would like to invite you to an interview. __(2)__ It should take about forty minutes.\n\nPlease bring two samples of your work __(3)__ you. If this time is not __(4)__ for you, call me at 555-0170.\n\nSincerely,\nHenry Wells",
+ qs:["(1)|applying|apply|applied|application|Sau giới từ for là V-ing.","(2)|The interview will be held on May 6 at 10 a.m. in our main office.|Your order will be sent next week.|We are sorry that the job is no longer available.|Our books are sold in many countries.|Câu sau “It should take…” cần “it” là buổi phỏng vấn.","(3)|with|to|for|at|bring something with you = mang theo.","(4)|convenient|convenience|conveniently|conveniences|Sau is not cần tính từ."]},
+{tx:"Sunrise Bakery is moving!\n\nAfter ten years on Oak Street, we are happy to announce that we will move to a __(1)__ shop at 25 River Road. The new shop has more seats and a small garden. __(2)__, we will offer coffee and fresh sandwiches every day.\n\nOur last day on Oak Street is June 14. __(3)__ Visit us in the first week and __(4)__ a free cookie with any drink!",
+ qs:["(1)|larger|large than|largely|largest of|Tính từ so sánh hơn đứng trước danh từ shop.","(2)|In addition|However|For example|Otherwise|Thêm một ý nữa → In addition.","(3)|The new shop will open on June 20.|We have never sold bread before.|Oak Street is a very long street.|Please return the books on time.|Sau ngày cuối ở chỗ cũ là ngày mở chỗ mới.","(4)|receive|received|receiving|to receive|Câu mệnh lệnh: Visit … and receive …."]},
+{tx:"Thank you for buying the CleanAir 300. Before you use the machine for the __(1)__ time, remove the plastic cover from the filter. Place the machine on a flat surface, at least thirty centimeters __(2)__ the wall. __(3)__ When the light turns red, it is time to change the filter. New filters can be __(4)__ from our website.",
+ qs:["(1)|first|once|one|firstly|for the first time = lần đầu.","(2)|from|of|by|on|cách … tính từ tường → from.","(3)|Then press the green button to start it.|The machine was invented by accident.|Your wall should be painted white.|We hope you enjoyed your meal.|Đang hướng dẫn từng bước → bước tiếp theo là bật máy.","(4)|ordered|order|ordering|orders|can be + V3."]}
+];
+const FT7 = [
+{tx:"Lost Cat\n\nOur gray cat, Smoky, has been missing since Sunday evening. He was last seen near Pine Park. He is wearing a blue collar with a small bell. He is friendly but afraid of dogs.\n\nIf you find him, please call Nina at 555-0126. We are offering a $50 reward.",
+ qs:["Why was the notice written?|To find a missing pet|To sell a cat|To advertise a park|To offer dog training|“has been missing”.","What is mentioned about Smoky?|He is wearing a collar|He likes dogs|He is black|He is very young|“wearing a blue collar”."]},
+{tx:"Anna (9:12 A.M.)  Hi Tom, I'm stuck in traffic. I'll be about 20 minutes late.\nTom (9:13 A.M.)  No worries. The clients aren't here yet either.\nAnna (9:14 A.M.)  Great. Could you turn on the projector and put some water on the table?\nTom (9:15 A.M.)  Already done.\nAnna (9:15 A.M.)  You're the best! See you soon.",
+ qs:["Why did Anna write to Tom?|She will be late|She lost a file|She cannot find the office|She wants to cancel a meeting|“I'll be about 20 minutes late”.","At 9:15 A.M., what does Tom mean when he writes, “Already done”?|He has prepared the room|He has met the clients|He has finished a report|He has left the office|Anna nhờ bật máy chiếu và để nước → anh ấy đã làm xong."]},
+{tx:"BLUE LAKE HOTEL\nGuest receipt\n\nGuest: Mr. Oscar Lind\nArrival: March 4     Departure: March 6\nRoom, 2 nights at $90      $180\nBreakfast                          Free\nAirport bus                         $15\nLaundry                              $10\nTotal                                   $205\nPaid by credit card",
+ qs:["How many nights did Mr. Lind stay?|Two|One|Three|Four|“2 nights”.","What did Mr. Lind NOT have to pay for?|Breakfast|Laundry|The airport bus|The room|Breakfast: Free."]},
+{tx:"SUMMER ART CLASSES AT THE COMMUNITY CENTER\n\nLearn to paint with local artist Rosa Marin! Classes meet every Tuesday from 6 to 8 p.m., starting July 5. No experience is necessary. All paints and brushes are provided, but please wear old clothes.\n\nThe cost is $60 for six weeks. Space is limited to 12 students. Sign up at the front desk by June 28.",
+ qs:["What should students do?|Wear old clothes|Bring brushes|Show their paintings|Buy paint|“please wear old clothes”.","What is indicated about the classes?|Beginners are welcome|They are held in the morning|They are free|They last for a year|“No experience is necessary”."]},
+{tx:"To: Daniel Brooks\nFrom: Speedy Office Supplies\nSubject: Your order #4471\n\nDear Mr. Brooks,\n\nThank you for your order of 20 boxes of paper and 5 desk lamps. The paper was shipped today and should arrive within three days. Unfortunately, the desk lamps are out of stock until next Monday. We will send them as soon as we have them, and you will not pay any extra shipping cost.\n\nIf you would rather cancel the lamps, please reply to this e-mail and we will return your money.\n\nBest regards,\nCustomer Service",
+ qs:["Why was the e-mail sent?|To explain a delay|To offer a new product|To ask for payment|To thank an employee|Đèn hết hàng nên giao chậm.","When will the lamps be available?|Next Monday|Today|In three weeks|Tomorrow|“out of stock until next Monday”.","What should Mr. Brooks do if he does not want to wait?|Reply to the e-mail|Call the store|Return the paper|Visit a website|“please reply to this e-mail”."]},
+{tx:"Riverside Weekly: Local Business News\n\nWhen Maria Santos opened her small soup shop twelve years ago, she had only four tables. Today, Santos Kitchen has three locations and more than fifty employees. “I still cook every morning,” says Ms. Santos. “I want to be sure that the soup tastes right.”\n\nNext spring, she plans to publish a book of her family's recipes. Part of the money from the book will go to a local school, where she also teaches a cooking class once a month.",
+ qs:["What is the article mainly about?|A successful business owner|A new school|A cooking competition|A famous writer|Bài kể về bà Santos và chuỗi quán của bà.","What does Ms. Santos do every morning?|She cooks|She teaches|She writes|She visits a school|“I still cook every morning”.","What will Ms. Santos do next spring?|Publish a book|Open a fourth shop|Hire fifty people|Close her first shop|“she plans to publish a book”."]},
+{tx:"NOTICE TO RESIDENTS OF ELM APARTMENTS\n\nThe water will be turned off on Thursday, April 17, from 8 a.m. to 1 p.m. so that workers can repair a pipe. Please store some water the night before. Do not use washing machines during this time.\n\nThe repair work will be on floors one to three only, but all floors will be without water. If the work is not finished by 1 p.m., we will put up a new notice in the lobby.\n\nThe Management",
+ qs:["What is the purpose of the notice?|To tell people about a water stoppage|To invite people to a meeting|To announce a rent increase|To sell washing machines|“The water will be turned off”.","What are residents advised to do?|Save some water in advance|Stay at home|Clean the lobby|Call a repair worker|“store some water the night before”.","What is true about the repair?|It affects every floor|It will take two days|It is on the roof|It starts in the afternoon|“all floors will be without water”."]},
+{tx:"JOB OPENING: DELIVERY DRIVER\n\nGreen Basket delivers fresh vegetables to homes and restaurants across the city. We are looking for two part-time drivers to join our team.\n\nRequirements:\n- a driver's license for at least two years\n- able to lift boxes of up to 15 kilograms\n- polite and on time\n\nHours are 5 a.m. to 10 a.m., Monday to Saturday. We pay $18 an hour. After three months, drivers receive a free box of vegetables every week.\n\nTo apply, e-mail your résumé to jobs@greenbasket.example by September 12. Interviews will take place the following week.",
+ qs:["What does Green Basket do?|It delivers vegetables|It repairs cars|It runs a restaurant|It makes baskets|“delivers fresh vegetables”.","What is NOT a requirement for the job?|Experience in a restaurant|A driver's license|Being able to lift boxes|Being on time|Không nhắc tới kinh nghiệm làm nhà hàng.","When do drivers work?|In the early morning|In the evening|On Sundays|At night|“5 a.m. to 10 a.m.”","What do drivers get after three months?|Free vegetables|Higher pay|A company car|A week off|“a free box of vegetables every week”."]},
+{tx:"HOW TO GET MORE FROM YOUR WORKDAY\n\nMany office workers feel busy all day but finish very little. A recent survey of 800 workers found that most people check their e-mail more than thirty times a day. — [1] —\n\nExperts suggest choosing two or three fixed times for e-mail, such as 9 a.m., 1 p.m., and 4 p.m. — [2] — They also recommend doing the most difficult task first, when your mind is fresh.\n\nShort breaks are important too. — [3] — A five-minute walk every hour can help you think clearly. Finally, write tomorrow's list before you go home. — [4] —",
+ qs:["What is the article mainly about?|Working better|Writing e-mails|Finding a new job|Staying healthy at home|Bài khuyên cách làm việc hiệu quả hơn.","What did the survey find?|Workers check e-mail very often|Workers take too many breaks|Most people work at home|Few people use e-mail|“more than thirty times a day”.","What do experts recommend doing first?|A difficult task|An easy task|Reading e-mail|Taking a walk|“doing the most difficult task first”.","In which position does this sentence best belong? “Each time, they need several minutes to focus on their work again.”|[1]|[2]|[3]|[4]|“Each time” nối với việc xem e-mail hơn 30 lần một ngày → [1]."]},
+{tx:"Linda Perez (2:05 P.M.)  Hi everyone. The client wants the brochure one week earlier, on May 9. Can we do it?\nRaj Mehta (2:07 P.M.)  The text is ready. I can send it to you today.\nSophie Klein (2:08 P.M.)  I still need photos of the new building. The photographer is coming on Monday.\nLinda Perez (2:10 P.M.)  Could he come sooner?\nSophie Klein (2:11 P.M.)  Let me check. … He says he can come tomorrow afternoon.\nLinda Perez (2:13 P.M.)  Perfect. Then you can finish the design by Tuesday, and I'll take it to the printer on Wednesday.\nRaj Mehta (2:14 P.M.)  Sounds like a plan.",
+ qs:["What are the writers discussing?|A brochure|A new building site|A photo contest|A client's visit|“The client wants the brochure one week earlier”.","What does Sophie still need?|Some photos|Some text|A printer|A client's address|“I still need photos”.","When will the photographer come?|Tomorrow|On Monday|On Tuesday|On May 9|“he can come tomorrow afternoon”.","At 2:14 P.M., what does Raj mean when he writes, “Sounds like a plan”?|He agrees with Linda|He wants to hear more|He needs a new schedule|He has another idea|Nghĩa là “vậy nhé, đồng ý”."]},
+{tx:"[Quảng cáo]\nCITY BIKE RENTALS\nBasic: $5 per hour\nHalf day (4 hours): $15\nFull day (8 hours): $25\nWeekend (Saturday and Sunday): $40\nHelmets are free. Bring your ID card.\nBook online and save 10%.\n\n———\n\n[E-mail]\nTo: info@citybike.example\nFrom: Marta Novak\nDate: Thursday, August 14\n\nHello,\n\nI would like to rent two bikes for this Saturday, from 9 a.m. to 5 p.m. I tried to book online, but your website did not accept my card. Can I still get the discount if I pay in cash at your shop? My son is ten. Do you have a small bike for him?\n\nThank you,\nMarta Novak",
+ qs:["What is free for customers?|Helmets|Maps|Water|Parking|“Helmets are free”.","Which price will Ms. Novak most likely pay for each bike, before any discount?|$25|$15|$40|$5|9 giờ đến 17 giờ là 8 tiếng → cả ngày, $25.","What problem did Ms. Novak have?|Her online booking failed|Her bike was broken|She lost her ID card|The shop was closed|“your website did not accept my card”.","What does Ms. Novak ask for?|A discount|A refund|A guide|A later time|Cô ấy hỏi vẫn được giảm 10% không.","What is suggested about Ms. Novak?|She will ride with her son|She works at the shop|She rents bikes every week|She lives near the shop|Thuê hai xe, một xe nhỏ cho con trai."]},
+{tx:"[E-mail 1]\nTo: Staff\nFrom: Peter Hall, Office Manager\nDate: November 3\n\nDear all,\n\nOur year-end dinner will be on Friday, December 12. We have two choices: the Garden Grill, which is close to the office, or Bella Roma, which has live music but is thirty minutes away. Please tell me which you prefer by November 10. Also, let me know if there is any food you cannot eat.\n\nPeter\n\n———\n\n[E-mail 2]\nTo: Peter Hall\nFrom: Yuki Sato\nDate: November 5\n\nHi Peter,\n\nBoth places sound nice, but I would choose the closer one because I have to catch the last train at ten. I can't eat nuts. Also, would you like some help with the decorations? I did them two years ago and enjoyed it.\n\nYuki",
+ qs:["What is the purpose of the first e-mail?|To plan a dinner|To introduce a new manager|To change office hours|To announce a concert|“Our year-end dinner”.","What is true about Bella Roma?|It has live music|It is near the office|It is cheaper|It is closed on Fridays|“which has live music”.","Which place does Yuki prefer?|The Garden Grill|Bella Roma|The office|The train station|Yuki chọn chỗ gần → Garden Grill gần văn phòng.","Why does Yuki prefer that place?|She needs to catch a train|She likes the music|She cannot eat nuts|She lives next to it|“I have to catch the last train at ten”.","What does Yuki offer to do?|Help with decorations|Cook some food|Play music|Drive her coworkers|“help with the decorations”."]},
+{tx:"[Thông báo]\nGREENVILLE LIBRARY: SATURDAY EVENTS IN MARCH\n\nMarch 7   Story time for children, 10 a.m.\nMarch 14  Computer basics for adults, 2 p.m.\nMarch 21  Meet the author: Alan Reyes, 3 p.m.\nMarch 28  Book sale, all day\n\nAll events are free. For the computer class, please sign up, as we have only ten computers.\n\n———\n\n[Thư]\nDear Library Staff,\n\nThank you for the wonderful event last Saturday. I have read all of Mr. Reyes's books, and it was exciting to hear him talk about his new one. The room was full, so some people had to stand. Perhaps next time you could use the larger hall.\n\nI will be back next week with some friends, as we all love cheap books!\n\nYours,\nGloria Bennett",
+ qs:["For which event do people need to sign up?|Computer basics|Story time|The book sale|The author's talk|“For the computer class, please sign up”.","When did Ms. Bennett attend an event?|March 21|March 7|March 14|March 28|Cô ấy nghe Mr. Reyes nói chuyện → 21 tháng 3.","What does Ms. Bennett suggest?|Using a bigger room|Selling more tickets|Inviting another author|Starting earlier|“you could use the larger hall”.","What will Ms. Bennett do next week?|Go to a book sale|Join a computer class|Read to children|Write a book|Tuần sau là 28 tháng 3 → Book sale.","What is suggested about Mr. Reyes?|He has written several books|He works at the library|He teaches computers|He lives in Greenville|“I have read all of Mr. Reyes's books”."]},
+{tx:"[Trang web]\nSKYLINE AIR: BAGGAGE RULES\n\nEconomy: 1 bag, up to 20 kg\nEconomy Plus: 1 bag, up to 25 kg\nBusiness: 2 bags, up to 30 kg each\nExtra weight: $10 per kilogram\n\n———\n\n[E-mail]\nTo: Skyline Air Customer Service\nFrom: Victor Huang\nSubject: Flight SK 210, June 2\n\nTo whom it may concern,\n\nI flew from Taipei to Sydney on June 2 with an Economy Plus ticket. My bag weighed 24 kilograms, but the clerk at the airport charged me $40. I believe this was a mistake. I have attached a copy of my ticket and the receipt.\n\nVictor Huang\n\n———\n\n[Trả lời]\nDear Mr. Huang,\n\nWe have checked your ticket, and you are right. The clerk used the rule for Economy tickets. We are very sorry. We will return the full amount to your credit card within five days. We would also like to give you a $30 coupon for your next flight.\n\nCarla Dias, Skyline Air",
+ qs:["What is the maximum weight for one Business bag?|30 kg|20 kg|25 kg|60 kg|“up to 30 kg each”.","Why did Mr. Huang write the e-mail?|He was charged by mistake|He lost his bag|His flight was late|He wants to change his seat|“I believe this was a mistake”.","Why did the clerk charge $40?|She thought the limit was 20 kg|She weighed two bags|The bag was damaged|The ticket was too old|Theo hạng Economy: 24 − 20 = 4 kg × $10 = $40.","How much money will be returned to Mr. Huang's card?|$40|$30|$10|$70|“the full amount” = $40; $30 là phiếu giảm giá.","What did Mr. Huang send with his e-mail?|A receipt|A photo of his bag|A coupon|A passport copy|“a copy of my ticket and the receipt”."]},
+{tx:"[Quảng cáo]\nHOME BRIGHT CLEANING\nSpring offer: 20% off your first cleaning in April!\nSmall home (1–2 rooms): $50\nMedium home (3–4 rooms): $80\nLarge home (5 rooms or more): $120\nWindows: add $20\nCall 555-0148 to book.\n\n———\n\n[Phiếu đặt]\nCustomer: Mr. Ivan Petrov\nHome: 4 rooms          Windows: No\nDate: April 10, 1 p.m.\nNew customer? Yes\nNote: Please use the side door. The dog is friendly.\n\n———\n\n[Nhận xét của khách]\nI called Home Bright for the first time last month. Two cleaners came, and they arrived fifteen minutes early. They worked quickly and even watered my plants. The only problem was that they forgot the bathroom mirror. When I called, someone came back the same afternoon to clean it. I will certainly use them again, and next time I'll ask for the windows too.\n– Ivan Petrov",
+ qs:["What is the regular price for Mr. Petrov's home?|$80|$50|$120|$100|Nhà 4 phòng → Medium, $80.","Why can Mr. Petrov get a discount?|He is a new customer in April|He booked online|He has a dog|He has a large home|Giảm 20% cho lần đầu trong tháng 4, phiếu ghi “New customer? Yes”.","What did Mr. Petrov ask the cleaners to do?|Use the side door|Feed the dog|Clean the windows|Come in the morning|“Please use the side door”.","What problem did Mr. Petrov mention?|A mirror was not cleaned|The cleaners were late|A plant was broken|The price was too high|“they forgot the bathroom mirror”.","What does Mr. Petrov plan to do next time?|Add window cleaning|Use another company|Book two cleaners|Ask for a refund|“next time I'll ask for the windows too”."]}
+];
+
 
 /* ============ HỘI THOẠI ============ A = người kia (máy đọc), B = bạn (nhập vai). Dòng: "A|tiếng Anh|tiếng Việt" */
 const DLG = [
@@ -1644,6 +1809,7 @@ const pvLink = () => EMB ? `<button class="lnk" id="pv">Quyền riêng tư</butt
 function privacy() {
   modal(`<h2>Quyền riêng tư</h2><p><b>Tiến độ học</b> được lưu trên máy bạn. Nếu bạn đăng nhập Google, app lưu thêm một bản trên Firebase của Google để học tiếp ở máy khác, kèm tên, email và ảnh đại diện. App chỉ cho chính bạn đọc tiến độ đó. Người quản lý trang vẫn xem được dữ liệu và danh sách email đã đăng nhập.</p>
   <p><b>Micro</b> chỉ bật khi bạn bấm nút micro. Trình duyệt có thể gửi giọng nói tới Apple hoặc Google để đổi thành chữ. App không lưu bản ghi âm.</p>
+  <p><b>Gia sư AI</b> chỉ chạy khi bạn tự bật. Câu bạn viết hoặc nói với AI được gửi tới Gemini của Google bằng mã của bạn. Mã chỉ nằm trên máy bạn.</p>
   ${window.HTA_FB && window.HTA_FB.measurementId ? "<p><b>Google Analytics</b> dùng cookie để đếm lượt vào, loại máy và khu vực gần đúng. App tắt phần dùng cho quảng cáo.</p>" : ""}
   <p><b>Ảnh, video, phông chữ</b> tải từ Wikimedia, YouTube và Google, nên các bên này thấy địa chỉ mạng của bạn như khi mở trang của họ.</p>
   ${GU ? `<button class="btn ghost" id="gdel">Xóa tài khoản và dữ liệu đã lưu</button>` : ""}<button class="btn" id="mclose">Đã hiểu</button>`);
@@ -1941,7 +2107,7 @@ function render() {
 
 const trk = () => "";
 const tUnlocked = i => i === 0 || !!S.tdone[TU[i - 1].id];
-const lastEst = () => { const r = S.tests.find(t => t.k === "toeic" && t.est != null); return r || null; };
+const lastEst = () => { const r = S.tests.find(t => t.est != null); return r || null; };
 const qkRow = () => `<div class="qk"><button class="rc" data-tabgo="know"><span class="rth">${scene("school cat.happy:3 book:2", "", "Kiến thức")}</span><span class="rtx"><b>Kiến thức</b><span>Chữ cái, phát âm, ngữ pháp, động từ</span></span></button><button class="rc" data-tabgo="test"><span class="rth">${scene("office lan:2 book:3 clock:4", "", "Đề luyện")}</span><span class="rtx"><b>Đề luyện</b><span>Đề cơ bản và Mini TOEIC</span></span></button></div>`;
 function vToeic() {
   const basic = Object.keys(S.done).filter(k => UNIT[k] && !UNIT[k].toeic).length;
@@ -1954,7 +2120,7 @@ function vToeic() {
   ${catRow("Lộ trình TOEIC 650+", `3 giai đoạn, 12 chặng, đủ 4 kỹ năng. Đã xong ${nd}/12 chặng. ${nd >= 12 ? "Mochi đội mũ chúc mừng bạn!" : "Cố lên, Mochi đi cùng bạn!"}`, nd >= 12 ? "wow" : "happy")}
   <div class="goal" style="display:block"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><strong style="font-size:17px">${e ? "Điểm ước tính: " + est + "/990" : "Chưa có điểm ước tính"}</strong><span style="font-size:14px">Mục tiêu 650</span></div>
   <div class="sbar"><i style="width:${est / 990 * 100}%"></i><b style="left:${650 / 990 * 100}%"></b></div>
-  <span style="font-size:14px;opacity:.9">${e ? `Nghe ${e.l} · Đọc ${e.r} (từ đề Mini TOEIC ngày ${+e.d.split("-")[2]}/${+e.d.split("-")[1]}, chỉ mang tính tham khảo)` : "Làm đề Mini TOEIC để biết mình đang ở đâu."}</span></div>
+  <span style="font-size:14px;opacity:.9">${e ? `Nghe ${e.l} · Đọc ${e.r} (từ ${esc(e.n)} ngày ${+e.d.split("-")[2]}/${+e.d.split("-")[1]}, chỉ mang tính tham khảo)` : "Làm đề Mini TOEIC để biết mình đang ở đâu."}</span></div>
   ${next ? `<button class="cta" data-tgo="${next.id}"><span>${nd ? "Học tiếp" : "Bắt đầu lộ trình"}<small>Chặng ${next.n + 1} · ${esc(next.t)}</small></span></button>` : `<button class="cta" data-test="toeic"><span>Bạn đã học hết 12 chặng!<small>Làm đề Mini TOEIC để kiểm tra</small></span></button>`}</div>
   <div class="pad">
   ${remCard(next ? `<button class="btn" data-tgo="${next.id}">Học chặng tiếp theo</button>` : `<button class="btn" data-tabgo="review">Ôn tập ngay</button>`)}
@@ -1976,7 +2142,7 @@ function vToeic() {
       <span><b>${esc(u.t)}</b><span><i class="sk sk${u.sk}">${SKN[u.sk]}</i> ${u.W.length} từ vựng · ${u.Q.length} ${u.sk === "S" || u.sk === "W" ? "đề luyện" : "câu/đoạn luyện"}</span></span>${i === ni ? `<em style="color:var(--brand)">Tiếp</em>` : d ? stars(d) : ""}</button>`; }).join("")}`).join("")}
   <div class="card"><h3 style="font-size:19px">Lịch học gợi ý mỗi tuần</h3><p class="note" style="font-size:14px">Khoảng 30–45 phút mỗi ngày. Mỗi giai đoạn 6–8 tuần, tổng khoảng 5–6 tháng.</p>
   ${WEEK.map(([d, t]) => `<div class="wk"><b>${d}</b><span>${t}</span></div>`).join("")}
-  <button class="btn" data-test="toeic">Làm đề Mini TOEIC (28 câu)</button></div></div>`;
+  <button class="btn" data-test="toeic">Làm đề Mini TOEIC (28 câu)</button><button class="btn ghost" data-test="full">Làm đề đầy đủ (200 câu)</button></div></div>`;
 }
 /* ============ TRANG CHỦ: thanh khóa học, trang chọn khóa, bài theo trục ============ */
 let pk = false; // đang mở trang Chọn khóa học
@@ -2481,14 +2647,14 @@ function vTalk() {
   ${SAMPLE ? `<h2 class="sec-h">Gợi ý tình huống</h2><div class="hs tp">${TPL.map(([r, x]) => `<button data-tpl="${esc(x)}"><span>${esc(r)}</span><span>Bạn</span><b>${esc(x)}</b></button>`).join("")}</div>` : ""}
   ${Object.keys(LVC).map(v => { const ds = DLG.filter(d => d.lv === v); return acc("t" + v, v === "TM" ? "Tiếng Anh thương mại" : `Cấp độ ${v}`, ds.length + " tình huống", `<div class="sgrid">${ds.map(d => { const m = Math.max(+S.dlg["ai_" + d.id] || 0, S.dlg[d.id] ? 1 : 0);
     return `<button class="sit" data-sit="${d.id}">${scene(d.pic, "", d.t)}<span class="sov"><span class="sl1"><span>${d.lv === "TM" ? "Công việc" : "Độ khó: " + d.lv}</span><span>${m}/3</span></span><i class="spb"><i style="width:${m / 3 * 100}%"></i></i><b>${esc(d.t)}</b></span></button>`; }).join("")}</div>`, true); }).join("")}
-  ${SAMPLE ? "" : `<p class="note">Trò chuyện với AI chỉ hiện khi app được mở trong tài khoản Claude có hỗ trợ. Trên máy này bạn vẫn nghe mẫu và nhập vai bình thường.</p>`}</div>`;
+  ${SAMPLE ? "" : EMB ? aiCard("Bật trò chuyện với AI") : `<p class="note">Trò chuyện với AI chỉ hiện khi app được mở trong tài khoản Claude có hỗ trợ. Trên máy này bạn vẫn nghe mẫu và nhập vai bình thường.</p>`}</div>`;
 }
 const PLANET = `<svg viewBox="0 0 90 60" aria-hidden="true"><circle cx="42" cy="30" r="17" fill="#8f7bff"/><path d="M27 24q15 6 30-2M27 36q16 5 30-1" stroke="#b8abff" stroke-width="4" fill="none"/><ellipse cx="42" cy="30" rx="32" ry="8" fill="none" stroke="#ffd36b" stroke-width="3" transform="rotate(-18 42 30)"/><g fill="#fff"><circle cx="8" cy="12" r="1.500"/><circle cx="78" cy="14" r="2"/><circle cx="70" cy="50" r="1.500"/><circle cx="16" cy="50" r="2"/></g></svg>`;
 const avatar = d => { const k = (d.pic || "x man:4").split(" ").slice(1).map(z => z.split(":")[0].split(".")[0]).filter(z => WHO[z]).pop() || "man", kk = /^(Tom|Mike)$/.test(d.a) ? "tom" : /^(Anna|Sarah)$/.test(d.a) ? "lan" : k; if (EMB) { const a = PHA[kk] || PHA.lan, [f, cx, cy, z] = a[phash(d.a) % a.length], H = 46 * z, W = H * 1.6, X = Math.max(46 - W, Math.min(0, 23 - cx * W)), Y = Math.max(46 - H, Math.min(0, 23 - cy * H)); return `<svg class="ava" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" fill="#8a9691"/><image href="${esc(pu(f))}" x="${X.toFixed(1)}" y="${Y.toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" preserveAspectRatio="xMidYMid slice"/></svg>`; } return `<svg class="ava" viewBox="-23 78 46 46" aria-hidden="true"><rect x="-23" y="78" width="46" height="46" fill="#cfe9ff"/>${person(kk, 0)}</svg>`; };
 function sitCard(d) {
   modal(`<div class="stage" style="margin:0 0 14px">${scene(d.pic, "", d.t)}</div><h2>${esc(d.t)}</h2><p style="margin:4px 0 10px">${esc(d.sc)} · ${LVT(d.lv)}. Bạn nói chuyện với: ${esc(d.a)}.</p>
   <b>Nhiệm vụ của bạn</b><ul class="goals">${d.g.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-  <button class="btn" data-dlg="${d.id}">Nghe mẫu và nhập vai</button>${SAMPLE ? `<button class="btn ghost" data-ai="${d.id}">Trò chuyện với AI</button>` : ""}<button class="btn ghost" id="mclose">Đóng</button>`);
+  <button class="btn" data-dlg="${d.id}">Nghe mẫu và nhập vai</button>${SAMPLE ? `<button class="btn ghost" data-ai="${d.id}">Trò chuyện với AI</button>` : EMB ? `<button class="btn ghost" id="aiset">Bật trò chuyện với AI</button>` : ""}<button class="btn ghost" id="mclose">Đóng</button>`);
 }
 function startAi(d) {
   const f = d.open ? {en: d.open, vi: d.openVi} : d.l[0].w === "A" ? d.l[0] : {en: "Hello! Can I help you?", vi: "Xin chào! Tôi giúp gì được cho bạn?"};
@@ -2753,7 +2919,29 @@ function vocabPool() {
   if (p.length < 20) p = [...new Set(p.concat(UNIT.hi.W, UNIT.me.W, UNIT.num.W))];
   return p;
 }
+/* đề đầy đủ: giữ đúng thứ tự Part 1 → 7, tự lưu để làm nhiều lần */
+const FTK = KEY + "-full", FTT = {full: 200, fl: 100, fr: 100};
+function ftSteps(k) {
+  const l = [...FT1.map(([sc, o, ex]) => ({t:"p1", sc, o, a:0, ex})), ...FT2.map(x => { const p = x.split("|"); return {t:"p2", q:p[0], o:p.slice(1, 4), a:0, ex:p[4]}; }), ...FT3.map(x => ({t:"set", k:"p3", ...x})), ...FT4.map(x => ({t:"set", k:"p4", ...x}))].map(x => ({...x, sec:"L"}));
+  const d = [...FT5.map(g => ({t:"gq", g})), ...FT6.map(x => ({t:"set", k:"p6", ...x})), ...FT7.map(x => ({t:"set", k:"p7", ...x}))].map(x => ({...x, sec:"R"}));
+  let n = 1; return (k === "fl" ? l : k === "fr" ? d : l.concat(d)).map(x => { const m = x.qs ? x.qs.length : 1, y = {...x, n0: n, n1: n + m - 1}; n += m; return y; });
+}
+function ftLoad() { try { const c = JSON.parse(localStorage.getItem(FTK) || "null"); return c && FTT[c.tk] && Array.isArray(c.steps) && c.i > 0 && c.i < c.steps.length ? c : null; } catch (e) { return null; } }
+function ftSave() { try { localStorage.setItem(FTK, JSON.stringify({tk: L.tk, i: L.i, ok: L.ok, bad: L.bad, sec: L.sec, el: Date.now() - L.t0, steps: L.steps.map(s => ({...s, _p: undefined}))})); } catch (e) {} }
+function ftClear() { try { localStorage.removeItem(FTK); } catch (e) {} }
+function ftAsk(k) {
+  const T = TESTS.find(x => x.k === k), c = ftLoad(), o = c && TESTS.find(x => x.k === c.tk);
+  modal(`<h2>${esc(T.n)}</h2><p>${esc(T.d)}. App tự lưu sau mỗi câu, bạn thoát ra rồi làm tiếp lúc khác được.</p>${k !== "fr" ? "<p>Phần nghe nên đeo tai nghe. Bấm nút loa để nghe từng bài.</p>" : ""}
+  ${c ? `<div class="card"><b>Đang làm dở: ${esc(o.n)}</b><p style="margin:4px 0 0">Đã xong ${c.steps[c.i].n0 - 1}/${FTT[c.tk]} câu.</p><button class="btn" id="ftres">Làm tiếp</button></div>` : ""}
+  <button class="btn ${c ? "ghost" : ""}" data-ftnew="${k}">${c ? "Bỏ bài dở, làm đề mới" : "Bắt đầu"}</button><button class="btn ghost" id="mclose">Để sau</button>`);
+}
+function ftGo(k, c) {
+  unmodal(); const T = TESTS.find(x => x.k === (c ? c.tk : k)); if (!c) ftClear();
+  L = {kind:"test", ft:1, tk:T.k, tn:T.n, tot:FTT[T.k], steps: c ? c.steps : ftSteps(k), i: c ? c.i : 0, ok: c ? +c.ok || 0 : 0, bad: c ? +c.bad || 0 : 0, t0: Date.now() - (c ? +c.el || 0 : 0), sec: c ? c.sec : {L:[0, 0], R:[0, 0]}}; openL();
+}
+const tLab = s => `<p class="q" style="color:var(--brand)">${s.n0 ? `Câu ${s.n0}${s.n1 > s.n0 ? "–" + s.n1 : ""}/${L.tot}` : `${L.tk === "toeic" ? "Mục" : "Câu"} ${L.i + 1}/${L.steps.length}`}</p>`;
 function startTest(k) {
+  if (FTT[k]) return ftAsk(k);
   const V = shuffle(vocabPool()), done = new Set(Object.keys(S.done));
   let sp = SENTS.filter(s => done.has(s.u) || s.u === "st"); if (sp.length < 10) sp = SENTS;
   const vq = (n, modes) => V.splice(0, n).map((w, i) => ({t:"mc", mode: modes[i % modes.length], w}));
@@ -2793,23 +2981,25 @@ function plSet(yes) {
   save(); tab = "learn"; closeL();
 }
 /* đồng hồ trong đề luyện: đề TOEIC đếm ngược theo nhịp thi thật, đề khác đếm thời gian đã làm */
-const TLIM = {toeic: 25 * 60};
+const TLIM = {toeic: 25 * 60, full: 7200, fl: 2700, fr: 4500};
 setInterval(() => { const e = $("#ltime"); if (!e) return; if (!L || L.kind !== "test" || L.tk === "place" || L.over) { e.hidden = true; return; }
   const s = Math.floor((Date.now() - L.t0) / 1000), lim = TLIM[L.tk], v = lim ? Math.abs(lim - s) : s, late = lim && s > lim;
   e.hidden = false; e.className = "ltime" + (late ? " late" : ""); e.textContent = (late ? "+" : "") + Math.floor(v / 60) + ":" + String(v % 60).padStart(2, "0"); e.setAttribute("aria-label", late ? "Đã quá giờ" : lim ? "Thời gian còn lại" : "Thời gian đã làm"); }, 500);
+const ftDone = () => { if (L.ft) ftClear(); };
 function finishTest() {
   L.over = 1; if (L.tk === "place") return finishPlace();
   const tot = Math.max(1, L.ok + L.bad), sec = Math.round((Date.now() - L.t0) / 1000), sc = Math.round(L.ok / tot * 100) / 10;
   const rec = {d: today(), k: L.tk, n: L.tn, c: L.ok, t: tot, s: sec};
   let estH = "";
-  if (L.tk === "toeic") {
+  if (L.tk === "toeic" || L.ft) {
+    ftDone();
     // quy đổi gần đúng: tỉ lệ đúng × 495 cho mỗi phần, làm tròn 5 điểm (điểm thật còn phụ thuộc độ khó từng đề)
-    const cv = ([ok, n]) => n ? Math.max(5, Math.round(ok / n * 495 / 5) * 5) : 5;
-    rec.l = cv(L.sec.L); rec.r = cv(L.sec.R); rec.est = rec.l + rec.r;
-    estH = `<div class="card" style="text-align:left"><b style="font-size:18px">Điểm TOEIC ước tính: <span style="color:var(--brand)">${rec.est}/990</span></b>
-      <div class="bars"><div class="bar"><span>Nghe ${L.sec.L[0]}/${L.sec.L[1]}</span><span class="tr"><i style="width:${rec.l / 495 * 100}%"></i></span><b>${rec.l}</b></div>
-      <div class="bar"><span>Đọc ${L.sec.R[0]}/${L.sec.R[1]}</span><span class="tr"><i style="width:${rec.r / 495 * 100}%;background:var(--sund)"></i></span><b>${rec.r}</b></div></div>
-      <p class="note">${rec.est >= 650 ? "Bạn đã chạm mốc 650! Hãy làm thêm đề để chắc chắn." : "Còn " + (650 - rec.est) + " điểm nữa là tới mục tiêu 650."} Đề mini chỉ có 28 câu nên điểm chỉ mang tính tham khảo.</p></div>`;
+    const cv = ([ok, n]) => n ? Math.max(5, Math.round(ok / n * 495 / 5) * 5) : 0, two = L.sec.L[1] && L.sec.R[1];
+    rec.l = cv(L.sec.L); rec.r = cv(L.sec.R); if (two) rec.est = rec.l + rec.r;
+    const bar = (n, k, v, c) => L.sec[k][1] ? `<div class="bar"><span>${n} ${L.sec[k][0]}/${L.sec[k][1]}</span><span class="tr"><i style="width:${v / 495 * 100}%${c}"></i></span><b>${v}</b></div>` : "";
+    estH = `<div class="card" style="text-align:left"><b style="font-size:18px">Điểm ${two ? "TOEIC" : L.sec.L[1] ? "Nghe" : "Đọc"} ước tính: <span style="color:var(--brand)">${two ? rec.est + "/990" : (rec.l || rec.r) + "/495"}</span></b>
+      <div class="bars">${bar("Nghe", "L", rec.l, "")}${bar("Đọc", "R", rec.r, ";background:var(--sund)")}</div>
+      <p class="note">${two ? (rec.est >= 650 ? "Bạn đã chạm mốc 650! Hãy làm thêm đề để chắc chắn. " : "Còn " + (650 - rec.est) + " điểm nữa là tới mục tiêu 650. ") : ""}${L.ft ? "Điểm quy đổi theo tỉ lệ câu đúng, có thể lệch so với thi thật." : "Đề mini chỉ có 28 câu nên điểm chỉ mang tính tham khảo."}</p></div>`;
   }
   S.tests.unshift(rec); S.tests = S.tests.slice(0, 30); Q().x++;
   addXP(L.ok); save();
@@ -2868,6 +3058,7 @@ function drawStep() {
 const CURK = KEY + "-cur", RESK = ["unit", "toeic", "cw"];
 function clearCur() { try { localStorage.removeItem(CURK); } catch (e) {} }
 function saveCur() {
+  if (L && L.ft) { if (L.i > 0) ftSave(); return; }
   if (!L || !L.u || !RESK.includes(L.kind) || L.i < 1) return;
   const steps = L.steps.map((s, i) => {
     if (i < L.i) return {t: "x"}; // câu đã qua: chỉ cần giữ chỗ
@@ -2923,9 +3114,9 @@ function drawSet(s) {
   const media = listen
     ? `<div class="sbtns" style="justify-content:flex-start;margin:6px 0 10px"><button class="sbtn" id="setplay">${I.spk}Nghe ${s.k === "p3" ? "hội thoại" : "bài nói"}</button>${test ? "" : `<button class="sbtn alt" id="setts">${s.showT ? "Ẩn lời" : "Xem lời"}</button>`}</div>
        ${s.showT || s.answered ? `<div class="doc">${s.au.map(x => `<p><b>${x[0] === "M" ? "Nam" : "Nữ"}:</b> ${esc(x.slice(2))}</p>`).join("")}</div>` : `<p class="note">${test ? "Nghe một lần rồi trả lời, như thi thật." : "Đọc trước câu hỏi bên dưới, rồi bấm nghe. Bấm “Xem lời” nếu chưa nghe kịp."}</p>`}`
-    : `<div class="doc">${esc(s.tx)}</div>`;
-  lb().innerHTML = (test ? `<p class="q" style="color:var(--brand)">${L.tk === "toeic" ? "Mục" : "Câu"} ${L.i + 1}/${L.steps.length}</p>` : "") + `<p class="q">TOEIC ${SETN[s.k]}</p>` + media +
-    Qs.map((q, i) => `<div class="sq"><p class="sqq">${i + 1}. ${esc(q.q)}</p>${s.ord[i].map((o, k) => {
+    : `<div class="doc">${esc(s.tx)}</div>`, gx = s.g ? `<div class="doc">${esc(s.g)}</div>` : "";
+  lb().innerHTML = (test ? tLab(s) : "") + `<p class="q">TOEIC ${SETN[s.k]}</p>` + media + gx +
+    Qs.map((q, i) => `<div class="sq"><p class="sqq">${(s.n0 || 1) + i}. ${esc(q.q)}</p>${s.ord[i].map((o, k) => {
       let c = s.pk[i] === k ? "sel" : "";
       if (s.answered && !test) c = o === q.a ? "ok" : s.pk[i] === k ? "bad" : "";
       return `<button class="opt so ${c}" data-sq="${i}:${k}" ${s.answered ? "disabled" : ""}>${L4[k]}. ${esc(o)}</button>`; }).join("")}
@@ -2946,6 +3137,51 @@ function setCheck() {
 /* ---- TOEIC Nói và Viết ---- */
 const PRODN = {read:"Đọc to đoạn văn · chuẩn bị 45 giây, đọc 45 giây", pic:"Mô tả bức tranh", resp:"Trả lời câu hỏi · 15–30 giây", opin:"Nêu ý kiến · 60 giây", email:"Trả lời email · 10 phút", essay:"Viết luận nêu ý kiến · 30 phút"};
 let SAMPLE = null;
+/* ---- Gemini cho bản web riêng: người dùng dán mã API miễn phí của chính mình. Mã chỉ nằm trên máy này, không gửi lên Firebase, không nằm trong mã sao lưu. ---- */
+const GKK = "hta-gk", GMD = ["gemini-4-hydrogen", "gemini-helium"], GKU = "https://aistudio.google.com/apikey";
+const gkGet = () => { try { return localStorage.getItem(GKK) || ""; } catch (e) { return ""; } }, gErr = c => Object.assign(new Error(c), {code: c});
+async function gemCall(key, prompt) {
+  let busy = false;
+  for (const m of GMD) for (const low of [1, 0]) {
+    const ab = new AbortController(), tm = setTimeout(() => ab.abort(), 45000); let r, j;
+    try {
+      r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + m + ":generateContent", {method: "POST", signal: ab.signal, headers: {"content-type": "application/json", "x-goog-api-key": key},
+        body: JSON.stringify({contents: [{role: "user", parts: [{text: prompt}]}], generationConfig: {responseMimeType: "application/json", ...(low ? {thinkingConfig: {thinkingLevel: "low"}} : {})}})});
+      j = await r.json().catch(() => null);
+    } catch (e) { throw gErr("network"); } finally { clearTimeout(tm); }
+    if (r.ok) {
+      const c = j && j.candidates && j.candidates[0], tx = ((c && c.content && c.content.parts) || []).filter(p => !p.thought && p.text).map(p => p.text).join("").replace(/^\s*```(?:json)?|```\s*$/g, "").trim();
+      try { return JSON.parse(tx); } catch (e) { throw gErr("bad_reply"); }
+    }
+    if (r.status === 401 || r.status === 403 || /API_KEY_INVALID|API key/i.test(JSON.stringify(j || ""))) throw gErr("bad_key");
+    if (r.status === 400 && low) continue; // mẫu này không nhận thiết lập suy nghĩ: gọi lại không kèm
+    if (r.status === 429 || r.status >= 500) busy = true;
+    break;
+  }
+  throw gErr(busy ? "rate_limited" : "failed");
+}
+const GEM = {json: async prompt => { try { return await gemCall(gkGet(), prompt); } catch (e) { if (e.code === "bad_key") aiSetup("Google không nhận mã đang lưu. Bạn kiểm tra hoặc dán mã khác nhé."); throw e; } }};
+if (EMB && gkGet()) SAMPLE = GEM;
+const aiCard = t => EMB && !SAMPLE ? `<button class="remtip" id="aiset"><b>${t}</b><span>Dùng Gemini miễn phí bằng tài khoản Google của bạn</span></button>` : "";
+function aiSetup(msg) {
+  const on = !!gkGet();
+  modal(`<h2>Gia sư AI (Gemini)</h2>${msg ? `<p style="color:light-dark(#b3261e,#ff9a92)"><b>${esc(msg)}</b></p>` : ""}<p>${on ? "Đang bật trên máy này. AI trò chuyện, chấm bài nói, bài viết và dịch giúp bạn." : "Bật một lần để AI trò chuyện, chấm bài nói và bài viết."}</p>
+  <ol class="aist"><li>Mở <a class="lnk" href="${GKU}" target="_blank" rel="noopener">trang lấy mã của Google</a> và đăng nhập.</li><li>Bấm <b>Create API key</b>, rồi bấm nút chép mã.</li><li>Quay lại đây, dán vào ô dưới và bấm Lưu.</li></ol>
+  <input class="search" id="gkin" type="password" placeholder="Dán mã vào đây" aria-label="Mã API Gemini" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="300">
+  <button class="btn" id="gksv">Lưu và thử</button>${on ? `<button class="btn ghost" id="gkoff">Tắt AI trên máy này</button>` : ""}<button class="btn ghost" id="mclose">Để sau</button>
+  <p class="note">Gói Gemini Plus không kèm mã này, nhưng Google có mức miễn phí, giới hạn số lượt mỗi ngày. Đừng thêm thẻ thanh toán thì sẽ không mất tiền. Ở mức miễn phí, Google có thể dùng nội dung bạn gửi để cải thiện sản phẩm, nên đừng viết thông tin riêng tư. Google yêu cầu người dùng từ 18 tuổi.</p>
+  <p class="note">Mã giống như mật khẩu: chỉ lưu trên máy này, đừng gửi cho ai.</p>`);
+}
+async function gkSave(btn) {
+  const k = (($("#gkin") || {}).value || "").trim(); if (!/^[\w.\-]{20,300}$/.test(k)) { toast("Mã chưa đúng. Hãy chép lại cả đoạn mã."); return; }
+  btn.disabled = true; btn.textContent = "Đang thử…"; let c = "";
+  try { await gemCall(k, 'Return only this JSON: {"ok":true}'); } catch (e) { c = e.code || "failed"; }
+  if (c && c !== "rate_limited" && c !== "bad_reply") { if (btn.isConnected) { btn.disabled = false; btn.textContent = "Lưu và thử"; }
+    toast(c === "bad_key" ? "Google chưa nhận mã này. Mã mới tạo cần khoảng 1 phút, bạn thử lại nhé." : c === "network" ? "Không có mạng, thử lại sau nhé." : "Chưa kết nối được Gemini, thử lại sau nhé."); return; }
+  try { localStorage.setItem(GKK, k); } catch (e) { toast("Trình duyệt không cho lưu mã."); return; }
+  SAMPLE = GEM; unmodal(); toast(c === "rate_limited" ? "Đã lưu mã. AI đang bận, lát nữa dùng nhé." : "Đã bật gia sư AI!"); if (L) { if (L.steps[L.i] && /^(sp|wr)$/.test(L.steps[L.i].t)) { const f = $("#spt") || $("#wrt"); if (f) L.steps[L.i].txt = f.value; drawStep(); } } else render();
+}
+function gkOff() { try { localStorage.removeItem(GKK); } catch (e) {} SAMPLE = null; unmodal(); toast("Đã tắt AI và xóa mã khỏi máy này."); if (!L) render(); }
 function drawProd(s) {
   const sp = s.t === "sp", kind = sp ? "Speaking" : "Writing";
   const label = !sp && s.k === "pic" ? "Viết 1 câu tả bức tranh, dùng đủ 2 từ cho sẵn" : PRODN[s.k];
@@ -2959,7 +3195,7 @@ function drawProd(s) {
   <label class="lbl" for="${sp ? "spt" : "wrt"}">${sp ? (D ? "Hoặc gõ điều bạn định nói" : "Gõ điều bạn định nói (rồi đọc to lên)") : "Bài viết của bạn"}</label>
   <textarea id="${sp ? "spt" : "wrt"}" class="search ta" rows="${s.k === "essay" ? 9 : s.k === "email" ? 7 : 3}" spellcheck="false" placeholder="Viết bằng tiếng Anh">${esc(s.txt || "")}</textarea>
   ${!sp ? `<p class="note" id="wc">${wc(s.txt || "")} từ</p>` : ""}
-  <div class="sbtns" style="flex-wrap:wrap"><button class="sbtn alt" id="showm">Xem bài mẫu</button>${SAMPLE ? `<button class="sbtn" id="aig">Nhờ AI chấm</button>` : ""}</div>
+  <div class="sbtns" style="flex-wrap:wrap"><button class="sbtn alt" id="showm">Xem bài mẫu</button>${SAMPLE ? `<button class="sbtn" id="aig">Nhờ AI chấm</button>` : EMB ? `<button class="sbtn" id="aiset">Bật AI chấm bài</button>` : ""}</div>
   <div class="model" id="model" hidden><b>Bài mẫu</b><div style="white-space:pre-wrap;margin-top:4px">${esc(s.m)}</div>
   <button class="sbtn alt" style="margin-top:10px" data-say="${esc(s.m.replace(/\s*\/\s*/g, " ").replace(/\(.*?\)/g, ""))}">${I.spk}Nghe bài mẫu</button></div>
   <div class="aif" id="aif" hidden></div>
@@ -3174,7 +3410,7 @@ function prepQ(s) {
       ? `<p class="q">TOEIC Part 1 · Nghe 4 câu, chọn câu tả đúng bức ảnh</p><div class="pic">${I.img}<span>${esc(s.sc)}</span></div>`
       : `<p class="q">TOEIC Part 2 · Nghe câu hỏi và chọn câu trả lời phù hợp</p>${s.showT ? `<div class="prompt sm">${esc(s.q)}</div>` : ""}`;
     return {labels: s.showT ? full : full.map(x => x[0]), full, ci, big: !s.showT, seq,
-      top: top + `<div class="sbtns" style="margin:4px 0 16px"><button class="sbtn" id="replay">${I.spk}Nghe lại</button>${s.showT ? "" : `<button class="sbtn alt" id="tshow">Xem chữ</button>`}</div>`,
+      top: top + `<div class="sbtns" style="margin:4px 0 16px"><button class="sbtn" id="replay">${I.spk}Nghe lại</button>${s.showT || (L && L.ft) ? "" : `<button class="sbtn alt" id="tshow">Xem chữ</button>`}</div>`,
       fix: full[ci].replace(/[.?!]$/, ""), expl: (s.t === "p2" ? "Câu hỏi: " + s.q + " · " : "") + s.ex, plain: s.t === "p1" ? "Part 1 · " + s.sc : "Part 2 · " + s.q, after: null};
   }
   if (s.t === "gq") {
@@ -3198,7 +3434,7 @@ function prepQ(s) {
 }
 function drawMC(s) {
   const p = s._p = prepQ(s), test = L.kind === "test", plc = L.tk === "place";
-  lb().innerHTML = (test ? `<p class="q" style="color:var(--brand)">${L.tk === "toeic" ? "Mục" : "Câu"} ${L.i + 1}/${L.steps.length}</p>` : "") + p.top +
+  lb().innerHTML = (test ? tLab(s) : "") + p.top +
     `<div class="opts ${p.big ? "g2" : ""}">${p.labels.map((x, k) => `<button class="opt ${p.big ? "L" : ""}" data-opt="${k}">${esc(x)}</button>`).join("")}</div>`;
   foot(`<p class="note" style="margin:6px 0 10px;text-align:center">${test ? "Chọn một đáp án, bài tự chuyển sang câu sau" : "Chọn một đáp án"}</p>`);
   if (plc) foot(`<button class="btn ghost" data-opt="-1">Mình không biết câu này</button>`);
@@ -3424,6 +3660,7 @@ function settings() {
   <div class="lbl">Tốc độ đọc</div><div class="seg"><button data-rate="n" class="${S.rate !== "s" ? "on" : ""}">Bình thường</button><button data-rate="s" class="${S.rate === "s" ? "on" : ""}">Chậm</button><button data-say="Hello! Nice to meet you. How are you today?">Nghe thử</button></div>
   <div class="lbl">Âm thanh báo đúng / sai</div><div class="seg"><button data-sfx="1" class="${S.sfx ? "on" : ""}">Bật</button><button data-sfx="0" class="${S.sfx ? "" : "on"}">Tắt</button></div>
   ${remSection()}
+  ${EMB ? `<div class="lbl">Gia sư AI</div><button class="btn ghost" id="aiset">${SAMPLE ? "Đang bật Gemini · Thay đổi" : "Bật Gemini miễn phí"}</button>` : ""}
   <div class="lbl">Tiến độ học</div><button class="btn" id="bk">Sao lưu, khôi phục tiến độ</button>${S.bk ? `<p class="note">Lần sao lưu gần nhất: ${esc(String(S.bk).split("-").reverse().map(Number).join("/"))}</p>` : ""}
   <button class="btn ghost" id="reset">Xóa toàn bộ tiến độ</button><button class="btn" id="mclose">Xong</button>
   <p class="note">Tiến độ được lưu trên máy này${pdoc ? " và trong tài khoản của bạn" : ""}.</p>${gaNote()}`);
@@ -3533,6 +3770,7 @@ document.addEventListener("click", safe(e => {
   if (d.sub) { sub = d.sub; gt = ""; if (d.tabto) { tab = d.tabto; render(); scrollTo(0, 0); } else render(); return; }
   if (d.gt !== undefined) { sub = (GR[d.gt || gt] || {}).lv === 4 ? "more" : "gram"; gt = d.gt; render(); window.scrollTo(0, 0); return; }
   if (d.test) { startTest(d.test); return; }
+  if (d.ftnew) { ftGo(d.ftnew); return; }
   if (d.sit) { if (DL[d.sit]) sitCard(DL[d.sit]); return; }
   if (d.ai) { unmodal(); if (DL[d.ai] && SAMPLE) startAi(DL[d.ai]); return; }
   if (d.dlg) { unmodal(); startDlg(DL[d.dlg]); return; }
@@ -3628,6 +3866,10 @@ document.addEventListener("click", safe(e => {
     case "gdel": modal(`<h2>Xóa tài khoản và dữ liệu?</h2><p>Bản tiến độ lưu trên Google của app này sẽ bị xóa và không lấy lại được. Tài khoản Google và tiến độ trên máy này không bị ảnh hưởng.</p><button class="btn" id="stay">Giữ lại</button><button class="btn ghost" id="gdel2">Xóa hết</button>`); break;
     case "gdel2": gDel(); break;
     case "plgo": startPlace(); break;
+    case "ftres": { const c = ftLoad(); if (c) ftGo(c.tk, c); else { unmodal(); render(); } break; }
+    case "aiset": aiSetup(); break;
+    case "gksv": gkSave(t); break;
+    case "gkoff": gkOff(); break;
     case "plyes": plSet(true); break;
     case "plno": plSet(false); break;
     case "bkcopy": bkCopy(); break;
@@ -3662,7 +3904,7 @@ document.addEventListener("click", safe(e => {
     case "revrand": startReview(shuffle(learned()).slice(0, 10)); break;
     case "lx":
       if (!L || L.i >= L.steps.length) { closeL(); break; }
-      modal(`<h2>Thoát bài học?</h2><p>${RESK.includes(L.kind) && L.i > 0 ? "App nhớ chỗ bạn đang dừng. Lần sau bạn có thể học tiếp từ câu này." : "Kết quả của lượt học này sẽ không được lưu."}</p><button class="btn" id="stay">Học tiếp</button><button class="btn ghost" id="quit">Thoát</button>`); break;
+      modal(`<h2>Thoát bài học?</h2><p>${(L.ft || RESK.includes(L.kind)) && L.i > 0 ? "App nhớ chỗ bạn đang dừng. Lần sau bạn có thể học tiếp từ câu này." : "Kết quả của lượt học này sẽ không được lưu."}</p><button class="btn" id="stay">Học tiếp</button><button class="btn ghost" id="quit">Thoát</button>`); break;
     case "stay": unmodal(); break;
     case "quit": unmodal(); closeL(); break;
     case "reset": modal(`<h2>Xóa toàn bộ tiến độ?</h2><p>Mọi bài đã học, từ đã ôn và điểm XP sẽ bị xóa. Không thể hoàn tác.</p><button class="btn" id="stay">Giữ lại</button><button class="btn ghost" id="doreset">Xóa hết</button>`); break;
