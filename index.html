@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#118c42">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f6f3,#101412);--panel:light-dark(#ffffff,#1c2320);--ink:light-dark(#14201a,#eef5f1);--mute:light-dark(#58655e,#a9b6ae);
@@ -387,12 +387,14 @@ nav .badge{position:absolute;top:4px;left:calc(50% + 8px);background:var(--brand
 .cat{display:block;overflow:visible}
 .mrow{display:flex;align-items:flex-end;gap:10px;margin-top:16px}
 .mochi{flex:0 0 auto;width:104px;height:104px;padding:0;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.mochi .cat{width:104px;height:104px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.15))}
+.mochi .cat{width:104px;height:104px}
 .mbub{position:relative;flex:1;background:#fff;color:#3b2a22;border-radius:20px 20px 20px 6px;padding:12px 14px;margin-bottom:12px;box-shadow:none}
 .mbub::before{content:"";position:absolute;left:-9px;bottom:10px;border:9px solid transparent;border-right-color:#fff;border-left:0}
 .mbub b{display:block;font-size:clamp(19px,5.4vw,24px);line-height:1.2;font-weight:800;color:var(--brand)}
 .mbub span{display:block;font-size:15px;margin-top:4px;line-height:1.35}
 .mbub small{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;background:#ffe9c2;color:#8a4b00;border-radius:99px;padding:2px 9px}
+html{touch-action:manipulation}button,a,summary,input,label{touch-action:manipulation}
+.vsec{content-visibility:auto;contain-intrinsic-height:auto 290px}.wg{content-visibility:auto;contain-intrinsic-height:auto 900px}
 .bob{animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-2deg)}}
 .mochi.jump .cat{animation:jump .6s cubic-bezier(.3,1.6,.5,1)}
@@ -463,7 +465,7 @@ nav{background:var(--panel);border-top-width:1px}nav button{font-size:11.500px}
 .wpre{background:#b84a00;color:#fff;margin:-22px -20px 16px;padding:20px;text-align:center;border-radius:24px 24px 0 0}.wpre p{margin:0;display:flex;gap:6px;align-items:center;justify-content:center;font-weight:700}.wpre svg{width:32px;height:32px;background:#fff;border-radius:50%}.wpre h2{margin:8px 0 4px}
 .wpl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wpl button{display:flex;gap:8px;align-items:center;text-align:left;background:var(--panel);border-radius:14px;padding:10px;border:1px solid var(--line)}.wpl svg{width:22px;height:22px;flex:none;color:#c2500a}.wpl b,.wpl span span{display:block;line-height:1.25}.wpl span span{font-size:13px;color:var(--mute)}
 .vbody{background:none;margin-top:0}.hs{display:flex;gap:12px;overflow-x:auto;margin:6px -18px 0;padding:2px 18px 10px;scrollbar-width:none;overscroll-behavior-x:contain}.hs::-webkit-scrollbar{display:none}.hs>*{flex:none}.hs .vb{width:158px}
-.vsec{margin-top:16px}.vrh{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;min-height:48px}.vrh b{display:block;font-size:18px;line-height:1.25}.vrh small{color:var(--ok);font-size:14px;font-weight:600}.vrh svg{width:22px;height:22px;flex:none}
+.vsec{margin:16px -18px 0;padding:0 18px}.vrh{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;min-height:48px}.vrh b{display:block;font-size:18px;line-height:1.25}.vrh small{color:var(--ok);font-size:14px;font-weight:600}.vrh svg{width:22px;height:22px;flex:none}
 .vb .sov em{display:inline-flex;align-items:center;gap:4px;background:#fff;color:#1769c2;border-radius:9px;padding:3px 9px;font-weight:700}.vb .sov em span{width:16px;height:16px;border-radius:50%;background:#1769c2;color:#fff;display:grid;place-items:center}.vb .sov em .vm{background:#11803d;margin-left:6px}.vb .sov em svg{width:10px;height:10px;position:static}.vbs{display:block;font-size:12.500px;line-height:1.3;margin:2px 0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rs button{background:var(--brand);color:#fff}.due{display:block;width:100%;text-align:left;background:var(--sun);color:#2a1d00;border-radius:18px;padding:14px 16px;margin-top:14px}.due b,.due span{display:block}.due b{font-size:18px}
 .lrn{background:var(--panel);border-radius:18px;padding:6px 6px 14px 16px;margin-top:14px}.lrn div{display:flex;justify-content:space-between;align-items:center}.lrn button{width:44px;font-size:24px;color:var(--mute)}.lrn p{margin:0 10px 0 0;font-size:15px}
@@ -2552,9 +2554,9 @@ function gIn() {
   FBA.U.signInWithPopup(FBA.auth, p).catch(e => { const c = String(e && e.code); if (/popup-closed|cancelled-popup/.test(c)) return; toast(/popup-blocked/.test(c) ? "Trình duyệt chặn cửa sổ đăng nhập. Hãy cho phép cửa sổ bật lên rồi thử lại." : /network/.test(c) ? "Không có mạng, thử lại sau nhé." : "Chưa đăng nhập được, thử lại nhé."); console.warn(e); }).finally(() => { gBusy = false; });
 }
 const gLink = (u, ref) => { try { localStorage.setItem(GL, u.uid); } catch (e) {} pdoc = {set: o => FBA.F.setDoc(ref, {j: JSON.stringify(o), updated: o.updated || 0})}; };
-let gAsk = null;
+let gAsk = null, gSeen = "";
 async function gUser(u) {
-  const was = GU; GU = u; pdoc = null; if (!u) { if (was && !L) render(); return; }
+  const was = GU; GU = u; pdoc = null; if (!u) { gSeen = ""; if (was && !L) render(); return; }
   const ref = FBA.F.doc(FBA.db, "users", u.uid), sn = await FBA.F.getDoc(ref); if (GU !== u) return;
   let r = null; if (sn.exists()) { try { const o = JSON.parse(sn.data().j); if (o && o.v === 1) r = fixS(o); } catch (e) {} }
   const linked = localStorage.getItem(GL) === u.uid, mine = totalXP() > 0 || Object.keys(S.srs).length > 0;
@@ -2567,10 +2569,10 @@ async function gUser(u) {
 function gSet(u, ref, take) {
   if (take) { if (totalXP() > 0) try { localStorage.setItem(KEY + "-old", JSON.stringify(S)); } catch (e) {} S = take; clearCur(); pickVoice(); }
   if (!S.nm && u.displayName) S.nm = String(u.displayName).slice(0, 24);
-  gLink(u, ref); keepLocal(); if (!take && S.updated) push(); if (!L) { render(); firstRun(); }
+  const same = !take && gSeen === u.uid; gSeen = u.uid; gLink(u, ref); keepLocal(); if (!take && S.updated) push(); if (!L && !same) { render(); firstRun(); }
 }
 // quay lại app: lấy tiến độ mới nhất từ máy khác trước, để không ghi đè lên nhau
-document.addEventListener("visibilitychange", () => { if (document.hidden || !GU || !pdoc || L || gAsk) return; const k = pdoc; gUser(GU).catch(() => { pdoc = k; }); });
+document.addEventListener("visibilitychange", () => { if (document.hidden || !GU || !pdoc || L || gAsk || Date.now() - hidAt < 6e4) return; const k = pdoc; gUser(GU).catch(() => { pdoc = k; }); });
 async function gOut() { clearTimeout(pushT); try { if (pdoc) await pdoc.set(JSON.parse(JSON.stringify(S))); } catch (e) { toast("Chưa lưu được lên tài khoản. Kiểm tra mạng rồi đăng xuất lại."); return; }
   pdoc = null; try { localStorage.removeItem(GL); } catch (e) {} await FBA.U.signOut(FBA.auth); toast("Đã đăng xuất. Tiến độ vẫn còn trên máy này."); }
 
@@ -2660,12 +2662,14 @@ async function kvBlob(k) { const w = typeof k === "string", id = w ? k : k[0] + 
   if (kvM.size > 60) { const o = kvM.keys().next().value; URL.revokeObjectURL(kvM.get(o)); kvM.delete(o); } return u; }
 /* iPhone: khi micro đang mở, máy tự hạ tiếng loa. Chờ micro đóng hẳn rồi báo máy trở lại chế độ phát loa. */
 let micLive = null; const ses = t => { try { if (navigator.audioSession && navigator.audioSession.type !== t) navigator.audioSession.type = t; } catch (e) {} };
-function hvStop() { if (kvC) { kvC.abort(); kvC = null; } if (hvA) { hvA.onended = hvA.onerror = hvA.onplaying = null; try { hvA.pause(); } catch (e) {} } }
+function hvStop() { if (kvC) { kvC.abort(); kvC = null; } if (hvA) { hvA.onended = hvA.onerror = hvA.onplaying = hvA.onpause = null; try { hvA.pause(); } catch (e) {} } }
 function hvSay(url, text, r, who, onEnd, id) {
-  let st = 0; const end = () => { if (st > 1) return; st = 2; clearTimeout(tm); onEnd && onEnd(); }, swap = () => { if (st) return; st = 2; clearTimeout(tm); hvStop(); if (id === spk) devSay(text, r, who, onEnd, id); else onEnd && onEnd(); };
+  let st = 0; let wd = 0, re = 0; const end = () => { if (st > 1) return; st = 2; clearTimeout(tm); clearTimeout(wd); onEnd && onEnd(); }, swap = () => { if (st) return; st = 2; clearTimeout(tm); hvStop(); if (id === spk) devSay(text, r, who, onEnd, id); else onEnd && onEnd(); };
   const tm = setTimeout(swap, typeof url === "string" ? 3500 : 5000), t0 = Date.now(); cutDev(); const a = hvA = hvA || new Audio();
-  a.onplaying = () => { if (!st) st = 1; clearTimeout(tm); setTimeout(() => { if (id !== spk) end(); }, 6000); }; a.onended = end; a.onerror = swap;
-  const go = u => { if (st) return; if (id !== spk) { end(); return; } if (micLive && Date.now() - t0 < 1200) { setTimeout(() => go(u), 80); return; } ses("playback"); a.src = u; a.preservesPitch = a.webkitPreservesPitch = true; a.volume = 1; a.playbackRate = a.defaultPlaybackRate = r ? .75 : 1; const p = a.play(); if (p && p.catch) p.catch(swap); };
+  /* iPhone có thể ngắt tiếng giữa chừng (cuộc gọi, khóa máy, đổi tai nghe) mà không báo "đọc xong": phát tiếp một lần, không được thì coi như xong để bài học không bị kẹt */
+  a.onpause = () => { if (st === 1 && !a.ended && id === spk) setTimeout(() => { if (st !== 1 || !a.paused || id !== spk) return; if (re++) { end(); return; } const p = a.play(); if (p && p.catch) p.catch(end); }, 400); };
+  a.onplaying = () => { if (!st) st = 1; clearTimeout(tm); clearTimeout(wd); wd = setTimeout(end, ((a.duration > 0 && a.duration < 120 ? a.duration : 30) / (r ? .75 : 1)) * 1000 + 3000); setTimeout(() => { if (id !== spk) end(); }, 6000); }; a.onended = end; a.onerror = swap;
+  const go = u => { if (st) return; if (id !== spk) { end(); return; } if (micLive && Date.now() - t0 < 700) { setTimeout(() => go(u), 80); return; } micLive = null; ses("playback"); a.src = u; a.preservesPitch = a.webkitPreservesPitch = true; a.volume = 1; a.playbackRate = a.defaultPlaybackRate = r ? .75 : 1; const p = a.play(); if (p && p.catch) p.catch(swap); };
   kvBlob(url).then(go, () => { if (id !== spk) end(); else if (typeof url === "string") go(url); else swap(); });
 }
 /* iPhone: phải phát một tiếng rỗng ở lần chạm đầu thì sau đó app mới tự đọc được */
@@ -2680,7 +2684,8 @@ function aiErr(e) {
 /* đọc bằng giọng máy; đoạn dài tách từng câu vì một số trình duyệt tự ngắt sau khoảng 15 giây.
    Nếu sau 2,5 giây vẫn chưa phát ra tiếng thì đọc lại một lần bằng giọng mặc định của máy. */
 function devSay(text, r, who, onEnd, id) {
-  let fin = false; const end = () => { if (fin) return; fin = true; onEnd && onEnd(); };
+  let fin = false, wd = 0; const end = () => { if (fin) return; fin = true; clearTimeout(wd); onEnd && onEnd(); };
+  wd = setTimeout(() => { if (!fin && id === spk) cutDev(); end(); }, 9000 + String(text).length * 160); // máy im luôn không báo gì: vẫn đi tiếp
   if (!("speechSynthesis" in window)) { toast("Thiết bị này chưa đọc được tiếng Anh. Hãy thử Chrome hoặc Safari."); end(); return; }
   text = text.trim();
   // iPhone đọc chữ in hoa đứng riêng là "capital G": đổi sang chữ thường để chỉ đọc tên chữ ("gi")
@@ -2710,7 +2715,7 @@ function devSay(text, r, who, onEnd, id) {
     }, 2500);
   };
   cutDev();
-  const wait = 120 - (Date.now() - cutAt), t0 = Date.now(), run = () => { if (micLive && id === spk && Date.now() - t0 < 1200) { setTimeout(run, 80); return; } if (!micLive) ses("playback"); go(false); };
+  const wait = 120 - (Date.now() - cutAt), t0 = Date.now(), run = () => { if (micLive && id === spk && Date.now() - t0 < 700) { setTimeout(run, 80); return; } micLive = null; ses("playback"); go(false); };
   if (wait > 0) setTimeout(run, wait); else run();
 }
 /* đọc bằng giọng AI; nếu sau 4 giây chưa phát ra tiếng thì chuyển sang giọng máy cho cả buổi học */
@@ -2857,7 +2862,7 @@ const dueWords = () => { const t = today(); return Object.keys(S.srs).filter(id 
 const learned = () => Object.keys(S.srs).filter(id => WORD[id]).map(id => WORD[id]);
 
 /* ============ GIAO DIỆN CHÍNH ============ */
-let tab = "learn", query = "", sub = "abc", gt = "";
+let qT = 0, hidAt = 0, hidDay = "", tab = "learn", query = "", sub = "abc", gt = "";
 function render() {
   syncOwn(); const w0 = wel(); document.body.classList.toggle("welc", w0); if (w0) { $("#app").innerHTML = vWel(); return; }
   if (tab === "know" && {talk:1, read:1, vocab:1}[sub]) { tab = {talk:"talk", read:"media", vocab:"words"}[sub]; sub = "abc"; }
@@ -5126,7 +5131,7 @@ document.addEventListener("click", safe(e => {
 document.addEventListener("input", safe(e => {
   if (e.target.classList.contains("dw")) { if (/\s/.test(e.target.value)) { e.target.value = e.target.value.replace(/\s+/g, ""); const a = dwAll(), n = a[a.indexOf(e.target) + 1]; if (n) n.focus(); } return; } // dấu cách: sang ô kế tiếp
   if (e.target.id === "remt") { if (/^\d{2}:\d{2}$/.test(e.target.value)) { S.rem.t = e.target.value; save(); const g = $("#remg"); if (g) g.href = gcalUrl(); const n = nextRem(), p = $("#remnx"); if (p && n) p.textContent = `Lần nhắc tới: ${WDN[n.getDay()]}, ${n.getDate()}/${n.getMonth() + 1} lúc ${S.rem.t}.`; } return; }
-  if ((e.target.id === "wrt" || e.target.id === "spt") && L) { L.steps[L.i].txt = e.target.value; const c = $("#wc"); if (c) c.textContent = wc(e.target.value) + " từ"; return; } if (e.target.id === "vq") { vq = e.target.value; const l = $("#irrlist"); if (l) l.innerHTML = irrRows(); return; } if (e.target.id === "ytq") { $("#ytr").innerHTML = ytLook(e.target.value); return; } if (e.target.id === "ytn") { const v = e.target.value.slice(0, 600); if (v.trim()) S.yn[yv] = v; else delete S.yn[yv]; save(); return; } if (e.target.id === "mq") { mq = e.target.value; mlib = false; const m = $("#mlist"); if (m) m.innerHTML = mList(); return; } if (e.target.id === "q") { query = e.target.value; const wl = $("#wordlist"); const tmp = document.createElement("div"); tmp.innerHTML = vWords(); wl.innerHTML = tmp.querySelector("#wordlist").innerHTML; } }));
+  if ((e.target.id === "wrt" || e.target.id === "spt") && L) { L.steps[L.i].txt = e.target.value; const c = $("#wc"); if (c) c.textContent = wc(e.target.value) + " từ"; return; } if (e.target.id === "vq") { vq = e.target.value; const l = $("#irrlist"); if (l) l.innerHTML = irrRows(); return; } if (e.target.id === "ytq") { $("#ytr").innerHTML = ytLook(e.target.value); return; } if (e.target.id === "ytn") { const v = e.target.value.slice(0, 600); if (v.trim()) S.yn[yv] = v; else delete S.yn[yv]; save(); return; } if (e.target.id === "mq") { mq = e.target.value; mlib = false; const m = $("#mlist"); if (m) m.innerHTML = mList(); return; } if (e.target.id === "q") { query = e.target.value; clearTimeout(qT); qT = setTimeout(safe(() => { const wl = $("#wordlist"); if (!wl) return; const tmp = document.createElement("template"); tmp.innerHTML = vWords(); wl.innerHTML = tmp.content.querySelector("#wordlist").innerHTML; }), 150); } }));
 document.addEventListener("keydown", safe(e => {
   if (e.key === "Enter" && !e.isComposing) { const id = {cin: $("#mkgo") ? "#mkgo" : "#csend", cust:"#custgo", fname:"#fmake", ovi:"#ownsave", nmi:"#nmsv", wkq:"#wkgo"}[e.target.id], b = id && $(id); if (b) { e.preventDefault(); if (!b.disabled) b.click(); return; } }
   if (e.target.id === "cin") return;
@@ -5140,7 +5145,7 @@ document.addEventListener("change", safe(e => {
 }));
 document.addEventListener("toggle", e => { const a = e.target.dataset && e.target.dataset.acc; if (a) accO[a] = e.target.open; }, true);
 /* quay lại app (mở lại tab, mở khóa máy): cập nhật thẻ nhắc học, chuỗi ngày */
-document.addEventListener("visibilitychange", safe(() => { if (document.hidden) { if (L && L.on) vStop(); playTok++; stopSpeak(); return; } if (!document.hidden && !L && !(tab === "media" && yv) && $("#modal").hidden) render(); }));
+document.addEventListener("visibilitychange", safe(() => { if (document.hidden) { hidAt = Date.now(); hidDay = today(); if (L && L.on) vStop(); playTok++; stopSpeak(); return; } if (hidDay === today() && Date.now() - hidAt < 6e5) return; if (!L && !(tab === "media" && yv) && $("#modal").hidden) render(); }));
 addEventListener("claude:export", e => e.detail.setRows("#wordlist", UNITS.flatMap(u => u.W.map(w => ({"Bài": u.t, "Tiếng Anh": w.en, "Phiên âm": w.ipa ? "/" + w.ipa + "/" : "", "Nghĩa": w.vi, "Ví dụ": w.ee + " — " + w.ev, "Mức nhớ": (S.srs[w.id] ? S.srs[w.id].b : 0) + "/6"})))));
 
 /* giữ nguyên tab đang xem khi trang được cập nhật */
