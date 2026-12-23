@@ -121,6 +121,9 @@ nav .badge{position:absolute;top:4px;left:calc(50% + 8px);background:var(--brand
 .lhead{display:flex;align-items:center;gap:12px;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:10px;max-width:600px;width:100%;margin:0 auto}
 .lhead .x{width:44px;height:44px;display:grid;place-items:center;color:var(--mute)}
 .lhead .x svg{width:26px;height:26px}
+.ltime{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--mute);min-width:48px;text-align:right}.ltime.late{color:light-dark(#b3261e,#ff9a92)}.ltime[hidden]{display:none}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px;max-width:380px}.cal span{font-size:12px;color:var(--mute);text-align:center}.cal i{font-style:normal;aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:13px;background:light-dark(#eef0ee,#262b28);color:var(--mute)}.cal .a{background:light-dark(#cfe9d9,#1f4a35);color:var(--ink)}.cal .b{background:light-dark(#0f6b47,#5fd39f);color:light-dark(#fff,#08251a);font-weight:700}.cal .n{outline:2px solid var(--sund);outline-offset:1px}.cal .f{opacity:.35}
+.lnk{display:inline-flex;align-items:center;min-height:44px;color:var(--brand);font-weight:600;text-decoration:underline;font-size:15px}
 .prog{flex:1;height:16px;background:light-dark(#ece3df,#2e2423);border-radius:8px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--brand);border-radius:8px;transition:width .3s}
 .lbody{overflow-y:auto;padding-top:8px;padding-bottom:24px;max-width:600px;width:100%;margin:0 auto}
@@ -573,7 +576,7 @@ body{background:var(--bg)}h1,h2,h3,.sec-h,.wm,.hdr .pt{letter-spacing:-.02em;fon
 <button data-tab="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.500 18.500c1-2.500 3-3.500 5.500-3.500s4.500 1 5.500 3.500"/></svg>Tài khoản</button>
 </div></nav>
 <div id="lesson" hidden>
-<div class="pad"><div class="lhead"><button class="x" id="lx" aria-label="Thoát bài học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="prog"><i id="lp" style="width:0"></i></div></div></div>
+<div class="pad"><div class="lhead"><button class="x" id="lx" aria-label="Thoát bài học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="prog"><i id="lp" style="width:0"></i></div><span class="ltime" id="ltime" role="timer" hidden></span></div></div>
 <div class="lbody pad" id="lb"></div>
 <div class="lfoot pad" id="lf"></div>
 </div>
@@ -1546,7 +1549,7 @@ function catSVG(mood, lv, cls) {
   ${eyes}<path d="M56.5 62h7l-3.5 4z" fill="#e5546b"/>${mouth}
   <ellipse cx="46" cy="114" rx="9" ry="5.5" fill="${CR}"/><ellipse cx="74" cy="114" rx="9" ry="5.5" fill="${CR}"/>${acc}</svg>`;
 }
-const totalXP = () => Object.values(S.xp).reduce((a, b) => a + (+b || 0), 0);
+const totalXP = () => Object.values(S.xp).reduce((a, b) => a + (+b || 0), S.xo || 0);
 function catLv() { const x = totalXP(); let i = 0; CATLV.forEach(([n], k) => { if (x >= n) i = k; }); return i; }
 const pick = a => a[Math.random() * a.length | 0];
 const CATTAP = ["Meo! Học 10 phút mỗi ngày là đủ giỏi rồi đó.", "Meo meo! Nhớ đọc to theo nhé, miệng quen thì tai cũng quen.", "Sai cũng không sao, mèo cũng hay ngã mà!", "Mochi thích nghe bạn nói tiếng Anh lắm.", "Xoa đầu mèo một cái rồi học tiếp nào!", "Hôm nay học xong, Mochi được ăn cá đó!", "Từ nào khó, cứ bấm loa nghe lại nhiều lần nhé.", "Purr… học đều đặn quan trọng hơn học nhiều."];
@@ -1579,7 +1582,7 @@ function catTap() {
 /* ============ LƯU TIẾN ĐỘ ============
    Lưu trong trình duyệt, và (nếu đã đăng nhập) lưu thêm lên tài khoản để dùng trên nhiều máy. */
 const KEY = "hoc-tieng-anh-v1";
-const DEF = () => ({v:1, done:{}, srs:{}, xp:{}, gram:{}, tests:[], mis:{}, dlg:{}, q:null, sfx:1, tdone:{}, track:"basic", tk:{}, fz:0, ob:null, cl:"A1", pin:"", rs:[], fav:[], my:[], nm:"", tp:0, wl:{}, yt:[], yw:[], yn:{}, goal:20, rate:"n", streak:{c:0, last:""}, vp:{}, story:{}, own:[], fold:[], voice:"auto", rem:{on:0, t:"20:00", days:[1,2,3,4,5,6,0]}, updated:0});
+const DEF = () => ({v:1, done:{}, srs:{}, xp:{}, gram:{}, tests:[], mis:{}, dlg:{}, q:null, sfx:1, tdone:{}, track:"basic", tk:{}, fz:0, ob:null, cl:"A1", pin:"", rs:[], fav:[], my:[], nm:"", tp:0, wl:{}, yt:[], yw:[], yn:{}, goal:20, xo:0, sk:0, pl:null, rate:"n", streak:{c:0, last:""}, vp:{}, story:{}, own:[], fold:[], voice:"auto", rem:{on:0, t:"20:00", days:[1,2,3,4,5,6,0]}, updated:0});
 /* kiểm tra và sửa dữ liệu đã lưu (phòng dữ liệu cũ, hỏng hoặc thiếu trường) để app không bị lỗi khi mở */
 function fixS(o) {
   const d = DEF();
@@ -1588,6 +1591,7 @@ function fixS(o) {
   const isObj = x => x && typeof x === "object" && !Array.isArray(x);
   ["done", "srs", "xp", "gram", "mis", "dlg", "tdone", "vp", "story", "tk", "wl", "yn"].forEach(k => { if (!isObj(o[k])) o[k] = {}; });
   Object.keys(o.tk).forEach(k => { if (!isObj(o.tk[k])) delete o.tk[k]; });
+  o.xo = Math.max(0, +o.xo || 0); o.sk = Math.min(16, Math.max(0, Math.floor(+o.sk) || 0)); if (!isObj(o.pl) || !(o.pl.b >= 0 && o.pl.b <= 4)) o.pl = null;
   if (!["A1", "A2", "B1", "B2", "C1", "C2", "TM"].includes(o.cl)) o.cl = "A1";
   { const st = (x, n) => typeof x === "string" ? x.slice(0, n) : "", ids = (a, n) => [...new Set((Array.isArray(a) ? a : []).filter(x => typeof x === "string" && /^[\w'-]+$/.test(x)))].slice(0, n);
     o.pin = st(o.pin, 40); o.nm = st(o.nm, 24); o.tp = o.tp ? 1 : 0; o.rs = ids(o.rs, 8); o.fav = ids(o.fav, 200); o.yw = ids(o.yw, 400); const yid = x => typeof x === "string" && /^[\w-]{11}$/.test(x);
@@ -1626,7 +1630,7 @@ function keepLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } cat
 function save() {
   S.wl[today()] = Object.keys(S.srs).length;
   S.updated = Date.now();
-  const keys = Object.keys(S.xp).sort(); while (keys.length > 60) delete S.xp[keys.shift()];
+  const keys = Object.keys(S.xp).sort(); while (keys.length > 60) { const k = keys.shift(); S.xo = (S.xo || 0) + (+S.xp[k] || 0); delete S.xp[k]; } // ngày cũ được cộng dồn vào xo để tổng XP không bị tụt
   keepLocal();
   clearTimeout(pushT); pushT = setTimeout(push, 1200);
 }
@@ -1635,7 +1639,22 @@ function push() { if (pdoc) pdoc.set(JSON.parse(JSON.stringify(S))).catch(() => 
 /* ============ ĐĂNG NHẬP GOOGLE (Firebase): tiến độ đi theo tài khoản, mỗi người chỉ đọc được dữ liệu của mình ============ */
 let FBA = null, GU = null, gBusy = false; const GL = "hta-uid", FBV = "https://www.gstatic.com/firebasejs/12.0.0/";
 const GG = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.500 0 6.600 1.200 9.100 3.600l6.800-6.800C35.800 2.400 30.300 0 24 0 14.600 0 6.500 5.400 2.600 13.200l7.900 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.500c0-1.600-.2-3.100-.4-4.500H24v9h12.900c-.6 3-2.300 5.500-4.800 7.200l7.700 6C44.400 38 47 31.800 47 24.500z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-7.900-6.200a24 24 0 0 0 0 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.400-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-7.900 6.200C6.500 42.600 14.600 48 24 48z"/></svg>';
-const gaNote = () => EMB && window.HTA_FB && window.HTA_FB.measurementId ? `<p class="note">Trang này dùng Google Analytics (có cookie) để đếm lượt truy cập.</p>` : "";
+const gaNote = () => EMB && window.HTA_FB && window.HTA_FB.measurementId ? `<p class="note">Trang này dùng Google Analytics (có cookie) để đếm lượt truy cập. ${pvLink()}</p>` : "";
+const pvLink = () => EMB ? `<button class="lnk" id="pv">Quyền riêng tư</button>` : "";
+function privacy() {
+  modal(`<h2>Quyền riêng tư</h2><p><b>Tiến độ học</b> được lưu trên máy bạn. Nếu bạn đăng nhập Google, app lưu thêm một bản trên Firebase của Google để học tiếp ở máy khác, kèm tên, email và ảnh đại diện. App chỉ cho chính bạn đọc tiến độ đó. Người quản lý trang vẫn xem được dữ liệu và danh sách email đã đăng nhập.</p>
+  <p><b>Micro</b> chỉ bật khi bạn bấm nút micro. Trình duyệt có thể gửi giọng nói tới Apple hoặc Google để đổi thành chữ. App không lưu bản ghi âm.</p>
+  ${window.HTA_FB && window.HTA_FB.measurementId ? "<p><b>Google Analytics</b> dùng cookie để đếm lượt vào, loại máy và khu vực gần đúng. App tắt phần dùng cho quảng cáo.</p>" : ""}
+  <p><b>Ảnh, video, phông chữ</b> tải từ Wikimedia, YouTube và Google, nên các bên này thấy địa chỉ mạng của bạn như khi mở trang của họ.</p>
+  ${GU ? `<button class="btn ghost" id="gdel">Xóa tài khoản và dữ liệu đã lưu</button>` : ""}<button class="btn" id="mclose">Đã hiểu</button>`);
+}
+async function gDel() {
+  const u = GU; if (!u || !FBA) return; clearTimeout(pushT); const k = pdoc; pdoc = null;
+  try { await FBA.F.deleteDoc(FBA.F.doc(FBA.db, "users", u.uid)); } catch (e) { pdoc = k; console.warn(e); toast("Chưa xóa được. Kiểm tra mạng rồi thử lại."); return; }
+  try { localStorage.removeItem(GL); } catch (e) {}
+  let full = true; try { await FBA.U.deleteUser(u); } catch (e) { full = false; console.warn(e); await FBA.U.signOut(FBA.auth).catch(() => {}); }
+  unmodal(); toast(full ? "Đã xóa tài khoản và dữ liệu. Tiến độ trên máy này vẫn còn." : "Đã xóa tiến độ và đăng xuất. Để xóa cả tài khoản, đăng nhập lại rồi bấm xóa lần nữa.");
+}
 const gBtn = () => window.HTA_FB && !GU ? `<button class="gbtn" id="gin">${GG}<span>Đăng nhập với Google</span></button>` : "";
 const gCard = () => window.HTA_FB && !GU && !L ? `<div class="card gcard"><h3>Giữ tiến độ của bạn</h3><p>Đăng nhập để học tiếp trên điện thoại khác mà không mất gì.</p>${gBtn()}</div>` : "";
 async function gInit() {
@@ -1658,7 +1677,7 @@ async function gUser(u) {
   const ref = FBA.F.doc(FBA.db, "users", u.uid), sn = await FBA.F.getDoc(ref); if (GU !== u) return;
   let r = null; if (sn.exists()) { try { const o = JSON.parse(sn.data().j); if (o && o.v === 1) r = fixS(o); } catch (e) {} }
   const linked = localStorage.getItem(GL) === u.uid, mine = totalXP() > 0 || Object.keys(S.srs).length > 0;
-  if (r && !linked && mine && JSON.stringify(r.xp) !== JSON.stringify(S.xp)) { gAsk = {u, ref, r}; const x = Object.values(r.xp).reduce((a, b) => a + b, 0); if (L) closeL();
+  if (r && !linked && mine && JSON.stringify(r.xp) !== JSON.stringify(S.xp)) { gAsk = {u, ref, r}; const x = Object.values(r.xp).reduce((a, b) => a + b, r.xo || 0); if (L) closeL();
     modal(`<h2>Giữ tiến độ nào?</h2><p>Tài khoản Google này đã có tiến độ, máy này cũng có. App chỉ giữ một bên.</p><button class="btn" id="gacc">Trong tài khoản (${x} XP, ${Object.keys(r.srs).length} từ)</button><button class="btn ghost" id="gdev">Trên máy này (${totalXP()} XP, ${Object.keys(S.srs).length} từ)</button>`); return; }
   gSet(u, ref, r && (!linked || (r.updated || 0) > (S.updated || 0)) ? r : null);
 }
@@ -1785,6 +1804,7 @@ const speakOne = (text, r, who, onEnd) => { const id = ++spk; if (useAI()) aiSay
 function sayP(text, who) { return new Promise(res => speakOne(text, S.rate === "s", who, res)); }
 function say(text, slow, who) {
   if (!text) return;
+  if (D && D.web && SC && SC.on) D.stop(); // đang nghe mẫu thì không thu tiếng
   playTok++; // dừng "Nghe cả bài" nếu đang phát
   speakOne(text, slow || S.rate === "s", who, null);
 }
@@ -1836,6 +1856,34 @@ function initDict(d) {
   d.onState(safe(({state}) => { if (SC) { SC.on = state === "listening"; drawSay(); } }));
 }
 
+/* Nhận giọng nói có sẵn trong trình duyệt, dùng cho bản web riêng. Cùng cách gọi với bộ nhận giọng của Claude. */
+function webDict() {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return null;
+  let cb = {p(){}, f(){}, s(){}}, rec = null, last = "", got = false;
+  return {web: 1, onPartial: f => { cb.p = f; }, onFinal: f => { cb.f = f; }, onState: f => { cb.s = f; },
+    start: () => new Promise((ok, no) => {
+      if (rec) { try { rec.abort(); } catch (e) {} }
+      stopSpeak(); playTok++; last = ""; got = false; let live = false;
+      const me = rec = new R(); me.lang = "en-US"; me.interimResults = true; me.maxAlternatives = 3; me.continuous = !!(SC && SC.long) && !/Android/i.test(navigator.userAgent);
+      me.onstart = () => { live = true; if (me === rec) cb.s({state: "listening"}); ok(); };
+      me.onresult = e => { if (me !== rec) return; let p = "";
+        for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i];
+          if (!x.isFinal) { p += x[0].transcript; continue; }
+          const al = [...x].map(a => a.transcript.trim()).filter(Boolean); if (!al.length) continue;
+          got = true; last = ""; cb.f({text: SC && !SC.long && SC.target ? al.sort((a, b) => sayScore(SC.target, b) - sayScore(SC.target, a))[0] : al[0]}); if (me !== rec) return; }
+        if (p) { last = p.trim(); got = false; cb.p({text: last}); } };
+      me.onerror = e => { const c = /not-allowed|service-not-allowed/.test(e.error) ? "not_granted" : e.error;
+        if (!live || c === "not_granted") { if (me === rec) rec = null; cb.s({state: "idle"}); no({code: c}); if (live && c === "not_granted") micOff(); return; }
+        if (me === rec && SC && c !== "aborted") { SC.err = c === "no-speech" ? "Chưa nghe thấy tiếng bạn. Nói to hơn và thử lại nhé." : c === "network" ? "Cần có mạng để chấm phát âm." : "Micro bị ngắt, thử lại nhé."; } };
+      me.onend = () => { if (me !== rec) return; rec = null; const x = last; last = ""; if (x && !got) cb.f({text: x}); cb.s({state: "idle"}); no({code: "ended"}); }; // iPhone đôi khi không báo câu cuối
+      try { me.start(); } catch (e) { rec = null; no({code: "failed"}); }
+    }),
+    stop: () => { try { if (rec) rec.stop(); } catch (e) {} return Promise.resolve(); }};
+}
+/* micro bị chặn: chuyển sang nhại theo để vẫn học tiếp được */
+function micOff() { D = null; if (L && L.steps[L.i] && L.steps[L.i].t === "say") { drawStep(); toast("Micro chưa được phép dùng. Bạn nghe và đọc theo nhé."); } }
+if (EMB) { const w = webDict(); if (w) initDict(w); }
+
 /* ============ KẾT NỐI TÀI KHOẢN (nếu có) ============ */
 if (!(window.claude && typeof window.claude.use === "function")) ttsChecked = 1; // mở ngoài Claude: không có giọng AI
 if (window.claude && typeof window.claude.use === "function") {
@@ -1871,7 +1919,7 @@ function addXP(n) {
 }
 const gapDays = () => { const l = S.streak.last; if (!l) return -1; for (let k = 0; k <= 3; k++) if (l === addDays(today(), -k)) return Math.max(0, k - 1); return 99; };
 const streakNow = () => { const g = gapDays(); return g >= 0 && g <= S.fz ? S.streak.c : 0; };
-const unlocked = i => i === 0 || !!S.done[UNITS[i - 1].id];
+const unlocked = i => i <= (S.sk || 0) || !!S.done[UNITS[i - 1].id];
 const dueWords = () => { const t = today(); return Object.keys(S.srs).filter(id => WORD[id] && S.srs[id].due <= t).map(id => WORD[id]); };
 const learned = () => Object.keys(S.srs).filter(id => WORD[id]).map(id => WORD[id]);
 
@@ -2062,6 +2110,11 @@ function acTop() {
   <div><b style="color:light-dark(#b85a00,#ffa54a)">${streakNow()} ngày</b><span>chuỗi ngày học</span><i class="ddt">${wd.map(d => `<i class="${S.xp[d] ? "on" : ""}"></i>`).join("")}</i></div><div><b style="color:light-dark(#0b7a8a,#5fd0e0)">${S.fz}/2</b><span>thẻ giữ chuỗi</span><i class="ddt f">${[0, 1].map(k => `<i class="${k < S.fz ? "on" : ""}"></i>`).join("")}</i></div></div>
   ${wlChart()}</div>`;
 }
+function calCard() {
+  const t = today(), [y, m, d] = t.split("-").map(Number), back = (new Date(y, m - 1, d).getDay() + 6) % 7, ds = Array.from({length: 35}, (_, i) => addDays(t, i - 28 - back));
+  const n = ds.filter(x => S.xp[x] > 0).length;
+  return `<div class="card"><h3 style="font-size:19px">Lịch học 5 tuần</h3><p class="note">Bạn đã học ${n} ngày. Ô đậm là ngày đạt mục tiêu ${S.goal} XP.</p><div class="cal">${["T2","T3","T4","T5","T6","T7","CN"].map(x => `<span>${x}</span>`).join("")}${ds.map(x => { const v = S.xp[x] || 0; return `<i class="${v >= S.goal ? "b" : v ? "a" : ""}${x === t ? " n" : ""}${x > t ? " f" : ""}" title="${x.split("-").reverse().join("/")}: ${v} XP">${+x.split("-")[2]}</i>`; }).join("")}</div></div>`;
+}
 /* biểu đồ tổng số từ đã học 7 ngày */
 function wlChart() {
   const t = today(), ds = [6,5,4,3,2,1,0].map(k => addDays(t, -k)), ks = Object.keys(S.wl).sort();
@@ -2075,7 +2128,7 @@ function vLearn0() {
   if (S.track === "toeic") return vToeic();
   if (S.track === "talk") return vCourse();
   const t = today(), tx = S.xp[t] || 0, g = S.goal, p = Math.min(1, tx / g), C = 2 * Math.PI * 29;
-  const ni = UNITS.findIndex((u, i) => unlocked(i) && !S.done[u.id]);
+  const ni = UNITS.findIndex((u, i) => i >= (S.sk || 0) && unlocked(i) && !S.done[u.id]);
   const next = ni >= 0 ? UNITS[ni] : null, due = dueWords().length, st = streakNow();
   const fresh = !S.updated;
   const cta = next
@@ -2097,6 +2150,7 @@ function vLearn0() {
     <li>Mỗi ngày học <b>10–15 phút</b>, đều đặn quan trọng hơn học nhiều.</li>
     <li>Bấm nút loa để nghe. <b>Đọc to theo</b> 3 lần mỗi từ.</li>
     <li>Học bài mới, rồi vào <b>Ôn tập</b> khi app nhắc. App tự tính ngày ôn để bạn nhớ lâu.</li></ol></div>` : ""}
+  ${!S.pl && Object.keys(S.done).length < 3 ? plCard() : ""}
   ${obCard()}
   ${vQuest()}
   ${qkRow()}
@@ -2137,6 +2191,7 @@ function vReview() {
   ${all.length ? `<div class="card"><h3 style="font-size:19px">Mức độ nhớ của ${all.length} từ</h3>
   <div class="bars">${box.map((n, i) => `<div class="bar"><span>${BN[i]}</span><span class="tr"><i style="width:${n / mx * 100}%"></i></span><b>${n}</b></div>`).join("")}</div>
   <p class="note">Mỗi lần trả lời đúng, từ lên một mức và được hẹn ôn xa hơn (1, 2, 4, 7, 15 rồi 30 ngày). Trả lời sai sẽ quay về mức đầu.</p></div>` : ""}
+  ${calCard()}
   ${vStats()}
   <div class="card"><h3 style="font-size:19px">XP 7 ngày qua</h3>
   <div class="week">${days.map((d, i) => { const [y, m, dd] = d.split("-").map(Number); const wd = new Date(y, m - 1, dd).getDay();
@@ -2406,6 +2461,7 @@ function vTest() {
   return `<div class="pad page-h"><button class="back" data-tabgo="learn">‹ Trang chủ</button><h1>Đề luyện</h1><p class="sec-s" style="margin-top:6px">Làm như thi thật: không báo đúng sai từng câu, chấm điểm trên thang 10 ở cuối. Câu hỏi lấy từ các bài bạn đã học.</p>
   ${TESTS.map(t => { const b = best(t.k); return `<button class="tc ${t.main ? "main" : ""}" data-test="${t.k}"><span><b>${esc(t.n)}</b><span>${esc(t.d)}</span></span>
     <span class="sc">${b != null ? b : "–"}<small>${b != null ? "điểm cao nhất" : "chưa làm"}</small></span></button>`; }).join("")}
+  ${plCard()}
   <div class="card"><h3 style="font-size:19px">Lịch sử làm đề</h3>
   ${S.tests.length ? S.tests.slice(0, 10).map(t => { const [y, m, d] = t.d.split("-"); return `<div class="hist"><span style="color:var(--ink);font-size:15px">${esc(t.n)}</span><b>${Math.round(t.c / t.t * 100) / 10} điểm</b>
     <span>Ngày ${+d}/${+m} · ${t.c}/${t.t} câu đúng · ${Math.floor(t.s / 60)} phút ${t.s % 60} giây</span><span></span></div>`; }).join("") : `<p class="note" style="font-size:15px">Chưa có bài nào. Gợi ý: làm Đề tổng hợp mỗi tuần một lần để thấy mình tiến bộ.</p>`}</div></div>`;
@@ -2715,7 +2771,34 @@ function startTest(k) {
   const T = TESTS.find(t => t.k === k);
   L = {kind:"test", tk:k, tn:T.n, steps: k === "toeic" ? q : shuffle(q), i:0, ok:0, bad:0, t0: Date.now(), sec: {L:[0, 0], R:[0, 0]}}; openL();
 }
+/* ============ KIỂM TRA TRÌNH ĐỘ: 4 mức, mỗi mức 6 câu, dừng ở mức đầu tiên làm đúng dưới 4 câu ============ */
+const PLR = [["Người mới bắt đầu", "Bạn nên học từ những bài đầu tiên. Đi chậm mà chắc nhé."], ["Biết chút căn bản", "Bạn đã biết các từ đơn giản. Có thể bỏ qua mấy bài đầu."], ["Có nền cơ bản", "Bạn nắm khá chắc phần cơ bản. Có thể học luôn phần nâng cao."], ["Sẵn sàng học TOEIC", "Bạn đủ nền để bắt đầu lộ trình TOEIC 650+."], ["Nền tốt", "Bạn làm tốt cả câu ngữ pháp TOEIC. Hãy vào lộ trình TOEIC và làm thử đề Mini."]], PLS = [0, 6, 11, 16, 16];
+function startPlace() {
+  const g1 = GRAM.filter(g => !g.lv), h = g1.length >> 1, GB = [g1.slice(0, h), g1.slice(h), GRAM.filter(g => g.lv === 2)], UB = [[1, 6], [6, 11], [11, 17]], M = ["en2vi", "vi2en", "listen", "en2vi"];
+  const q = UB.flatMap(([a, b], n) => shuffle(shuffle(UNITS.slice(a, b).flatMap(u => u.W)).slice(0, 4).map((w, i) => ({t:"mc", mode: M[i], w})).concat(shuffle(GB[n].flatMap(g => g.q)).slice(0, 2).map(g => ({t:"gq", g})))));
+  const tq = shuffle(TU.flatMap(u => u.Q).filter(x => x.t === "gq")).slice(0, 6).map(x => JSON.parse(JSON.stringify(x))); tq.forEach(x => { delete x.sec; });
+  unmodal(); L = {kind:"test", tk:"place", tn:"Kiểm tra trình độ", steps: q.concat(tq), i:0, ok:0, bad:0, t0: Date.now(), sec: {L:[0, 0], R:[0, 0]}}; openL();
+}
+const plCard = () => `<button class="remtip" id="plgo"><b>${S.pl ? "Kiểm tra lại trình độ" : "Đã biết chút tiếng Anh?"}</b><span>${S.pl ? "Lần trước: " + PLR[S.pl.b][0] : "Làm bài kiểm tra ngắn để biết nên học từ đâu"}</span></button>`;
+function finishPlace() {
+  let b = 0; while (b < 4 && L.steps.slice(b * 6, b * 6 + 6).filter(s => s.ok).length >= 4) b++;
+  S.pl = {b, d: today()}; save(); L.pb = b;
+  const u = UNITS[PLS[b]], to = b >= 3 ? "Vào lộ trình TOEIC" : b ? `Học từ Bài ${PLS[b] + 1}: ${u.t}` : "Bắt đầu học";
+  lb().innerHTML = `<div class="done-v"><p class="q" style="margin:0">Trình độ của bạn</p><h2 style="margin-top:10px">${PLR[b][0]}</h2><p>${PLR[b][1]}</p><div class="stats"><div><b>${L.ok}</b>câu đúng</div><div><b>${L.ok + L.bad}</b>câu đã làm</div></div></div>
+  <p class="note">Bài ngắn nên kết quả chỉ để chọn chỗ bắt đầu. Các bài trước đó vẫn mở, bạn quay lại học lúc nào cũng được.</p>`;
+  foot(`<button class="btn" id="plyes">${esc(to)}</button>${b ? `<button class="btn ghost" id="plno">Học lại từ đầu cho chắc</button>` : ""}`);
+}
+function plSet(yes) {
+  const b = L ? L.pb : 0; if (yes) { S.sk = Math.max(S.sk || 0, PLS[b]); S.track = b >= 3 ? "toeic" : "basic"; } else { S.sk = 0; S.track = "basic"; }
+  save(); tab = "learn"; closeL();
+}
+/* đồng hồ trong đề luyện: đề TOEIC đếm ngược theo nhịp thi thật, đề khác đếm thời gian đã làm */
+const TLIM = {toeic: 25 * 60};
+setInterval(() => { const e = $("#ltime"); if (!e) return; if (!L || L.kind !== "test" || L.tk === "place" || L.over) { e.hidden = true; return; }
+  const s = Math.floor((Date.now() - L.t0) / 1000), lim = TLIM[L.tk], v = lim ? Math.abs(lim - s) : s, late = lim && s > lim;
+  e.hidden = false; e.className = "ltime" + (late ? " late" : ""); e.textContent = (late ? "+" : "") + Math.floor(v / 60) + ":" + String(v % 60).padStart(2, "0"); e.setAttribute("aria-label", late ? "Đã quá giờ" : lim ? "Thời gian còn lại" : "Thời gian đã làm"); }, 500);
 function finishTest() {
+  L.over = 1; if (L.tk === "place") return finishPlace();
   const tot = Math.max(1, L.ok + L.bad), sec = Math.round((Date.now() - L.t0) / 1000), sc = Math.round(L.ok / tot * 100) / 10;
   const rec = {d: today(), k: L.tk, n: L.tn, c: L.ok, t: tot, s: sec};
   let estH = "";
@@ -3114,10 +3197,11 @@ function prepQ(s) {
   }
 }
 function drawMC(s) {
-  const p = s._p = prepQ(s), test = L.kind === "test";
+  const p = s._p = prepQ(s), test = L.kind === "test", plc = L.tk === "place";
   lb().innerHTML = (test ? `<p class="q" style="color:var(--brand)">${L.tk === "toeic" ? "Mục" : "Câu"} ${L.i + 1}/${L.steps.length}</p>` : "") + p.top +
     `<div class="opts ${p.big ? "g2" : ""}">${p.labels.map((x, k) => `<button class="opt ${p.big ? "L" : ""}" data-opt="${k}">${esc(x)}</button>`).join("")}</div>`;
   foot(`<p class="note" style="margin:6px 0 10px;text-align:center">${test ? "Chọn một đáp án, bài tự chuyển sang câu sau" : "Chọn một đáp án"}</p>`);
+  if (plc) foot(`<button class="btn ghost" data-opt="-1">Mình không biết câu này</button>`);
   if (p.seq) { if (!s.noAuto) playSeq(p.seq); } else if (p.auto) say(p.auto, p.slow);
 }
 /* đọc lần lượt nhiều câu (mỗi câu một giọng), dừng khi chuyển câu */
@@ -3130,7 +3214,8 @@ function pickOpt(k) {
   const p = s._p, ok = k === p.ci;
   if (L.kind === "test") {
     s.pk = k; s.ok = ok; ok ? L.ok++ : L.bad++; secAdd(s.sec, ok ? 1 : 0, 1);
-    if (!ok && misKey(s)) S.mis[misKey(s)] = 1;
+    if (!ok && L.tk !== "place" && misKey(s)) S.mis[misKey(s)] = 1;
+    if (L.tk === "place" && L.i % 6 === 5 && L.steps.slice(L.i - 5, L.i + 1).filter(x => x.ok).length < 4) L.steps.length = L.i + 1; // chưa qua mức này thì dừng
     document.querySelectorAll(".opt").forEach((b, j) => { b.disabled = true; if (j === k) b.classList.add("sel"); });
     setTimeout(safe(() => { if (L && L.steps[L.i] === s) nextStep(); }), 350); return;
   }
@@ -3204,7 +3289,7 @@ function micTap() {
   D.start().catch(e => {
     const c = (e && (e.code || e.message)) || String(e);
     SC && (SC.err = /not_granted/.test(c) ? "Micro chưa được cho phép. Bạn có thể bỏ qua phần nói." : "Chưa bật được micro, thử lại nhé.");
-    if (/not_granted/.test(c)) { D = null; }
+    if (/not_granted/.test(c)) { micOff(); }
     drawSay();
   });
 }
@@ -3539,6 +3624,12 @@ document.addEventListener("click", safe(e => {
     case "resgo": { const c = loadCur(); if (c) { L = c; openL(); } else { clearCur(); render(); } break; }
     case "resno": clearCur(); render(); break;
     case "bk": backup(); break;
+    case "pv": privacy(); break;
+    case "gdel": modal(`<h2>Xóa tài khoản và dữ liệu?</h2><p>Bản tiến độ lưu trên Google của app này sẽ bị xóa và không lấy lại được. Tài khoản Google và tiến độ trên máy này không bị ảnh hưởng.</p><button class="btn" id="stay">Giữ lại</button><button class="btn ghost" id="gdel2">Xóa hết</button>`); break;
+    case "gdel2": gDel(); break;
+    case "plgo": startPlace(); break;
+    case "plyes": plSet(true); break;
+    case "plno": plSet(false); break;
     case "bkcopy": bkCopy(); break;
     case "bkload": { bkNew = bkRead($("#bki").value); if (!bkNew) { toast("Mã chưa đúng. Hãy chép lại toàn bộ đoạn mã, bắt đầu bằng HTA1."); break; }
       modal(`<h2>Khôi phục tiến độ?</h2><p>Bản sao lưu có <b>${Object.values(bkNew.xp).reduce((a, b) => a + b, 0)} XP</b>, ${Object.keys(bkNew.done).length} bài đã học, ${Object.keys(bkNew.srs).length} từ. Tiến độ đang có trên máy này (${totalXP()} XP) sẽ bị thay thế.</p><button class="btn" id="bkyes">Khôi phục</button><button class="btn ghost" id="stay">Thôi</button>`); break; }
