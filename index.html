@@ -240,7 +240,7 @@ nav .badge{position:absolute;top:4px;left:calc(50% + 8px);background:var(--brand
 .phr .lt{background:var(--brand);color:#fff;font-weight:800;border-radius:12px;text-align:center;padding:6px 2px;font-size:17px}
 .phr .ip{color:var(--mute)}
 .phr .exs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.phr .exs button{min-height:36px;border:2px solid var(--line);border-radius:10px;padding:2px 10px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.phr .exs button{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:2px 10px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
 .phr .exs svg{width:16px;height:16px;color:var(--brand)}
 .tc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;background:var(--panel);border-radius:20px;padding:16px 18px;margin-top:12px;width:100%;text-align:left}
 .tc b{font-size:19px;display:block}
@@ -381,7 +381,7 @@ nav .badge{position:absolute;top:4px;left:calc(50% + 8px);background:var(--brand
 .vopt.off{opacity:.65;border-style:dashed}
 #vsel{font:inherit;font-size:15px;max-width:62%;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 .vtip{margin-top:10px;font-size:14px;color:var(--mute)}
-.vtip summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:32px;padding-top:6px}
+.vtip summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;padding-top:12px}
 .vtip ul{margin:6px 0 0;padding-left:20px}.vtip li{margin:4px 0}
 /* ---- mèo Mochi ---- */
 .cat{display:block;overflow:visible}
@@ -427,7 +427,7 @@ nav .badge{position:absolute;top:4px;left:calc(50% + 8px);background:var(--brand
 .remrow input{font:inherit;font-size:18px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chips button{min-height:40px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);font-weight:700;font-size:14px;color:var(--mute);background:var(--bg)}
+.chips button{min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);font-weight:700;font-size:14px;color:var(--mute);background:var(--bg)}
 .chips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .vhead,.vrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;align-items:baseline;text-align:left;width:100%}
 .vhead{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;margin:14px 0 2px;padding:0 4px}
@@ -2549,7 +2549,7 @@ async function gUser(u) {
   const sum = o => Object.values(o.xp).reduce((a, b) => a + b, o.xo || 0), less = (a, b) => sum(a) < sum(b) || Object.keys(a.srs).length < Object.keys(b.srs).length * .7;
   const tk = r && linked && (r.updated || 0) > (S.updated || 0); // không bao giờ tự thay bản nhiều tiến độ bằng bản ít hơn
   if (r && (linked ? r.updated !== S.updated && (tk ? less(r, S) : less(S, r)) : mine && JSON.stringify(r.xp) !== JSON.stringify(S.xp))) { gAsk = {u, ref, r}; const x = Object.values(r.xp).reduce((a, b) => a + b, r.xo || 0); if (L) closeL();
-    modal(`<h2>Giữ tiến độ nào?</h2><p>Tài khoản Google này đã có tiến độ, máy này cũng có. App chỉ giữ một bên.</p><button class="btn" id="gacc">Trong tài khoản (${x} XP, ${Object.keys(r.srs).length} từ)</button><button class="btn ghost" id="gdev">Trên máy này (${totalXP()} XP, ${Object.keys(S.srs).length} từ)</button>`); return; }
+    modal(`<h2>Giữ tiến độ nào?</h2><p>Tài khoản Google này đã có tiến độ, máy này cũng có. App chỉ giữ một bên, nên chọn bên nhiều hơn.</p>${[[x, `id="gacc">Trong tài khoản (${x} XP, ${Object.keys(r.srs).length} từ)`], [totalXP(), `id="gdev">Trên máy này (${totalXP()} XP, ${Object.keys(S.srs).length} từ)`]].sort((a, b) => b[0] - a[0]).map((k, i) => `<button class="btn${i ? " ghost" : ""}" ${k[1]}</button>`).join("")}`); return; }
   gSet(u, ref, r && (!linked || (r.updated || 0) > (S.updated || 0)) ? r : null);
 }
 function gSet(u, ref, take) {
@@ -2581,7 +2581,7 @@ function vScore(v) {
   let s = 0;
   if (/en[-_]US/i.test(v.lang)) s += 30; else if (/en[-_](GB|AU|CA|IE|NZ)/i.test(v.lang)) s += 20; else if (/^en/i.test(v.lang)) s += 10; else return -1;
   if (BADV.test(v.name)) return -1;
-  if (/Natural|Neural|Premium|Enhanced|Online/i.test(v.name)) s += 25;
+  if (/Natural|Neural|Premium|Enhanced|Online|Nâng cao|Cao cấp/i.test(v.name)) s += 25;
   if (/Google US English|Google UK English/i.test(v.name)) s += 20;
   if (/Samantha|Ava|Allison|Susan|Zoe|Nicky|Aria|Jenny|Guy|Daniel|Karen|Moira|Tessa/i.test(v.name)) s += 12;
   if (/compact/i.test(v.name)) s -= 15;
@@ -2609,9 +2609,25 @@ let spk = 0, cutAt = 0, keepU = [], aiOn = 0, muteN = 0;
 /* chỉ gọi cancel() khi máy thật sự đang đọc: Safari trên iPhone hay nuốt mất câu mới nếu cancel() rồi đọc ngay */
 function cutDev() { try { if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); cutAt = Date.now(); } } catch (e) {} }
 function stopSpeak() { // tắt mọi giọng đang đọc
-  spk++; cutDev();
+  spk++; cutDev(); hvStop();
   if (tts && aiOn) { aiOn = 0; try { Promise.resolve(tts.stop()).catch(() => {}); } catch (e) {} }
 }
+/* Giọng người thật cho từng từ (bản web): bản ghi âm giọng Mỹ trên Wikimedia Commons. giong.txt = danh sách "từ" + 2 ký tự thư mục.
+   Không có bản ghi, mất mạng hoặc tải chậm thì đọc bằng giọng máy. */
+const HVK = KEY + "-hv", HVB = "https://upload.wikimedia.org/wikipedia/commons/transcoded/"; let HV = null, hvOn = true, hvA = null; try { hvOn = localStorage.getItem(HVK) !== "0"; } catch (e) {}
+async function hvLoad() { if (!EMB || HV) return; try { const x = await fetch("giong.txt"); if (!x.ok) return; const m = new Map(); (await x.text()).trim().split(" ").forEach(k => m.set(k.slice(0, -2), k.slice(-2))); if (m.size > 100) HV = m; if (!$("#modal").hidden && $(".vopts")) settings(); } catch (e) {} }
+const hvKey = t => { if (!HV || typeof t !== "string") return ""; const w = t.trim().replace(/[.!?,]+$/, ""); if (!/^[A-Za-z][A-Za-z'-]+$/.test(w) && w !== "I") return ""; return [w, w.toLowerCase()].find(x => HV.has(x)) || ""; };
+const hvFile = k => encodeURIComponent("En-us-" + k + ".ogg").replace(/'/g, "%27");
+const hvUrl = t => { const k = hvOn && hvKey(t); return k ? HVB + HV.get(k)[0] + "/" + HV.get(k) + "/" + hvFile(k) + "/" + hvFile(k) + ".mp3" : ""; };
+function hvStop() { if (hvA) { hvA.onended = hvA.onerror = hvA.onplaying = null; try { hvA.pause(); } catch (e) {} } }
+function hvSay(url, text, r, who, onEnd, id) {
+  let st = 0; const end = () => { if (st > 1) return; st = 2; clearTimeout(tm); onEnd && onEnd(); }, swap = () => { if (st) return; st = 2; clearTimeout(tm); hvStop(); if (id === spk) devSay(text, r, who, onEnd, id); else onEnd && onEnd(); };
+  const tm = setTimeout(swap, 2500); cutDev(); const a = hvA = hvA || new Audio();
+  a.onplaying = () => { if (!st) st = 1; clearTimeout(tm); setTimeout(() => { if (id !== spk) end(); }, 6000); }; a.onended = end; a.onerror = swap;
+  a.src = url; a.playbackRate = a.defaultPlaybackRate = r ? .75 : 1; const p = a.play(); if (p && p.catch) p.catch(swap);
+}
+/* iPhone: phải phát một tiếng rỗng ở lần chạm đầu thì sau đó app mới tự đọc được */
+if (EMB) { setTimeout(hvLoad, 600); document.addEventListener("click", () => { try { if (!hvA) { hvA = new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="); const p = hvA.play(); if (p && p.catch) p.catch(() => {}); } } catch (e) {} }, {once: true, capture: true}); }
 const aiOpt = (r, who) => ({language: "en", rate: r ? 0.75 : 1, voice: who === "B" ? "airy" : "rounded"});
 function aiErr(e) {
   const c = e && e.code;
@@ -2670,7 +2686,7 @@ function aiSay(text, r, who, onEnd, id) {
     tts.speak(text, aiOpt(r, who)).then(() => end(), e => { if (fin) return; if (id === spk && aiErr(e)) swap(); else end(); });
   } catch (e) { ttsFail++; swap(); }
 }
-const speakOne = (text, r, who, onEnd) => { const id = ++spk; if (useAI()) aiSay(text, r, who, onEnd, id); else devSay(text, r, who, onEnd, id); };
+const speakOne = (text, r, who, onEnd) => { const id = ++spk, hu = hvUrl(text); hvStop(); if (hu) hvSay(hu, text, r, who, onEnd, id); else if (useAI()) aiSay(text, r, who, onEnd, id); else devSay(text, r, who, onEnd, id); };
 /* đọc một câu và chờ đọc xong (dùng cho "Nghe cả bài" hội thoại) */
 function sayP(text, who) { return new Promise(res => speakOne(text, S.rate === "s", who, res)); }
 function say(text, slow, who) {
@@ -4346,21 +4362,18 @@ function modal(html) { $("#sheet").innerHTML = html; $("#modal").hidden = false;
 function unmodal() { $("#modal").hidden = true; }
 /* chọn giọng đọc trong Cài đặt */
 function voiceSection() {
-  const ai = useAI(), devOn = !ai && !!voice;
+  const ai = useAI(), devOn = !ai && !!voice, ios = /iP(hone|ad|od)/.test(navigator.userAgent), andr = /Android/i.test(navigator.userAgent), good = voice && /Natural|Premium|Enhanced|Nâng cao|Cao cấp|Google US/i.test(voice.name);
   return `<div class="lbl">Giọng đọc tiếng Anh</div>
   <div class="vopts">
-  ${tts ? `<button class="vopt ${ai ? "on" : ""}" data-voice="ai"><b>Giọng AI rõ nét</b><span>Tự nhiên như người thật, nghe rõ nhất. Cần có mạng.</span></button>`
-    : `<div class="vopt off"><b>Giọng AI rõ nét</b><span>${ttsChecked ? "Chưa dùng được ở đây. Giọng AI hiện chưa chạy trên iPhone, Safari, Firefox và ứng dụng Claude trên điện thoại. Hãy dùng giọng của máy bên dưới." : "Đang kiểm tra…"}</span></div>`}
-  ${devVoices.length ? `<button class="vopt ${devOn ? "on" : ""}" data-voice="dev"><b>Giọng của máy</b><span>Không cần mạng. Trên một số điện thoại nghe hơi giống rô-bốt.</span></button>` : ""}
+  ${HV ? `<button class="vopt ${hvOn ? "on" : ""}" data-hv="${hvOn ? 0 : 1}" aria-pressed="${hvOn}"><b>Từng từ: giọng người thật ${hvOn ? "(đang bật)" : "(đang tắt)"}</b><span>${HV.size.toLocaleString("vi-VN")} từ do người Mỹ đọc. Cần mạng, mất mạng thì tự dùng giọng của máy.</span></button><button class="btn ghost" data-say="beautiful">Nghe thử: beautiful</button>` : ""}
+  ${tts ? `<button class="vopt ${ai ? "on" : ""}" data-voice="ai"><b>Giọng AI rõ nét</b><span>Tự nhiên như người thật, nghe rõ nhất. Cần có mạng.</span></button>` : !EMB && !ttsChecked ? `<div class="vopt off"><b>Giọng AI rõ nét</b><span>Đang kiểm tra…</span></div>` : ""}
+  ${devVoices.length ? `<button class="vopt ${devOn ? "on" : ""}" data-voice="dev"><b>${HV ? "Cả câu: giọng của máy" : "Giọng của máy"}</b><span>${good ? "Máy bạn có giọng tốt, app đã tự chọn." : ios ? "Tải thêm giọng Ava để nghe tự nhiên hơn, xem cách làm bên dưới." : "Không cần mạng. Có thể tải giọng hay hơn, xem bên dưới."}</span></button>` : ""}
   </div>
   ${devOn && devVoices.length > 1 ? `<div class="remrow"><label for="vsel">Chọn giọng máy</label><select id="vsel">${devVoices.slice(0, 25).map(v => `<option value="${esc(v.name)}" ${voice === v ? "selected" : ""}>${esc(v.name.replace(/^(Microsoft|Google) /, ""))} (${esc(v.lang.replace("_", "-"))})</option>`).join("")}</select></div>` : ""}
   ${!tts && !devVoices.length ? `<p class="note" style="color:var(--bad)">Máy này chưa có giọng đọc tiếng Anh. Hãy mở app bằng Chrome hoặc Safari.</p>` : ""}
-  <details class="vtip"><summary>Vẫn khó nghe? Xem cách khắc phục</summary><ul>
-  <li>Tăng âm lượng <b>phương tiện</b> (không phải âm lượng chuông), tắt chế độ im lặng.</li>
-  <li>Dùng tai nghe để nghe rõ từng âm.</li>
-  <li>Chọn tốc độ <b>Chậm</b> khi mới học.</li>
-  <li>Android: vào Cài đặt điện thoại → Chuyển văn bản thành giọng nói → chọn <b>Google</b> và tải giọng <b>English (United States)</b> chất lượng cao.</li>
-  <li>iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → English → tải giọng <b>Samantha (Nâng cao)</b> hoặc <b>Ava (Cao cấp)</b>.</li>
+  <details class="vtip" ${good ? "" : "open"}><summary>${ios ? "Tải giọng hay hơn cho iPhone, miễn phí" : "Cách có giọng hay hơn, miễn phí"}</summary><ul>
+  ${ios ? "<li>Mở Cài đặt của iPhone → <b>Trợ năng</b> → <b>Nội dung được đọc</b> (máy mới ghi là Đọc và nói) → <b>Giọng nói</b> → <b>Tiếng Anh</b>.</li><li>Chọn <b>Ava</b> hoặc <b>Samantha</b>, tải bản <b>Cao cấp</b> hoặc <b>Nâng cao</b>.</li><li>Tắt hẳn Safari rồi mở lại app, vào đây chọn giọng vừa tải. Nếu không thấy, iPhone của bạn chưa cho trang web dùng giọng đó.</li>" : andr ? "<li>Vào Cài đặt điện thoại → Chuyển văn bản thành giọng nói → chọn <b>Google</b> và tải giọng <b>English (United States)</b>.</li>" : "<li>Trên máy tính, mở app bằng <b>Microsoft Edge</b>. Edge có sẵn giọng Natural nghe gần như người thật.</li>"}
+  <li>Tăng âm lượng, tắt chế độ im lặng, dùng tai nghe để nghe rõ từng âm.</li><li>Mới học thì chọn tốc độ <b>Chậm</b>.</li>
   </ul></details>`;
 }
 function settings(o) {
@@ -4482,7 +4495,7 @@ function help() {
     ["Lộ trình TOEIC và các đề", li(["Lộ trình TOEIC có 12 chặng, học theo thứ tự.", "Luyện sâu có 25 bài cho Nghe, Đọc, Nói, Viết, học bài nào trước cũng được.", "Thi Nói và Viết có đồng hồ như thi thật. AI chấm ở cuối bài nếu bạn đã bật.", "Đề luyện không báo đúng sai từng câu, chấm ở cuối bài.", "Đề theo trình độ, đề từ vựng và đề điền từ tự đổi câu mỗi lần làm.", "Điểm TOEIC là ước tính theo tỉ lệ câu đúng, có thể lệch so với thi thật."])],
     ["Gia sư AI", li(["AI trò chuyện, chấm bài nói, bài viết và dịch bài bạn dán vào.", "App chạy bình thường khi không bật AI."]) + (EMB ? `<button class="btn ghost" id="aiset">${SAMPLE ? "Thay đổi Gia sư AI" : "Bật Gia sư AI"}</button>` : "")],
     ["Giữ tiến độ, đổi máy", li(["Đăng nhập Google để tiến độ tự đi theo bạn.", "Nếu không đăng nhập, hãy chép mã sao lưu và cất vào Ghi chú.", "Đã học ở bản trước thì chép mã ở bản đó rồi dán vào đây."]) + `<button class="btn ghost" id="bk">Mở phần sao lưu</button>`],
-    ["Nguồn và giấy phép", `<p class="note">Bài học, truyện, đề do app tự soạn. Phim Sintel, Tears of Steel (CC BY 3.0) và Elephants Dream (CC BY 2.5) © Blender Foundation. Phim kinh điển và lời Anh, Việt đi kèm lấy từ Wikimedia Commons, bấm “Mở trang gốc” ở mỗi phim để xem giấy phép; lời Việt phim Charade và ba phim hoạt hình ngắn do app dịch. Lời thoại “Let's Learn English” của VOA thuộc phạm vi công cộng. Nội dung Wikipedia theo giấy phép CC BY-SA 4.0. Ảnh từ Wikimedia Commons. Video YouTube thuộc về kênh đã đăng.</p>`]];
+    ["Nguồn và giấy phép", `<p class="note">Bài học, truyện, đề do app tự soạn. Phim Sintel, Tears of Steel (CC BY 3.0) và Elephants Dream (CC BY 2.5) © Blender Foundation. Phim kinh điển và lời Anh, Việt đi kèm lấy từ Wikimedia Commons, bấm “Mở trang gốc” ở mỗi phim để xem giấy phép; lời Việt phim Charade và ba phim hoạt hình ngắn do app dịch. Lời thoại “Let's Learn English” của VOA thuộc phạm vi công cộng. Nội dung Wikipedia theo giấy phép CC BY-SA 4.0. Ảnh từ Wikimedia Commons. Giọng đọc từng từ: các tệp En-us-… trên Wikimedia Commons (<a class="lnk" href="https://commons.wikimedia.org/wiki/Category:U.S._English_pronunciation" target="_blank" rel="noopener">tác giả và giấy phép từng tệp</a>). Video YouTube thuộc về kênh đã đăng.</p>`]];
   modal(`<h2>Hướng dẫn và giới thiệu app</h2>${H.map(([t, b], i) => acc("hp" + i, t, "", b, !i)).join("")}${pvLink() ? `<div style="margin-top:14px">${pvLink()}</div>` : ""}<button class="btn" id="setb">Quay lại Cài đặt</button>`);
 }
 
@@ -4887,6 +4900,7 @@ document.addEventListener("click", safe(e => {
   const d = t.dataset;
   if (LESSON_IDS.has(t.id) && !L) return; // nút cũ còn sót lại sau khi bài học đã đóng
   if ((t.id === "nx" || d.opt !== undefined) && Date.now() - stepAt < 300) return; // chạm đúp
+  if (d.hv) { hvOn = d.hv === "1"; try { localStorage.setItem(HVK, d.hv); } catch (e) {} settings(); say("beautiful"); return; }
   if (d.voice) { setVoice(d.voice); settings(); say("Hello! Nice to meet you. How are you today?"); return; }
   if (d.remon !== undefined) { S.rem.on = +d.remon; save(); settings(); render(); return; }
   if (d.remd !== undefined) { const i = +d.remd, a = S.rem.days; S.rem.days = a.includes(i) ? a.filter(x => x !== i) : a.concat(i); save(); settings(); render(); return; }
