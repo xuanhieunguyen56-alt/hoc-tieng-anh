@@ -2546,12 +2546,14 @@ async function gUser(u) {
   const ref = FBA.F.doc(FBA.db, "users", u.uid), sn = await FBA.F.getDoc(ref); if (GU !== u) return;
   let r = null; if (sn.exists()) { try { const o = JSON.parse(sn.data().j); if (o && o.v === 1) r = fixS(o); } catch (e) {} }
   const linked = localStorage.getItem(GL) === u.uid, mine = totalXP() > 0 || Object.keys(S.srs).length > 0;
-  if (r && !linked && mine && JSON.stringify(r.xp) !== JSON.stringify(S.xp)) { gAsk = {u, ref, r}; const x = Object.values(r.xp).reduce((a, b) => a + b, r.xo || 0); if (L) closeL();
+  const sum = o => Object.values(o.xp).reduce((a, b) => a + b, o.xo || 0), less = (a, b) => sum(a) < sum(b) || Object.keys(a.srs).length < Object.keys(b.srs).length * .7;
+  const tk = r && linked && (r.updated || 0) > (S.updated || 0); // không bao giờ tự thay bản nhiều tiến độ bằng bản ít hơn
+  if (r && (linked ? r.updated !== S.updated && (tk ? less(r, S) : less(S, r)) : mine && JSON.stringify(r.xp) !== JSON.stringify(S.xp))) { gAsk = {u, ref, r}; const x = Object.values(r.xp).reduce((a, b) => a + b, r.xo || 0); if (L) closeL();
     modal(`<h2>Giữ tiến độ nào?</h2><p>Tài khoản Google này đã có tiến độ, máy này cũng có. App chỉ giữ một bên.</p><button class="btn" id="gacc">Trong tài khoản (${x} XP, ${Object.keys(r.srs).length} từ)</button><button class="btn ghost" id="gdev">Trên máy này (${totalXP()} XP, ${Object.keys(S.srs).length} từ)</button>`); return; }
   gSet(u, ref, r && (!linked || (r.updated || 0) > (S.updated || 0)) ? r : null);
 }
 function gSet(u, ref, take) {
-  if (take) { S = take; clearCur(); pickVoice(); }
+  if (take) { if (totalXP() > 0) try { localStorage.setItem(KEY + "-old", JSON.stringify(S)); } catch (e) {} S = take; clearCur(); pickVoice(); }
   if (!S.nm && u.displayName) S.nm = String(u.displayName).slice(0, 24);
   gLink(u, ref); keepLocal(); if (!take && S.updated) push(); if (!L) { render(); firstRun(); }
 }
