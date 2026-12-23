@@ -2627,18 +2627,34 @@ const kvH = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Ma
 async function kvLoad() { if (!EMB || KV) return; try { const x = await fetch("cau.txt"); if (!x.ok) return; const [a, b] = (await x.text()).trim().split("\n"), m = new Map(), z = a.split(" ").map(Number); let f = 0, o = 0;
   b.split(" ").forEach(k => { const [h, n] = k.split(","), l = parseInt(n, 36); if (o >= z[f]) { f++; o = 0; } m.set(h, [f + 1, o, l]); o += l; }); if (m.size > 100) KV = m; if (!$("#modal").hidden && $(".vopts")) settings(); } catch (e) {} }
 const kvGet = (t, who) => { if (!hvOn || !KV || typeof t !== "string") return null; const n = kvN(t); if (!n) return null; const b = who === "B" ? "BA" : "AB"; return KV.get(kvH(b[0] + n)) || KV.get(kvH(b[1] + n)) || null; };
-async function kvBlob(k) { const id = k[0] + "-" + k[1]; let u = kvM.get(id); if (u) return u;
+/* Cân độ to: các bản thu to nhỏ khác nhau tới 20 dB, đưa hết về cùng một mức (khoảng -15 dB), cắt khoảng lặng thừa, chặn vỡ tiếng. */
+function lvlFix(x, sr) { const N = Math.round(sr / 50), e = []; let m = 0;
+  for (let i = 0; i + N <= x.length; i += N) { let s = 0; for (let j = i; j < i + N; j++) s += x[j] * x[j]; e.push(s /= N); if (s > m) m = s; }
+  if (m < 1e-7) return null; const loud = e.filter(v => v > m / 100), rms = Math.sqrt(loud.reduce((a, b) => a + b, 0) / loud.length), g = Math.min(.178 / rms, 9);
+  let p = 0, q = e.length - 1; while (e[p] < m / 1000) p++; while (e[q] < m / 1000) q--;
+  const from = Math.max(0, (p - 3) * N), to = Math.min(x.length, (q + 6) * N), n = to - from, f = Math.round(sr / 200), o = new Int16Array(n);
+  for (let i = 0; i < n; i++) { let v = x[from + i] * g; const a = Math.abs(v); if (a > .6) v = Math.sign(v) * (.6 + .38 * Math.tanh((a - .6) / .38)); if (i < f) v *= i / f; if (n - i < f) v *= (n - i) / f; o[i] = v * 32767; }
+  return o; }
+function wavBlob(o, sr) { const h = new DataView(new ArrayBuffer(44)), n = o.length * 2, s = (p, t) => [...t].forEach((c, i) => h.setUint8(p + i, c.charCodeAt(0)));
+  s(0, "RIFF"); h.setUint32(4, 36 + n, true); s(8, "WAVEfmt "); h.setUint32(16, 16, true); h.setUint16(20, 1, true); h.setUint16(22, 1, true); h.setUint32(24, sr, true); h.setUint32(28, sr * 2, true); h.setUint16(32, 2, true); h.setUint16(34, 16, true); s(36, "data"); h.setUint32(40, n, true);
+  return new Blob([h, o], {type: "audio/wav"}); }
+let lvC = null;
+async function lvBlob(buf) { try { lvC = lvC || new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 44100, 44100); const b = await lvC.decodeAudioData(buf.slice(0)), o = lvlFix(b.getChannelData(0), b.sampleRate); if (o) return wavBlob(o, b.sampleRate); } catch (e) {} return new Blob([buf], {type: "audio/mpeg"}); }
+/* k = [tệp, vị trí, độ dài] (câu) hoặc địa chỉ bản thu (từ) */
+async function kvBlob(k) { const w = typeof k === "string", id = w ? k : k[0] + "-" + k[1]; let u = kvM.get(id); if (u) return u;
   if (kvC) kvC.abort(); const c = kvC = new AbortController();
-  const x = await fetch("giong-" + k[0] + ".mp3", {headers: {Range: "bytes=" + k[1] + "-" + (k[1] + k[2] - 1)}, signal: c.signal}); if (x.status !== 206) { c.abort(); throw Error("range"); }
-  u = URL.createObjectURL(new Blob([await x.arrayBuffer()], {type: "audio/mpeg"})); kvM.set(id, u);
+  const x = await fetch(w ? k : "giong-" + k[0] + ".mp3", {headers: w ? {} : {Range: "bytes=" + k[1] + "-" + (k[1] + k[2] - 1)}, signal: c.signal}); if (w ? !x.ok : x.status !== 206) { c.abort(); throw Error("range"); }
+  u = URL.createObjectURL(await lvBlob(await x.arrayBuffer())); kvM.set(id, u);
   if (kvM.size > 60) { const o = kvM.keys().next().value; URL.revokeObjectURL(kvM.get(o)); kvM.delete(o); } return u; }
+/* iPhone: khi micro đang mở, máy tự hạ tiếng loa. Chờ micro đóng hẳn rồi báo máy trở lại chế độ phát loa. */
+let micLive = null; const ses = t => { try { if (navigator.audioSession && navigator.audioSession.type !== t) navigator.audioSession.type = t; } catch (e) {} };
 function hvStop() { if (kvC) { kvC.abort(); kvC = null; } if (hvA) { hvA.onended = hvA.onerror = hvA.onplaying = null; try { hvA.pause(); } catch (e) {} } }
 function hvSay(url, text, r, who, onEnd, id) {
   let st = 0; const end = () => { if (st > 1) return; st = 2; clearTimeout(tm); onEnd && onEnd(); }, swap = () => { if (st) return; st = 2; clearTimeout(tm); hvStop(); if (id === spk) devSay(text, r, who, onEnd, id); else onEnd && onEnd(); };
-  const tm = setTimeout(swap, typeof url === "string" ? 2500 : 5000); cutDev(); const a = hvA = hvA || new Audio();
+  const tm = setTimeout(swap, typeof url === "string" ? 3500 : 5000), t0 = Date.now(); cutDev(); const a = hvA = hvA || new Audio();
   a.onplaying = () => { if (!st) st = 1; clearTimeout(tm); setTimeout(() => { if (id !== spk) end(); }, 6000); }; a.onended = end; a.onerror = swap;
-  const go = u => { if (st) return; if (id !== spk) { end(); return; } a.src = u; a.playbackRate = a.defaultPlaybackRate = r ? .75 : 1; const p = a.play(); if (p && p.catch) p.catch(swap); };
-  if (typeof url === "string") go(url); else kvBlob(url).then(go, () => { if (id === spk) swap(); else end(); });
+  const go = u => { if (st) return; if (id !== spk) { end(); return; } if (micLive && Date.now() - t0 < 1200) { setTimeout(() => go(u), 80); return; } ses("playback"); a.src = u; a.preservesPitch = a.webkitPreservesPitch = true; a.volume = 1; a.playbackRate = a.defaultPlaybackRate = r ? .75 : 1; const p = a.play(); if (p && p.catch) p.catch(swap); };
+  kvBlob(url).then(go, () => { if (id !== spk) end(); else if (typeof url === "string") go(url); else swap(); });
 }
 /* iPhone: phải phát một tiếng rỗng ở lần chạm đầu thì sau đó app mới tự đọc được */
 if (EMB) { setTimeout(() => { hvLoad(); kvLoad(); }, 600); document.addEventListener("click", () => { try { if (!hvA) { hvA = new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="); const p = hvA.play(); if (p && p.catch) p.catch(() => {}); } } catch (e) {} }, {once: true, capture: true}); }
@@ -2682,8 +2698,8 @@ function devSay(text, r, who, onEnd, id) {
     }, 2500);
   };
   cutDev();
-  const wait = 120 - (Date.now() - cutAt);
-  if (wait > 0) setTimeout(() => go(false), wait); else go(false);
+  const wait = 120 - (Date.now() - cutAt), t0 = Date.now(), run = () => { if (micLive && id === spk && Date.now() - t0 < 1200) { setTimeout(run, 80); return; } if (!micLive) ses("playback"); go(false); };
+  if (wait > 0) setTimeout(run, wait); else run();
 }
 /* đọc bằng giọng AI; nếu sau 4 giây chưa phát ra tiếng thì chuyển sang giọng máy cho cả buổi học */
 function aiSay(text, r, who, onEnd, id) {
@@ -2769,7 +2785,7 @@ function webDict() {
     start: () => new Promise((ok, no) => {
       if (rec) { try { rec.abort(); } catch (e) {} }
       stopSpeak(); playTok++; last = ""; got = false; let live = false;
-      const me = rec = new R(); me.lang = "en-US"; me.interimResults = true; me.maxAlternatives = 3; me.continuous = !!(SC && SC.long) && !/Android/i.test(navigator.userAgent);
+      ses("auto"); const me = rec = micLive = new R(); me.lang = "en-US"; me.interimResults = true; me.maxAlternatives = 3; me.continuous = !!(SC && SC.long) && !/Android/i.test(navigator.userAgent);
       me.onstart = () => { live = true; if (me === rec) cb.s({state: "listening"}); ok(); };
       me.onresult = e => { if (me !== rec) return; let p = "";
         for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i];
@@ -2777,11 +2793,11 @@ function webDict() {
           const al = [...x].map(a => a.transcript.trim()).filter(Boolean); if (!al.length) continue;
           got = true; last = ""; cb.f({text: SC && !SC.long && SC.target ? al.sort((a, b) => sayScore(SC.target, b) - sayScore(SC.target, a))[0] : al[0]}); if (me !== rec) return; }
         if (p) { last = p.trim(); got = false; cb.p({text: last}); } };
-      me.onerror = e => { const c = /not-allowed|service-not-allowed/.test(e.error) ? "not_granted" : e.error;
+      me.onerror = e => { if (!live && micLive === me) micLive = null; const c = /not-allowed|service-not-allowed/.test(e.error) ? "not_granted" : e.error;
         if (!live || c === "not_granted") { if (me === rec) rec = null; cb.s({state: "idle"}); no({code: c}); if (live && c === "not_granted") micOff(); return; }
         if (me === rec && SC && c !== "aborted") { SC.err = c === "no-speech" ? "Chưa nghe thấy tiếng bạn. Nói to hơn và thử lại nhé." : c === "network" ? "Cần có mạng để chấm phát âm." : "Micro bị ngắt, thử lại nhé."; } };
-      me.onend = () => { if (me !== rec) return; rec = null; const x = last; last = ""; if (x && !got) cb.f({text: x}); cb.s({state: "idle"}); no({code: "ended"}); }; // iPhone đôi khi không báo câu cuối
-      try { me.start(); } catch (e) { rec = null; no({code: "failed"}); }
+      me.onend = () => { if (micLive === me) micLive = null; if (me !== rec) return; rec = null; const x = last; last = ""; if (x && !got) cb.f({text: x}); cb.s({state: "idle"}); no({code: "ended"}); }; // iPhone đôi khi không báo câu cuối
+      try { me.start(); } catch (e) { rec = micLive = null; no({code: "failed"}); }
     }),
     stop: () => { try { if (rec) rec.stop(); } catch (e) {} return Promise.resolve(); }};
 }
