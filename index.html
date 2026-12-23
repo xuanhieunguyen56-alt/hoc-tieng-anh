@@ -383,7 +383,7 @@ nav .badge{position:absolute;top:4px;left:calc(50% + 8px);background:var(--brand
 .vtip{margin-top:10px;font-size:14px;color:var(--mute)}
 .vtip summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;padding-top:12px}
 .vtip ul{margin:6px 0 0;padding-left:20px}.vtip li{margin:4px 0}
-/* ---- mèo Mochi ---- */
+/* ---- mèo Bombobe ---- */
 .cat{display:block;overflow:visible}
 .mrow{display:flex;align-items:flex-end;gap:10px;margin-top:16px}
 .mochi{flex:0 0 auto;width:104px;height:104px;padding:0;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -2106,8 +2106,8 @@ const MPG = {}; MP.forEach(g => MPG[g.id] = g);
 
 /* ============ TRUYỆN NGẮN: l = "câu Anh|câu Việt", q = câu hỏi (cùng dạng với bài ngữ pháp) ============ */
 const STORY = [
-{id:"mochi", lv:"Dễ", t:"My cat Mochi", v:"Con mèo Mochi của tôi", l:["I have a cat.|Tôi có một con mèo.","His name is Mochi.|Tên nó là Mochi.","He is small and orange.|Nó nhỏ và có màu cam.","He has big eyes.|Nó có đôi mắt to.","Every morning, Mochi eats fish.|Mỗi sáng, Mochi ăn cá.","Then he sleeps on my book.|Rồi nó ngủ trên quyển sách của tôi.","I cannot read my book!|Tôi không thể đọc sách được!","But I love my cat.|Nhưng tôi yêu con mèo của mình."],
- q:["What color is Mochi?|Orange|Black|White|He is small and orange: nó nhỏ và màu cam.","What does Mochi eat every morning?|Fish|Rice|Bread|Mochi eats fish: Mochi ăn cá.","Where does Mochi sleep?|On a book|On a bed|On a chair|He sleeps on my book: nó ngủ trên quyển sách."]},
+{id:"mochi", lv:"Dễ", t:"My cat Bombobe", v:"Con mèo Bombobe của tôi", l:["I have a cat.|Tôi có một con mèo.","His name is Bombobe.|Tên nó là Bombobe.","He is small and orange.|Nó nhỏ và có màu cam.","He has big eyes.|Nó có đôi mắt to.","Every morning, Bombobe eats fish.|Mỗi sáng, Bombobe ăn cá.","Then he sleeps on my book.|Rồi nó ngủ trên quyển sách của tôi.","I cannot read my book!|Tôi không thể đọc sách được!","But I love my cat.|Nhưng tôi yêu con mèo của mình."],
+ q:["What color is Bombobe?|Orange|Black|White|He is small and orange: nó nhỏ và màu cam.","What does Bombobe eat every morning?|Fish|Rice|Bread|Bombobe eats fish: Bombobe ăn cá.","Where does Bombobe sleep?|On a book|On a bed|On a chair|He sleeps on my book: nó ngủ trên quyển sách."]},
 {id:"morning", lv:"Dễ", t:"My morning", v:"Buổi sáng của tôi", l:["My name is Lan.|Tôi tên là Lan.","I get up at six o'clock.|Tôi thức dậy lúc sáu giờ.","I drink water and eat bread with eggs.|Tôi uống nước và ăn bánh mì với trứng.","My mother drinks tea.|Mẹ tôi uống trà.","At seven o'clock, I go to work by bus.|Lúc bảy giờ, tôi đi làm bằng xe buýt.","On the bus, I listen to English.|Trên xe buýt, tôi nghe tiếng Anh.","It is only ten minutes every day.|Chỉ mười phút mỗi ngày thôi.","Now I can understand many words!|Bây giờ tôi hiểu được nhiều từ!"],
  q:["What time does Lan get up?|At six o'clock|At seven o'clock|At ten o'clock|I get up at six o'clock: thức dậy lúc sáu giờ.","How does Lan go to work?|By bus|By car|On foot|I go to work by bus: đi làm bằng xe buýt.","What does Lan do on the bus?|She listens to English|She sleeps|She reads a book|On the bus, I listen to English."]},
 {id:"coffee", lv:"Dễ", t:"The wrong coffee", v:"Ly cà phê bị nhầm", l:["Nam is in a coffee shop.|Nam đang ở quán cà phê.","He wants a hot coffee with milk.|Anh ấy muốn một ly cà phê sữa nóng.","The girl gives him a cold tea.|Cô gái đưa cho anh ấy một ly trà lạnh.","Excuse me, this is not my drink, says Nam.|Xin lỗi, đây không phải đồ uống của tôi, Nam nói.","Oh, I am sorry! says the girl.|Ôi, tôi xin lỗi! cô gái nói.","She gives him a hot coffee and a small cake.|Cô ấy đưa anh ấy một ly cà phê nóng và một cái bánh nhỏ.","The cake is free, she says.|Bánh này miễn phí, cô ấy nói.","Nam is very happy today.|Hôm nay Nam rất vui."],
@@ -2125,7 +2125,7 @@ const STORY = [
 ].map((s, n) => ({...s, n, l: s.l.map(x => { const [en, vi] = x.split("|"); return {en, vi}; })}));
 const STO = {}; STORY.forEach(s => STO[s.id] = s);
 /* nghĩa của mọi từ trong truyện (chạm vào từ để xem) */
-const LEX = {}; ("i=tôi;have=có;a=một;an=một;cat=con mèo;his=của anh ấy, của nó;name=tên;is=là, thì, ở;mochi=Mochi (tên mèo);he=anh ấy, nó;small=nhỏ;and=và;orange=màu cam;has=có (đi với he, she, it);big=to, lớn;eyes=đôi mắt;every=mỗi, mọi;morning=buổi sáng;eats=ăn;eat=ăn;fish=cá;then=rồi, sau đó;sleeps=ngủ;on=trên, vào (ngày);my=của tôi;book=quyển sách;cannot=không thể;read=đọc;but=nhưng;love=yêu;"
+const LEX = {}; ("i=tôi;have=có;a=một;an=một;cat=con mèo;his=của anh ấy, của nó;name=tên;is=là, thì, ở;bombobe=Bombobe (tên mèo);he=anh ấy, nó;small=nhỏ;and=và;orange=màu cam;has=có (đi với he, she, it);big=to, lớn;eyes=đôi mắt;every=mỗi, mọi;morning=buổi sáng;eats=ăn;eat=ăn;fish=cá;then=rồi, sau đó;sleeps=ngủ;on=trên, vào (ngày);my=của tôi;book=quyển sách;cannot=không thể;read=đọc;but=nhưng;love=yêu;"
  + "lan=Lan (tên người);get=nhận, trở nên (get up = thức dậy);up=lên (get up = thức dậy, pick up = nhặt lên);at=ở, vào lúc;six=sáu;o'clock=giờ đúng;drink=uống, đồ uống;drinks=uống;water=nước;bread=bánh mì;with=với, cùng;eggs=những quả trứng;mother=mẹ;tea=trà;seven=bảy;go=đi;to=đến, để;work=làm việc, công việc;works=làm việc;by=bằng (phương tiện);bus=xe buýt;the=(chỉ vật đã biết);listen=nghe;english=tiếng Anh;it=nó;only=chỉ;ten=mười;minutes=phút;day=ngày;now=bây giờ;can=có thể;understand=hiểu;many=nhiều;words=những từ;"
  + "nam=Nam (tên người);in=trong, ở;coffee=cà phê;shop=cửa hàng, quán;wants=muốn;hot=nóng;milk=sữa;girl=cô gái;gives=đưa, cho;him=anh ấy (đứng sau động từ);cold=lạnh;excuse=thứ lỗi (excuse me = xin lỗi);me=tôi (đứng sau động từ);this=cái này, đây;not=không;says=nói;oh=ôi;am=là, thì (đi với I);sorry=xin lỗi, tiếc;she=cô ấy;cake=bánh ngọt;free=miễn phí;very=rất;happy=vui, hạnh phúc;today=hôm nay;"
  + "yesterday=hôm qua;rained=đã mưa;all=tất cả, cả;did=(trợ động từ quá khứ);umbrella=cái ô, cái dù;stood=đã đứng (stand);front=phía trước (in front of = trước);of=của;old=già, cũ;man=người đàn ông;opened=đã mở;door=cánh cửa;come=đến (come in = vào đi);sit=ngồi (sit down = ngồi xuống);down=xuống;said=đã nói (say);made=đã làm, đã pha (make);for=cho, trong (khoảng thời gian);we=chúng tôi, chúng ta;talked=đã nói chuyện;one=một;hour=giờ, tiếng;about=về, khoảng;family=gia đình;when=khi;left=đã rời đi (leave);gave=đã đưa, đã cho (give);will=sẽ;take=lấy, đi (tàu xe) (take back = mang trả);back=trở lại;bring=mang đến;"
@@ -2156,14 +2156,14 @@ STORY.push(...[
 {id:"letter", lv:4, t:"The letter in the book", v:"Lá thư trong quyển sách", l:["Hoa bought a used book at a small market.|Hoa mua một quyển sách cũ ở một khu chợ nhỏ.","Inside, she found a letter written thirty years before.|Bên trong, cô tìm thấy một lá thư viết từ ba mươi năm trước.","A young man had written it to his best friend, but he had never sent it.|Một chàng trai đã viết nó cho bạn thân nhưng chưa bao giờ gửi.","In the letter, he apologized for an argument.|Trong thư, anh xin lỗi về một lần cãi nhau.","Hoa decided to find the writer, although it seemed impossible.|Hoa quyết định tìm người viết, dù việc đó có vẻ bất khả thi.","She posted a photo of the letter online, and thousands of people shared it.|Cô đăng ảnh lá thư lên mạng, và hàng ngàn người đã chia sẻ.","Two weeks later, an elderly man contacted her.|Hai tuần sau, một người đàn ông lớn tuổi liên lạc với cô.","The two friends finally met again, and Hoa was invited to join them.|Cuối cùng hai người bạn gặp lại nhau, và Hoa được mời tham dự.","They laughed about the argument, because neither of them could remember its cause.|Họ cười về lần cãi nhau ấy, vì chẳng ai nhớ nổi nguyên nhân."],
  q:["Where did Hoa find the letter?|Inside a used book|In her bag|In an email|Inside (bên trong quyển sách cũ), she found a letter.","Why did the man write the letter?|To apologize|To ask for money|To sell a book|He apologized for an argument: xin lỗi về lần cãi nhau.","What could neither friend remember?|The cause of the argument|The market|Hoa's name|Neither of them could remember its cause: nguyên nhân."]},
 
-{id:"v_hello", k:"video", lv:1, t:"Hello, Mochi!", v:"Xin chào, Mochi!", l:["lan>Hello! I am Lan.|Xin chào! Tôi là Lan.|home lan:3","lan>This is my cat, Mochi.|Đây là con mèo của tôi, Mochi.|home lan:2 cat.happy:4","mochi>Meow! Nice to meet you!|Meo! Rất vui được gặp bạn!|home lan:2 cat.wow:4","lan>Mochi is orange and very cute.|Mochi màu cam và rất dễ thương.|home lan:2 cat.happy:4","mochi>I am hungry.|Tôi đói bụng.|kitchen lan:2 cat.sad:4","lan>Here is your fish.|Cá của em đây.|kitchen lan:2 fish:3 cat.wow:4","mochi>Thank you! I love fish!|Cảm ơn! Tôi thích cá lắm!|kitchen lan:2 fish:3 cat.happy:4"],
- q:["Who is Mochi?|A cat|A girl|A dog|This is my cat, Mochi.","How does Mochi feel?|Hungry|Tired|Cold|I am hungry: tôi đói bụng.","What does Mochi love?|Fish|Milk|Bread|I love fish!"]},
+{id:"v_hello", k:"video", lv:1, t:"Hello, Bombobe!", v:"Xin chào, Bombobe!", l:["lan>Hello! I am Lan.|Xin chào! Tôi là Lan.|home lan:3","lan>This is my cat, Bombobe.|Đây là con mèo của tôi, Bombobe.|home lan:2 cat.happy:4","mochi>Meow! Nice to meet you!|Meo! Rất vui được gặp bạn!|home lan:2 cat.wow:4","lan>Bombobe is orange and very cute.|Bombobe màu cam và rất dễ thương.|home lan:2 cat.happy:4","mochi>I am hungry.|Tôi đói bụng.|kitchen lan:2 cat.sad:4","lan>Here is your fish.|Cá của em đây.|kitchen lan:2 fish:3 cat.wow:4","mochi>Thank you! I love fish!|Cảm ơn! Tôi thích cá lắm!|kitchen lan:2 fish:3 cat.happy:4"],
+ q:["Who is Bombobe?|A cat|A girl|A dog|This is my cat, Bombobe.","How does Bombobe feel?|Hungry|Tired|Cold|I am hungry: tôi đói bụng.","What does Bombobe love?|Fish|Milk|Bread|I love fish!"]},
 {id:"v_cafe", k:"video", lv:1, t:"At the coffee shop", v:"Ở quán cà phê", l:["tom>Hello. One coffee, please.|Xin chào. Cho tôi một ly cà phê.|cafe tom:2 lan:4","lan>Hot or cold?|Nóng hay lạnh?|cafe tom:2 lan:4","tom>Cold, please.|Lạnh nhé.|cafe tom:2 lan:4","lan>Do you want milk?|Bạn có muốn thêm sữa không?|cafe tom:2 lan:4","tom>Yes, a little milk.|Có, một ít sữa.|cafe tom:2 lan:4","lan>Here you are. Two dollars, please.|Của bạn đây. Hai đô la nhé.|cafe tom:2 cup:3 lan:4","tom>Thank you. Have a good day!|Cảm ơn. Chúc một ngày tốt lành!|cafe tom:2 cup:3 lan:4","lan>You too! Goodbye.|Bạn cũng vậy nhé! Tạm biệt.|cafe tom:2 cup:3 lan:4"],
  q:["What does Tom want?|A cold coffee|A hot tea|A cake|One coffee, please… Cold, please.","How much is it?|Two dollars|Ten dollars|It is free|Two dollars, please.","What does Lan ask?|Do you want milk?|Do you want sugar?|Do you want a cake?|Do you want milk? Bạn muốn thêm sữa không?"]},
 {id:"v_bus", k:"video", lv:2, t:"Where is the bus stop?", v:"Trạm xe buýt ở đâu?", l:["tom>Excuse me, where is the bus stop?|Xin lỗi, trạm xe buýt ở đâu ạ?|street tom:2 lan:4","lan>Go straight and turn left at the bank.|Đi thẳng rồi rẽ trái ở ngân hàng.|street tom:2 lan:4","tom>Is it far from here?|Có xa đây không?|street tom:2 lan:4","lan>No, it is only five minutes on foot.|Không, chỉ năm phút đi bộ thôi.|street tom:2 lan:4","tom>Which bus goes to the museum?|Xe nào đi đến bảo tàng?|street tom:2 lan:4","lan>Take bus number nine.|Đi xe số chín.|street tom:2 lan:4","tom>Look! The bus is coming!|Nhìn kìa! Xe buýt đang tới!|street tom:1 lan:2 bus:4","lan>Run! You can catch it!|Chạy đi! Bạn kịp đó!|street lan:1 tom:3 bus:4"],
  q:["Where should Tom turn left?|At the bank|At the museum|At the school|Turn left at the bank.","How far is the bus stop?|Five minutes on foot|One hour by car|Nine minutes by bus|It is only five minutes on foot.","Which bus goes to the museum?|Number nine|Number five|Number two|Take bus number nine."]},
-{id:"v_sick", k:"video", lv:2, t:"Mochi is sick", v:"Mochi bị ốm", l:["n>One morning, Mochi did not eat his breakfast.|Một buổi sáng, Mochi không ăn sáng.|kitchen fish:2 cat.sad:4","lan>What is wrong, Mochi?|Em bị sao vậy, Mochi?|kitchen lan:2 cat.sad:4","mochi>My stomach hurts.|Bụng em đau.|kitchen lan:2 cat.sad:4","n>Lan took Mochi to the doctor.|Lan đưa Mochi đến bác sĩ.|street lan:2 cat.sad:3 bus:5","man>He ate too much fish last night.|Tối qua nó ăn quá nhiều cá.|office lan:1 cat.sad:3 man:5","man>Give him some water and let him rest.|Cho nó uống nước và để nó nghỉ ngơi.|office lan:1 cat.sad:3 man:5","n>The next day, Mochi felt much better.|Hôm sau, Mochi thấy khỏe hơn nhiều.|home lan:2 cat.happy:4","mochi>Can I have some fish now?|Giờ em ăn cá được chưa?|home lan:2 cat.wow:4"],
- q:["What was wrong with Mochi?|His stomach hurt|He lost his fish|He was angry|My stomach hurts: bụng em đau.","What did Mochi eat too much of?|Fish|Cake|Rice|He ate too much fish last night.","What did the doctor say?|Let him rest|Give him more fish|Let him run|Give him some water and let him rest."]},
+{id:"v_sick", k:"video", lv:2, t:"Bombobe is sick", v:"Bombobe bị ốm", l:["n>One morning, Bombobe did not eat his breakfast.|Một buổi sáng, Bombobe không ăn sáng.|kitchen fish:2 cat.sad:4","lan>What is wrong, Bombobe?|Em bị sao vậy, Bombobe?|kitchen lan:2 cat.sad:4","mochi>My stomach hurts.|Bụng em đau.|kitchen lan:2 cat.sad:4","n>Lan took Bombobe to the doctor.|Lan đưa Bombobe đến bác sĩ.|street lan:2 cat.sad:3 bus:5","man>He ate too much fish last night.|Tối qua nó ăn quá nhiều cá.|office lan:1 cat.sad:3 man:5","man>Give him some water and let him rest.|Cho nó uống nước và để nó nghỉ ngơi.|office lan:1 cat.sad:3 man:5","n>The next day, Bombobe felt much better.|Hôm sau, Bombobe thấy khỏe hơn nhiều.|home lan:2 cat.happy:4","mochi>Can I have some fish now?|Giờ em ăn cá được chưa?|home lan:2 cat.wow:4"],
+ q:["What was wrong with Bombobe?|His stomach hurt|He lost his fish|He was angry|My stomach hurts: bụng em đau.","What did Bombobe eat too much of?|Fish|Cake|Rice|He ate too much fish last night.","What did the doctor say?|Let him rest|Give him more fish|Let him run|Give him some water and let him rest."]},
 {id:"v_air", k:"video", lv:3, t:"At the airport", v:"Ở sân bay", l:["lan>Good morning. May I see your passport, please?|Chào buổi sáng. Cho tôi xem hộ chiếu của anh ạ?|airport lan:4 tom:2","tom>Sure. Here is my passport and my ticket.|Vâng. Đây là hộ chiếu và vé của tôi.|airport lan:4 tom:2","lan>How many bags would you like to check?|Anh muốn ký gửi mấy túi?|airport lan:4 tom:2 case:3","tom>Just this one. I will carry the small bag with me.|Chỉ cái này thôi. Tôi sẽ xách túi nhỏ theo người.|airport lan:4 tom:2 case:3","lan>Would you prefer a window seat or an aisle seat?|Anh thích ghế cạnh cửa sổ hay cạnh lối đi?|airport lan:4 tom:2","tom>A window seat, if possible.|Ghế cạnh cửa sổ, nếu được.|airport lan:4 tom:2","lan>Your flight leaves from gate twelve at half past ten.|Chuyến bay khởi hành ở cổng mười hai lúc mười giờ rưỡi.|airport lan:4 tom:2 clock:3","tom>Has the flight been delayed?|Chuyến bay có bị hoãn không?|airport lan:4 tom:2 clock:3","lan>No, it is on time. Have a nice trip!|Không, đúng giờ ạ. Chúc anh đi vui!|airport lan:4 tom:2 plane:3"],
  q:["How many bags does Tom check?|One|Two|Three|Just this one: chỉ cái này thôi.","Which seat does Tom prefer?|A window seat|An aisle seat|A seat at the back|A window seat, if possible.","Has the flight been delayed?|No, it is on time|Yes, one hour|Yes, two hours|No, it is on time: đúng giờ."]},
 {id:"v_meet", k:"video", lv:3, t:"The wrong meeting", v:"Nhầm phòng họp", l:["n>Tom was late for an important meeting.|Tom bị trễ một cuộc họp quan trọng.|street tom:2 clock:4","n>He ran into the room and sat down quickly.|Anh chạy vào phòng và ngồi xuống thật nhanh.|office tom:2 lan:4","tom>I am so sorry. The traffic was terrible.|Tôi rất xin lỗi. Đường kẹt xe kinh khủng.|office tom:2 lan:4","lan>No problem. Please tell us about your cooking.|Không sao. Anh kể cho mọi người nghe về việc nấu ăn của anh đi.|kitchen tom:2 lan:4","tom>My cooking? I work in sales!|Nấu ăn ư? Tôi làm bên bán hàng mà!|kitchen tom:2 lan:4","lan>This is a cooking class. The meeting is next door.|Đây là lớp học nấu ăn. Cuộc họp ở phòng bên cạnh.|kitchen tom:2 cake:3 lan:4","n>Everyone laughed, and Tom's face turned red.|Mọi người cười, còn mặt Tom đỏ bừng.|kitchen man:1 tom:3 lan:5","tom>Well, can I come back after work?|Vậy sau giờ làm tôi quay lại được không?|kitchen tom:2 cake:3 lan:4"],
@@ -2177,8 +2177,8 @@ STORY.push(...[
 STORY.push(...[
 {id:"v_day", k:"video", lv:1, t:"Tom's morning", v:"Buổi sáng của Tom", l:["n>Tom gets up at seven o'clock.|Tom thức dậy lúc bảy giờ.|home tom:2 clock:4","tom>Good morning! I am hungry.|Chào buổi sáng! Tôi đói bụng.|kitchen tom:3","n>He eats two eggs and drinks milk.|Anh ấy ăn hai quả trứng và uống sữa.|kitchen tom:2 cup:4","tom>Oh no! I am late!|Ôi không! Tôi trễ rồi!|home tom:3 clock:4","n>He runs to the bus.|Anh ấy chạy ra xe buýt.|street tom:2 bus:4","lan>Tom, today is Sunday!|Tom ơi, hôm nay là Chủ nhật mà!|street tom:2 lan:4","tom>Really? I can go back to bed!|Thật à? Vậy tôi về ngủ tiếp được rồi!|street tom:2 lan:4"],
  q:["When does Tom get up?|At seven o'clock|At nine o'clock|At six o'clock|Tom gets up at seven o'clock.","What does he drink?|Milk|Tea|Coffee|He drinks milk.","What day is it?|Sunday|Monday|Friday|Today is Sunday!"]},
-{id:"v_fam", k:"video", lv:1, t:"My family", v:"Gia đình của tôi", l:["lan>This is my family.|Đây là gia đình tôi.|home lan:3","lan>My father is a doctor.|Bố tôi là bác sĩ.|office lan:2 man:4","man>I work in a big hospital.|Tôi làm việc ở một bệnh viện lớn.|office lan:2 man:4","lan>My brother likes books.|Em trai tôi thích sách.|school tom:3 book:4","tom>I read every night.|Tôi đọc sách mỗi tối.|night tom:3 book:4 moon:5","lan>And this is our cat, Mochi.|Còn đây là mèo của chúng tôi, Mochi.|home lan:2 cat.happy:4","mochi>I am the boss!|Tôi là sếp ở đây!|home lan:2 cat.wow:4"],
- q:["What is Lan's father?|A doctor|A teacher|A cook|My father is a doctor.","What does her brother like?|Books|Cars|Fish|My brother likes books.","Who is the boss?|Mochi|Tom|The father|Mochi: I am the boss! Tôi là sếp ở đây!"]},
+{id:"v_fam", k:"video", lv:1, t:"My family", v:"Gia đình của tôi", l:["lan>This is my family.|Đây là gia đình tôi.|home lan:3","lan>My father is a doctor.|Bố tôi là bác sĩ.|office lan:2 man:4","man>I work in a big hospital.|Tôi làm việc ở một bệnh viện lớn.|office lan:2 man:4","lan>My brother likes books.|Em trai tôi thích sách.|school tom:3 book:4","tom>I read every night.|Tôi đọc sách mỗi tối.|night tom:3 book:4 moon:5","lan>And this is our cat, Bombobe.|Còn đây là mèo của chúng tôi, Bombobe.|home lan:2 cat.happy:4","mochi>I am the boss!|Tôi là sếp ở đây!|home lan:2 cat.wow:4"],
+ q:["What is Lan's father?|A doctor|A teacher|A cook|My father is a doctor.","What does her brother like?|Books|Cars|Fish|My brother likes books.","Who is the boss?|Bombobe|Tom|The father|Bombobe: I am the boss! Tôi là sếp ở đây!"]},
 {id:"v_fruit", k:"video", lv:1, t:"At the market", v:"Ở chợ", l:["man>Hello! Fresh fruit today!|Xin chào! Hôm nay trái cây tươi đây!|shop man:4","lan>How much are the mangoes?|Xoài bao nhiêu tiền ạ?|shop lan:2 man:4","man>Three dollars for one kilo.|Ba đô la một ký.|shop lan:2 man:4","lan>That is expensive. Two dollars?|Đắt quá. Hai đô la nhé?|shop lan:2 man:4","man>Okay, two dollars for you.|Được, hai đô la cho cháu.|shop lan:2 man:4","lan>Great! I want two kilos.|Tuyệt! Cháu lấy hai ký.|shop lan:2 bag:3 man:4","man>Here you are. See you again!|Của cháu đây. Hẹn gặp lại!|shop lan:2 bag:3 man:4"],
  q:["What does Lan want to buy?|Mangoes|Apples|Fish|How much are the mangoes?","How much is one kilo in the end?|Two dollars|Three dollars|Five dollars|Okay, two dollars for you.","How many kilos does she want?|Two|One|Three|I want two kilos."]},
 {id:"v_weath", k:"video", lv:1, t:"Rain or sun?", v:"Mưa hay nắng?", l:["lan>Look! It is sunny today.|Nhìn kìa! Hôm nay trời nắng.|park lan:2 sun:5","tom>Let us go to the park!|Mình ra công viên đi!|park lan:2 tom:4 sun:5","lan>Do we need an umbrella?|Mình có cần mang ô không?|home lan:2 tom:4","tom>No, we do not.|Không, không cần đâu.|home lan:2 tom:4","n>Ten minutes later, it rains.|Mười phút sau, trời mưa.|park lan:2 tom:4 tree:5","lan>Tom! I am wet and cold!|Tom ơi! Tôi ướt và lạnh quá!|park lan:2 tom:4 tree:5","tom>Sorry! Hot tea for you.|Xin lỗi nhé! Trà nóng cho bạn đây.|cafe tom:2 cup:3 lan:4"],
@@ -2384,7 +2384,7 @@ function obGo(k) {
   render(); scrollTo(0, 0);
 }
 
-/* ============ MÈO MOCHI: bạn đồng hành ============
+/* ============ MÈO BOMBOBE: bạn đồng hành ============
    mood: happy (cười), wow (mắt to), sad (buồn), sleep (ngủ) · lv: cấp theo tổng XP, cấp càng cao càng nhiều phụ kiện */
 const CATLV = [[0, "Mèo con"], [100, "Mèo chăm học"], [300, "Mèo thông thái"], [700, "Mèo học bá"], [1500, "Mèo vương"]];
 function catSVG(mood, lv, cls) {
@@ -2418,9 +2418,9 @@ function catSVG(mood, lv, cls) {
 const totalXP = () => Object.values(S.xp).reduce((a, b) => a + (+b || 0), S.xo || 0);
 function catLv() { const x = totalXP(); let i = 0; CATLV.forEach(([n], k) => { if (x >= n) i = k; }); return i; }
 const pick = a => a[Math.random() * a.length | 0];
-const CATTAP = ["Meo! Học 10 phút mỗi ngày là đủ giỏi rồi đó.", "Meo meo! Nhớ đọc to theo nhé, miệng quen thì tai cũng quen.", "Sai cũng không sao, mèo cũng hay ngã mà!", "Mochi thích nghe bạn nói tiếng Anh lắm.", "Xoa đầu mèo một cái rồi học tiếp nào!", "Hôm nay học xong, Mochi được ăn cá đó!", "Từ nào khó, cứ bấm loa nghe lại nhiều lần nhé.", "Purr… học đều đặn quan trọng hơn học nhiều."];
-const CATOK = ["Giỏi quá trời!", "Meo! Chính xác!", "Đúng rồi nè!", "Tuyệt vời luôn!", "Mochi tự hào về bạn!"];
-const CATBAD = ["Không sao, thử lại nha!", "Suýt đúng rồi đó!", "Sai là cách học nhanh nhất!", "Mochi tin bạn làm được!"];
+const CATTAP = ["Meo! Học 10 phút mỗi ngày là đủ giỏi rồi đó.", "Meo meo! Nhớ đọc to theo nhé, miệng quen thì tai cũng quen.", "Sai cũng không sao, mèo cũng hay ngã mà!", "Bombobe thích nghe bạn nói tiếng Anh lắm.", "Xoa đầu mèo một cái rồi học tiếp nào!", "Hôm nay học xong, Bombobe được ăn cá đó!", "Từ nào khó, cứ bấm loa nghe lại nhiều lần nhé.", "Purr… học đều đặn quan trọng hơn học nhiều."];
+const CATOK = ["Giỏi quá trời!", "Meo! Chính xác!", "Đúng rồi nè!", "Tuyệt vời luôn!", "Bombobe tự hào về bạn!"];
+const CATBAD = ["Không sao, thử lại nha!", "Suýt đúng rồi đó!", "Sai là cách học nhanh nhất!", "Bombobe tin bạn làm được!"];
 const PAW = `<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.2" ry="4.4" fill="currentColor"/><ellipse cx="5.5" cy="10" rx="2.3" ry="2.9" fill="currentColor"/><ellipse cx="9.5" cy="6" rx="2.3" ry="2.9" fill="currentColor"/><ellipse cx="14.5" cy="6" rx="2.3" ry="2.9" fill="currentColor"/><ellipse cx="18.5" cy="10" rx="2.3" ry="2.9" fill="currentColor"/></svg>`;
 /* giấy màu bay khi hoàn thành bài */
 function confetti() {
@@ -2430,13 +2430,13 @@ function confetti() {
 /* báo mèo lên cấp (gọi sau khi cộng XP) */
 function checkLvUp() {
   const lv = catLv(); if (S.clv === undefined) S.clv = lv;
-  if (lv > S.clv) { S.clv = lv; save(); modal(`<div class="lvup">${confetti()}${catSVG("wow", lv, "cheer")}<h2>Mochi lên cấp!</h2><p>Bây giờ Mochi là <b>${CATLV[lv][1]}</b>${["", " và được đeo nơ hồng", " và đeo kính cận", " và đội mũ tốt nghiệp", " và đội vương miện"][lv]}. Tất cả là nhờ bạn chăm học đó!</p><button class="btn" id="mclose">Tuyệt quá!</button></div>`); say("Meow meow!"); }
+  if (lv > S.clv) { S.clv = lv; save(); modal(`<div class="lvup">${confetti()}${catSVG("wow", lv, "cheer")}<h2>Bombobe lên cấp!</h2><p>Bây giờ Bombobe là <b>${CATLV[lv][1]}</b>${["", " và được đeo nơ hồng", " và đeo kính cận", " và đội mũ tốt nghiệp", " và đội vương miện"][lv]}. Tất cả là nhờ bạn chăm học đó!</p><button class="btn" id="mclose">Tuyệt quá!</button></div>`); say("Meow meow!"); }
 }
 /* hàng mèo + bong bóng lời thoại ở đầu trang */
 function catRow(title, msg, mood) {
   const lv = catLv(), x = totalXP(), nx = CATLV[lv + 1];
-  return `<div class="mrow"><button class="mochi" id="mochi" aria-label="Xoa đầu mèo Mochi">${catSVG(mood || "happy", lv, "bob")}</button>
-  <div class="mbub"><b>${title}</b><span id="mtxt">${msg}</span><small>Mochi · ${CATLV[lv][1]}${nx ? ` · còn ${nx[0] - x} XP lên cấp` : " · cấp cao nhất!"}</small></div></div>`;
+  return `<div class="mrow"><button class="mochi" id="mochi" aria-label="Xoa đầu mèo Bombobe">${catSVG(mood || "happy", lv, "bob")}</button>
+  <div class="mbub"><b>${title}</b><span id="mtxt">${msg}</span><small>Bombobe · ${CATLV[lv][1]}${nx ? ` · còn ${nx[0] - x} XP lên cấp` : " · cấp cao nhất!"}</small></div></div>`;
 }
 function catTap() {
   const m = $("#mochi"), t = $("#mtxt"); if (!m) return;
@@ -2619,15 +2619,29 @@ async function hvLoad() { if (!EMB || HV) return; try { const x = await fetch("g
 const hvKey = t => { if (!HV || typeof t !== "string") return ""; const w = t.trim().replace(/[.!?,]+$/, ""); if (!/^[A-Za-z][A-Za-z'-]+$/.test(w) && w !== "I") return ""; return [w, w.toLowerCase()].find(x => HV.has(x)) || ""; };
 const hvFile = k => encodeURIComponent("En-us-" + k + ".ogg").replace(/'/g, "%27");
 const hvUrl = t => { const k = hvOn && hvKey(t); return k ? HVB + HV.get(k)[0] + "/" + HV.get(k) + "/" + hvFile(k) + "/" + hvFile(k) + ".mp3" : ""; };
-function hvStop() { if (hvA) { hvA.onended = hvA.onerror = hvA.onplaying = null; try { hvA.pause(); } catch (e) {} } }
+/* Giọng tự nhiên cho cả câu (bản web): tạo sẵn bằng mô hình Kokoro, gộp vào giong-1.mp3, giong-2.mp3…
+   cau.txt: dòng 1 = dung lượng từng tệp gộp; dòng 2 = "mã câu,độ dài" theo đúng thứ tự trong tệp. Mỗi câu chỉ tải đúng đoạn của nó. */
+let KV = null, kvC = null; const kvM = new Map();
+const kvN = t => { t = t.replace(/[’‘]/g, "'").replace(/[“”"]/g, "").replace(/\s*\/\s*/g, " ").replace(/\(.*?\)/g, "").replace(/…|\.\.\./g, "").replace(/\s+/g, " ").trim().replace(/[.!,;:]+$/, ""); return /^[A-Z]+$/.test(t) ? t : t.toLowerCase(); };
+const kvH = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
+async function kvLoad() { if (!EMB || KV) return; try { const x = await fetch("cau.txt"); if (!x.ok) return; const [a, b] = (await x.text()).trim().split("\n"), m = new Map(), z = a.split(" ").map(Number); let f = 0, o = 0;
+  b.split(" ").forEach(k => { const [h, n] = k.split(","), l = parseInt(n, 36); if (o >= z[f]) { f++; o = 0; } m.set(h, [f + 1, o, l]); o += l; }); if (m.size > 100) KV = m; if (!$("#modal").hidden && $(".vopts")) settings(); } catch (e) {} }
+const kvGet = (t, who) => { if (!hvOn || !KV || typeof t !== "string") return null; const n = kvN(t); if (!n) return null; const b = who === "B" ? "BA" : "AB"; return KV.get(kvH(b[0] + n)) || KV.get(kvH(b[1] + n)) || null; };
+async function kvBlob(k) { const id = k[0] + "-" + k[1]; let u = kvM.get(id); if (u) return u;
+  if (kvC) kvC.abort(); const c = kvC = new AbortController();
+  const x = await fetch("giong-" + k[0] + ".mp3", {headers: {Range: "bytes=" + k[1] + "-" + (k[1] + k[2] - 1)}, signal: c.signal}); if (x.status !== 206) { c.abort(); throw Error("range"); }
+  u = URL.createObjectURL(new Blob([await x.arrayBuffer()], {type: "audio/mpeg"})); kvM.set(id, u);
+  if (kvM.size > 60) { const o = kvM.keys().next().value; URL.revokeObjectURL(kvM.get(o)); kvM.delete(o); } return u; }
+function hvStop() { if (kvC) { kvC.abort(); kvC = null; } if (hvA) { hvA.onended = hvA.onerror = hvA.onplaying = null; try { hvA.pause(); } catch (e) {} } }
 function hvSay(url, text, r, who, onEnd, id) {
   let st = 0; const end = () => { if (st > 1) return; st = 2; clearTimeout(tm); onEnd && onEnd(); }, swap = () => { if (st) return; st = 2; clearTimeout(tm); hvStop(); if (id === spk) devSay(text, r, who, onEnd, id); else onEnd && onEnd(); };
-  const tm = setTimeout(swap, 2500); cutDev(); const a = hvA = hvA || new Audio();
+  const tm = setTimeout(swap, typeof url === "string" ? 2500 : 5000); cutDev(); const a = hvA = hvA || new Audio();
   a.onplaying = () => { if (!st) st = 1; clearTimeout(tm); setTimeout(() => { if (id !== spk) end(); }, 6000); }; a.onended = end; a.onerror = swap;
-  a.src = url; a.playbackRate = a.defaultPlaybackRate = r ? .75 : 1; const p = a.play(); if (p && p.catch) p.catch(swap);
+  const go = u => { if (st) return; if (id !== spk) { end(); return; } a.src = u; a.playbackRate = a.defaultPlaybackRate = r ? .75 : 1; const p = a.play(); if (p && p.catch) p.catch(swap); };
+  if (typeof url === "string") go(url); else kvBlob(url).then(go, () => { if (id === spk) swap(); else end(); });
 }
 /* iPhone: phải phát một tiếng rỗng ở lần chạm đầu thì sau đó app mới tự đọc được */
-if (EMB) { setTimeout(hvLoad, 600); document.addEventListener("click", () => { try { if (!hvA) { hvA = new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="); const p = hvA.play(); if (p && p.catch) p.catch(() => {}); } } catch (e) {} }, {once: true, capture: true}); }
+if (EMB) { setTimeout(() => { hvLoad(); kvLoad(); }, 600); document.addEventListener("click", () => { try { if (!hvA) { hvA = new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="); const p = hvA.play(); if (p && p.catch) p.catch(() => {}); } } catch (e) {} }, {once: true, capture: true}); }
 const aiOpt = (r, who) => ({language: "en", rate: r ? 0.75 : 1, voice: who === "B" ? "airy" : "rounded"});
 function aiErr(e) {
   const c = e && e.code;
@@ -2686,7 +2700,11 @@ function aiSay(text, r, who, onEnd, id) {
     tts.speak(text, aiOpt(r, who)).then(() => end(), e => { if (fin) return; if (id === spk && aiErr(e)) swap(); else end(); });
   } catch (e) { ttsFail++; swap(); }
 }
-const speakOne = (text, r, who, onEnd) => { const id = ++spk, hu = hvUrl(text); hvStop(); if (hu) hvSay(hu, text, r, who, onEnd, id); else if (useAI()) aiSay(text, r, who, onEnd, id); else devSay(text, r, who, onEnd, id); };
+const speakOne = (text, r, who, onEnd) => { const m = typeof text === "string" && /^([A-D])\. (.{4,})$/.exec(text);
+  if (m && kvGet(m[1], who) && kvGet(m[2], who)) { const id = spk + 1; speakOne(m[1], 0, who, () => { if (id === spk) speakOne(m[2], r, who, onEnd); else onEnd && onEnd(); }); return; } // đề nghe: đọc chữ A–D rồi đọc câu
+  const id = ++spk, hu = hvUrl(text) || kvGet(text, who); hvStop(); if (hu) hvSay(hu, text, r, who, onEnd, id); else if (useAI()) aiSay(text, r, who, onEnd, id); else devSay(text, r, who, onEnd, id); };
+/* nghe thử đúng giọng máy vừa chọn, không dùng giọng tạo sẵn */
+function tryDev() { const t = "Hello! Nice to meet you. How are you today?"; playTok++; hvStop(); if (useAI()) speakOne(t, S.rate === "s", "A", null); else devSay(t, S.rate === "s", "A", null, ++spk); }
 /* đọc một câu và chờ đọc xong (dùng cho "Nghe cả bài" hội thoại) */
 function sayP(text, who) { return new Promise(res => speakOne(text, S.rate === "s", who, res)); }
 function say(text, slow, who) {
@@ -2839,7 +2857,7 @@ function vToeic() {
   const mx = Math.max(...TPARTS.map(p => p[1]));
   const WEEK = [["Thứ 2", "Học 1 chặng TOEIC mới (hoặc nửa chặng)"], ["Thứ 3", "Ôn tập từ vựng đến hạn + 1 hội thoại"], ["Thứ 4", "Làm lại chặng vừa học, bấm “Xem lời” để chép chính tả"], ["Thứ 5", "Luyện sâu 1 bài Nghe hoặc Đọc"], ["Thứ 6", "Luyện sâu 1 bài Nói hoặc Viết, nhờ AI chấm"], ["Thứ 7", "Làm 1 đề Mini hoặc đề rút gọn, xem lại câu sai"], ["Chủ nhật", "Nghỉ ngơi, hoặc luyện Sổ câu sai 10 phút"]];
   return `<div class="hero pad">${EMB ? `<span class="hbg">${phsvg(pu((PHS.write || PHS.nature)[0], 960), "")}</span>` : ""}${trk()}
-  ${catRow("Lộ trình TOEIC 650+", `${TU.length} chặng và ${DU.length} bài luyện sâu, đủ 4 kỹ năng. Đã xong ${nd}/${TU.length} chặng. ${nd >= TU.length ? "Mochi đội mũ chúc mừng bạn!" : "Cố lên, Mochi đi cùng bạn!"}`, nd >= TU.length ? "wow" : "happy")}
+  ${catRow("Lộ trình TOEIC 650+", `${TU.length} chặng và ${DU.length} bài luyện sâu, đủ 4 kỹ năng. Đã xong ${nd}/${TU.length} chặng. ${nd >= TU.length ? "Bombobe đội mũ chúc mừng bạn!" : "Cố lên, Bombobe đi cùng bạn!"}`, nd >= TU.length ? "wow" : "happy")}
   <div class="goal" style="display:block"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><strong style="font-size:17px">${e ? "Điểm ước tính: " + est + "/990" : "Chưa có điểm ước tính"}</strong><span style="font-size:14px">Mục tiêu 650</span></div>
   <div class="sbar"><i style="width:${est / 990 * 100}%"></i><b style="left:${650 / 990 * 100}%"></b></div>
   <span style="font-size:14px;opacity:.9">${e ? `Nghe ${e.l} · Đọc ${e.r} (từ ${esc(e.n)} ngày ${+e.d.split("-")[2]}/${+e.d.split("-")[1]}, chỉ mang tính tham khảo)` : "Làm đề Mini TOEIC để biết mình đang ở đâu."}</span></div>
@@ -2998,7 +3016,7 @@ async function mySave(btn) {
 /* ============ TÀI KHOẢN ============ */
 function acTop() {
   const t = today(), wd = [6,5,4,3,2,1,0].map(k => addDays(t, -k)), ln = Object.keys(S.srs).filter(id => WORD[id]).length;
-  return `<div class="atop pad"><button class="aset" id="setb">${I.set}Cài đặt</button><div class="aav">${GU && GU.photoURL ? `<img src="${esc(GU.photoURL)}" alt="" referrerpolicy="no-referrer">` : catSVG("happy", catLv(), "")}</div><button class="anm" id="nmb"><b>${esc(S.nm || "Học viên")}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="currentColor"/></svg></button><p>${GU ? esc(GU.email || "") : "Bạn học Mochi · " + CATLV[catLv()][1]}</p>${GU ? `<button class="gout" id="gout">Đăng xuất</button>` : gBtn()}</div>
+  return `<div class="atop pad"><button class="aset" id="setb">${I.set}Cài đặt</button><div class="aav">${GU && GU.photoURL ? `<img src="${esc(GU.photoURL)}" alt="" referrerpolicy="no-referrer">` : catSVG("happy", catLv(), "")}</div><button class="anm" id="nmb"><b>${esc(S.nm || "Học viên")}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="currentColor"/></svg></button><p>${GU ? esc(GU.email || "") : "Bạn học Bombobe · " + CATLV[catLv()][1]}</p>${GU ? `<button class="gout" id="gout">Đăng xuất</button>` : gBtn()}</div>
   <div class="pad"><div class="agr"><div><b style="color:var(--brand)">${ln}</b><span>từ đã học</span></div><div><b style="color:light-dark(#1769c2,#6db6ff)">${totalXP()}</b><span>điểm XP</span></div>
   <div><b style="color:light-dark(#b85a00,#ffa54a)">${streakNow()} ngày</b><span>chuỗi ngày học</span><i class="ddt">${wd.map(d => `<i class="${S.xp[d] ? "on" : ""}"></i>`).join("")}</i></div><div><b style="color:light-dark(#0b7a8a,#5fd0e0)">${S.fz}/2</b><span>thẻ giữ chuỗi</span><i class="ddt f">${[0, 1].map(k => `<i class="${k < S.fz ? "on" : ""}"></i>`).join("")}</i></div></div>
   ${wlChart()}</div>`;
@@ -3029,8 +3047,8 @@ function vLearn0() {
     : `<button class="cta" data-tabgo="review"><span>Bạn đã học hết các bài!<small>Ôn tập để nhớ lâu hơn</small></span></button>`;
   const OFF = [0, -1, -1.4, -1, 0, 1, 1.4, 1];
   return `<div class="hero pad">${EMB ? `<span class="hbg">${phsvg(pu((PHS.write || PHS.nature)[0], 960), "")}</span>` : ""}${trk()}
-    ${catRow(fresh ? "Chào bạn, mình là Mochi!" : st > 1 ? "Giỏi lắm, " + st + " ngày liên tiếp!" : "Chào bạn, học tiếp nào!",
-      fresh ? "Mình sẽ học tiếng Anh cùng bạn từ số 0. Bấm vào mình để nghe mẹo nhé!" : p >= 1 ? "Hôm nay đạt mục tiêu rồi! Mochi vui quá đi." : due ? `Có ${due} từ đang chờ bạn ôn lại đó.` : pick(CATTAP),
+    ${catRow(fresh ? "Chào bạn, mình là Bombobe!" : st > 1 ? "Giỏi lắm, " + st + " ngày liên tiếp!" : "Chào bạn, học tiếp nào!",
+      fresh ? "Mình sẽ học tiếng Anh cùng bạn từ số 0. Bấm vào mình để nghe mẹo nhé!" : p >= 1 ? "Hôm nay đạt mục tiêu rồi! Bombobe vui quá đi." : due ? `Có ${due} từ đang chờ bạn ôn lại đó.` : pick(CATTAP),
       p >= 1 ? "wow" : "happy")}
     <div class="goal"><div class="ring"><svg viewBox="0 0 70 70" width="70" height="70"><circle cx="35" cy="35" r="29" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="8"/><circle cx="35" cy="35" r="29" fill="none" stroke="var(--sun)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C * p} ${C}" transform="rotate(-90 35 35)"/></svg><b>${Math.round(p * 100)}%</b></div>
     <div class="txt"><strong>Mục tiêu hôm nay: ${tx}/${g} XP</strong><span>${p >= 1 ? "Đã đạt mục tiêu! Học thêm càng tốt." : due ? due + " từ đang chờ bạn ôn lại." : "Mỗi bài học cho 15–20 XP."}</span></div></div>
@@ -3072,7 +3090,7 @@ function vReview() {
   let main;
   if (!all.length) main = `<div class="card catc">${catSVG("wow", catLv(), "cc")}<h2 style="font-size:24px">Chưa có từ nào để ôn</h2><p>Học xong bài đầu tiên, các từ sẽ xuất hiện ở đây. App sẽ nhắc bạn ôn đúng lúc sắp quên.</p><button class="btn" data-tabgo="learn">Đi học bài đầu tiên</button></div>`;
   else if (due.length) main = `<div class="card"><div class="big-n">${due.length}</div><p style="margin:6px 0 0;font-weight:700;font-size:18px">từ cần ôn hôm nay</p><p class="note" style="font-size:15px">Ôn ngay lúc này giúp não chuyển từ vựng vào trí nhớ dài hạn.</p><button class="btn" id="revgo">Ôn bằng câu hỏi (${Math.min(due.length, 15)} từ)</button><button class="btn ghost" id="flashgo">Ôn bằng thẻ ghi nhớ</button></div>`;
-  else main = `<div class="card catc">${catSVG("sleep", catLv(), "cc")}<h2 style="font-size:24px">Hôm nay ôn xong rồi!</h2><p>Mochi đi ngủ đây, mai gặp lại nhé. Muốn luyện thêm, bạn có thể làm một lượt ngẫu nhiên.</p><button class="btn ghost" id="revrand">Luyện thêm 10 từ ngẫu nhiên</button><button class="btn ghost" id="flashrand">Lật thẻ 10 từ ngẫu nhiên</button></div>`;
+  else main = `<div class="card catc">${catSVG("sleep", catLv(), "cc")}<h2 style="font-size:24px">Hôm nay ôn xong rồi!</h2><p>Bombobe đi ngủ đây, mai gặp lại nhé. Muốn luyện thêm, bạn có thể làm một lượt ngẫu nhiên.</p><button class="btn ghost" id="revrand">Luyện thêm 10 từ ngẫu nhiên</button><button class="btn ghost" id="flashrand">Lật thẻ 10 từ ngẫu nhiên</button></div>`;
   const nm = misKeys().length;
   const mis = nm ? `<div class="card" style="background:var(--badbg)"><h3 style="font-size:19px">Sổ câu sai: ${nm} câu</h3><p style="margin:6px 0 0">Những từ và câu ngữ pháp bạn từng làm sai. Làm đúng một lần là câu đó được xóa khỏi sổ.</p><button class="btn" id="misgo">Luyện lại câu sai</button></div>` : "";
   return `${acTop()}<div class="pad"><h2 class="sec-h">Ôn tập</h2>${main}${mis}
@@ -3201,7 +3219,7 @@ function startStory(s) {
   L = {kind:"story", st: s, vi: true, vp: 0, steps: st, i:0, ok:0, bad:0}; openL();
 }
 const PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>`, PAUSE = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>`;
-const BYN = {lan:"Lan", tom:"Tom", man:"Bác sĩ", mochi:"Mochi", n:"Người kể"};
+const BYN = {lan:"Lan", tom:"Tom", man:"Bác sĩ", mochi:"Bombobe", n:"Người kể"};
 const words = en => en.split(" ").map(w => { const k = (w.toLowerCase().match(/[a-z']+/) || [""])[0]; return `<button class="wd" data-wd="${esc(k)}">${esc(w)}</button>`; }).join(" ");
 function drawStory() {
   const s = L.st, vid = s.k === "video", x0 = s.l[L.vp] || s.l[0];
@@ -4365,9 +4383,9 @@ function voiceSection() {
   const ai = useAI(), devOn = !ai && !!voice, ios = /iP(hone|ad|od)/.test(navigator.userAgent), andr = /Android/i.test(navigator.userAgent), good = voice && /Natural|Premium|Enhanced|Nâng cao|Cao cấp|Google US/i.test(voice.name);
   return `<div class="lbl">Giọng đọc tiếng Anh</div>
   <div class="vopts">
-  ${HV ? `<button class="vopt ${hvOn ? "on" : ""}" data-hv="${hvOn ? 0 : 1}" aria-pressed="${hvOn}"><b>Từng từ: giọng người thật ${hvOn ? "(đang bật)" : "(đang tắt)"}</b><span>${HV.size.toLocaleString("vi-VN")} từ do người Mỹ đọc. Cần mạng, mất mạng thì tự dùng giọng của máy.</span></button><button class="btn ghost" data-say="beautiful">Nghe thử: beautiful</button>` : ""}
+  ${HV || KV ? `<button class="vopt ${hvOn ? "on" : ""}" data-hv="${hvOn ? 0 : 1}" aria-pressed="${hvOn}"><b>Giọng tự nhiên ${hvOn ? "(đang bật)" : "(đang tắt)"}</b><span>${[HV ? HV.size.toLocaleString("vi-VN") + " từ do người thật đọc" : "", KV ? KV.size.toLocaleString("vi-VN") + " câu và cụm từ giọng AI" : ""].filter(Boolean).join(", ")}. Cần mạng, mất mạng thì tự dùng giọng của máy.</span></button>` : ""}
   ${tts ? `<button class="vopt ${ai ? "on" : ""}" data-voice="ai"><b>Giọng AI rõ nét</b><span>Tự nhiên như người thật, nghe rõ nhất. Cần có mạng.</span></button>` : !EMB && !ttsChecked ? `<div class="vopt off"><b>Giọng AI rõ nét</b><span>Đang kiểm tra…</span></div>` : ""}
-  ${devVoices.length ? `<button class="vopt ${devOn ? "on" : ""}" data-voice="dev"><b>${HV ? "Cả câu: giọng của máy" : "Giọng của máy"}</b><span>${good ? "Máy bạn có giọng tốt, app đã tự chọn." : ios ? "Tải thêm giọng Ava để nghe tự nhiên hơn, xem cách làm bên dưới." : "Không cần mạng. Có thể tải giọng hay hơn, xem bên dưới."}</span></button>` : ""}
+  ${devVoices.length ? `<button class="vopt ${devOn ? "on" : ""}" data-voice="dev"><b>${HV || KV ? "Phần còn lại: giọng của máy" : "Giọng của máy"}</b><span>${good ? "Máy bạn có giọng tốt, app đã tự chọn." : ios ? "Tải thêm giọng Ava để nghe tự nhiên hơn, xem cách làm bên dưới." : "Không cần mạng. Có thể tải giọng hay hơn, xem bên dưới."}</span></button>` : ""}
   </div>
   ${devOn && devVoices.length > 1 ? `<div class="remrow"><label for="vsel">Chọn giọng máy</label><select id="vsel">${devVoices.slice(0, 25).map(v => `<option value="${esc(v.name)}" ${voice === v ? "selected" : ""}>${esc(v.name.replace(/^(Microsoft|Google) /, ""))} (${esc(v.lang.replace("_", "-"))})</option>`).join("")}</select></div>` : ""}
   ${!tts && !devVoices.length ? `<p class="note" style="color:var(--bad)">Máy này chưa có giọng đọc tiếng Anh. Hãy mở app bằng Chrome hoặc Safari.</p>` : ""}
@@ -4458,7 +4476,7 @@ function remDue() {
   const now = new Date(), [h, m] = r.t.split(":").map(Number);
   return r.days.includes(now.getDay()) && now.getHours() * 60 + now.getMinutes() >= h * 60 + m && (S.xp[today()] || 0) < S.goal;
 }
-const remCard = go => remDue() ? `<div class="remc">${catSVG("sad", catLv(), "rc")}<b>Đến giờ học rồi!</b><span>Mochi chờ bạn nãy giờ đó. Hôm nay bạn mới có ${S.xp[today()] || 0}/${S.goal} XP, chỉ cần 10 phút thôi.</span>${go}</div>` : "";
+const remCard = go => remDue() ? `<div class="remc">${catSVG("sad", catLv(), "rc")}<b>Đến giờ học rồi!</b><span>Bombobe chờ bạn nãy giờ đó. Hôm nay bạn mới có ${S.xp[today()] || 0}/${S.goal} XP, chỉ cần 10 phút thôi.</span>${go}</div>` : "";
 function remSection() {
   const r = S.rem, nx = nextRem(), g = r.on && nx ? gcalUrl() : "";
   return `<div class="lbl">Nhắc nhở học mỗi ngày</div>
@@ -4476,7 +4494,7 @@ const WELK = "hta-wel", lsG = k => { try { return localStorage.getItem(k); } cat
 const wel = () => EMB && !!window.HTA_FB && !GU && !totalXP() && !S.ob && !Object.keys(S.srs).length && !lsG(WELK) && !lsG(GL);
 const INAPP = /FBAN|FBAV|Zalo|Instagram|Line\/|TikTok|musical_ly/i.test(navigator.userAgent); // trình duyệt nằm trong app khác: Google không cho đăng nhập
 function vWel() {
-  return `<div class="welp"><div class="welt">${catSVG("happy", 0, "welc-cat")}<h1>Học tiếng Anh từ số 0</h1><p>Mỗi ngày 10 phút cùng mèo Mochi.</p></div>
+  return `<div class="welp"><div class="welt">${catSVG("happy", 0, "welc-cat")}<h1>Học tiếng Anh từ số 0</h1><p>Mỗi ngày 10 phút cùng mèo Bombobe.</p></div>
   <div class="welb">${INAPP ? `<p class="weli">Hãy mở trang này bằng Safari hoặc Chrome để đăng nhập được.</p>` : ""}<button class="gbtn" id="gin">${GG}<span>Đăng nhập với Google</span></button><button class="btn" id="welgo">Học luôn, không cần đăng nhập</button>
   <div class="wels"><button class="lnk" id="mvin">Tôi có mã sao lưu</button>${pvLink()}</div>${window.HTA_FB.measurementId ? `<p class="note">Trang dùng cookie của Google Analytics để đếm lượt vào.</p>` : ""}</div></div>`;
 }
@@ -4495,7 +4513,7 @@ function help() {
     ["Lộ trình TOEIC và các đề", li(["Lộ trình TOEIC có 12 chặng, học theo thứ tự.", "Luyện sâu có 25 bài cho Nghe, Đọc, Nói, Viết, học bài nào trước cũng được.", "Thi Nói và Viết có đồng hồ như thi thật. AI chấm ở cuối bài nếu bạn đã bật.", "Đề luyện không báo đúng sai từng câu, chấm ở cuối bài.", "Đề theo trình độ, đề từ vựng và đề điền từ tự đổi câu mỗi lần làm.", "Điểm TOEIC là ước tính theo tỉ lệ câu đúng, có thể lệch so với thi thật."])],
     ["Gia sư AI", li(["AI trò chuyện, chấm bài nói, bài viết và dịch bài bạn dán vào.", "App chạy bình thường khi không bật AI."]) + (EMB ? `<button class="btn ghost" id="aiset">${SAMPLE ? "Thay đổi Gia sư AI" : "Bật Gia sư AI"}</button>` : "")],
     ["Giữ tiến độ, đổi máy", li(["Đăng nhập Google để tiến độ tự đi theo bạn.", "Nếu không đăng nhập, hãy chép mã sao lưu và cất vào Ghi chú.", "Đã học ở bản trước thì chép mã ở bản đó rồi dán vào đây."]) + `<button class="btn ghost" id="bk">Mở phần sao lưu</button>`],
-    ["Nguồn và giấy phép", `<p class="note">Bài học, truyện, đề do app tự soạn. Phim Sintel, Tears of Steel (CC BY 3.0) và Elephants Dream (CC BY 2.5) © Blender Foundation. Phim kinh điển và lời Anh, Việt đi kèm lấy từ Wikimedia Commons, bấm “Mở trang gốc” ở mỗi phim để xem giấy phép; lời Việt phim Charade và ba phim hoạt hình ngắn do app dịch. Lời thoại “Let's Learn English” của VOA thuộc phạm vi công cộng. Nội dung Wikipedia theo giấy phép CC BY-SA 4.0. Ảnh từ Wikimedia Commons. Giọng đọc từng từ: các tệp En-us-… trên Wikimedia Commons (<a class="lnk" href="https://commons.wikimedia.org/wiki/Category:U.S._English_pronunciation" target="_blank" rel="noopener">tác giả và giấy phép từng tệp</a>). Video YouTube thuộc về kênh đã đăng.</p>`]];
+    ["Nguồn và giấy phép", `<p class="note">Bài học, truyện, đề do app tự soạn. Phim Sintel, Tears of Steel (CC BY 3.0) và Elephants Dream (CC BY 2.5) © Blender Foundation. Phim kinh điển và lời Anh, Việt đi kèm lấy từ Wikimedia Commons, bấm “Mở trang gốc” ở mỗi phim để xem giấy phép; lời Việt phim Charade và ba phim hoạt hình ngắn do app dịch. Lời thoại “Let's Learn English” của VOA thuộc phạm vi công cộng. Nội dung Wikipedia theo giấy phép CC BY-SA 4.0. Ảnh từ Wikimedia Commons. Giọng đọc cả câu: tạo bằng mô hình Kokoro-82M (Apache 2.0). Giọng đọc từng từ: các tệp En-us-… trên Wikimedia Commons (<a class="lnk" href="https://commons.wikimedia.org/wiki/Category:U.S._English_pronunciation" target="_blank" rel="noopener">tác giả và giấy phép từng tệp</a>). Video YouTube thuộc về kênh đã đăng.</p>`]];
   modal(`<h2>Hướng dẫn và giới thiệu app</h2>${H.map(([t, b], i) => acc("hp" + i, t, "", b, !i)).join("")}${pvLink() ? `<div style="margin-top:14px">${pvLink()}</div>` : ""}<button class="btn" id="setb">Quay lại Cài đặt</button>`);
 }
 
@@ -4900,8 +4918,8 @@ document.addEventListener("click", safe(e => {
   const d = t.dataset;
   if (LESSON_IDS.has(t.id) && !L) return; // nút cũ còn sót lại sau khi bài học đã đóng
   if ((t.id === "nx" || d.opt !== undefined) && Date.now() - stepAt < 300) return; // chạm đúp
-  if (d.hv) { hvOn = d.hv === "1"; try { localStorage.setItem(HVK, d.hv); } catch (e) {} settings(); say("beautiful"); return; }
-  if (d.voice) { setVoice(d.voice); settings(); say("Hello! Nice to meet you. How are you today?"); return; }
+  if (d.hv) { hvOn = d.hv === "1"; try { localStorage.setItem(HVK, d.hv); } catch (e) {} settings(); say("Hello! Nice to meet you. How are you today?"); return; }
+  if (d.voice) { setVoice(d.voice); settings(); tryDev(); return; }
   if (d.remon !== undefined) { S.rem.on = +d.remon; save(); settings(); render(); return; }
   if (d.remd !== undefined) { const i = +d.remd, a = S.rem.days; S.rem.days = a.includes(i) ? a.filter(x => x !== i) : a.concat(i); save(); settings(); render(); return; }
   if (t.id === "remics") { saveIcs(); return; }
@@ -5090,7 +5108,7 @@ document.addEventListener("keydown", safe(e => {
   if (/^[1-4]$/.test(e.key) && e.target.tagName !== "INPUT" && document.querySelector(".opt[data-opt]")) pickOpt(+e.key - 1);
 }));
 document.addEventListener("change", safe(e => {
-  if (e.target.id === "vsel") { setVoice(e.target.value); say("Hello! Nice to meet you. How are you today?"); }
+  if (e.target.id === "vsel") { setVoice(e.target.value); tryDev(); }
 }));
 document.addEventListener("toggle", e => { const a = e.target.dataset && e.target.dataset.acc; if (a) accO[a] = e.target.open; }, true);
 /* quay lại app (mở lại tab, mở khóa máy): cập nhật thẻ nhắc học, chuỗi ngày */
